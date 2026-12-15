@@ -23,7 +23,7 @@ for name, runs in new.items():
     same_order = all(r.get("effects") == want["effects"] for r in runs)
     states = "/".join(sorted({r["outcome"] for r in runs}))
     print(f"| {case} | {variant} | {saved} | {want['outcome']} / {states} | {same_set} | {same_order} |")
-    if variant == "v2_good" and not (saved and same_order):
+    if variant == "v2_good" and not (saved and same_order and states == want["outcome"]):
         broken = True
     if variant != "v2_good" and same_order and states == want["outcome"]:
         broken = True  # the harness failed to notice a wrong migration

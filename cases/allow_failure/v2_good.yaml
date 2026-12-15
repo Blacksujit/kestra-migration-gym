@@ -5,18 +5,20 @@ tasks:
     type: io.kestra.plugin.core.flow.Loop
     values: ["ok1", "bad", "ok2"]
     concurrencyLimit: 1
-    transmitFailed: false
     tasks:
-      - id: check
-        type: io.kestra.plugin.core.flow.If
-        condition: '{{ item.value == "bad" }}'
-        then:
-          - id: boom
-            type: io.kestra.plugin.core.execution.Fail
-        else:
-          - id: fine
-            type: io.kestra.plugin.core.http.Request
-            uri: "http://localhost:9000/e?m={{ item.value }}"
+      - id: guard
+        type: io.kestra.plugin.core.flow.AllowFailure
+        tasks:
+          - id: check
+            type: io.kestra.plugin.core.flow.If
+            condition: '{{ item.value == "bad" }}'
+            then:
+              - id: boom
+                type: io.kestra.plugin.core.execution.Fail
+            else:
+              - id: fine
+                type: io.kestra.plugin.core.http.Request
+                uri: "http://localhost:9000/e?m={{ item.value }}"
   - id: after
     type: io.kestra.plugin.core.http.Request
     uri: "http://localhost:9000/e?m=after"

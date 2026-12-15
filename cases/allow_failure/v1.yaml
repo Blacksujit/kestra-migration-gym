@@ -10,7 +10,7 @@ tasks:
         tasks:
           - id: check
             type: io.kestra.plugin.core.flow.If
-            condition: '{{ taskrun.value == "bad" }}'
+            condition: '{{ parent.taskrun.value == "bad" }}'
             then:
               - id: boom
                 type: io.kestra.plugin.core.execution.Fail
