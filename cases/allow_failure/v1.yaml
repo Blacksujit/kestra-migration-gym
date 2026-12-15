@@ -1,0 +1,23 @@
+id: x
+namespace: gym
+tasks:
+  - id: each
+    type: io.kestra.plugin.core.flow.ForEach
+    values: ["ok1", "bad", "ok2"]
+    tasks:
+      - id: guard
+        type: io.kestra.plugin.core.flow.AllowFailure
+        tasks:
+          - id: check
+            type: io.kestra.plugin.core.flow.If
+            condition: '{{ taskrun.value == "bad" }}'
+            then:
+              - id: boom
+                type: io.kestra.plugin.core.execution.Fail
+            else:
+              - id: fine
+                type: io.kestra.plugin.core.http.Request
+                uri: "http://localhost:9000/e?m={{ parents[1].taskrun.value }}"
+  - id: after
+    type: io.kestra.plugin.core.http.Request
+    uri: "http://localhost:9000/e?m=after"

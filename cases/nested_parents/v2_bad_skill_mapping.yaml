@@ -1,0 +1,21 @@
+id: x
+namespace: gym
+tasks:
+  - id: outer
+    type: io.kestra.plugin.core.flow.Loop
+    values: ["A", "B"]
+    concurrencyLimit: 1
+    tasks:
+      - id: middle
+        type: io.kestra.plugin.core.flow.Loop
+        values: ["m1", "m2"]
+        concurrencyLimit: 1
+        tasks:
+          - id: inner
+            type: io.kestra.plugin.core.flow.Loop
+            values: ["x", "y"]
+            concurrencyLimit: 1
+            tasks:
+              - id: leaf
+                type: io.kestra.plugin.core.http.Request
+                uri: "http://localhost:9000/e?m={{ item.parents[1].value }}-{{ item.parents[0].value }}-{{ item.value }}"

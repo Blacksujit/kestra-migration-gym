@@ -1,0 +1,13 @@
+id: x
+namespace: gym
+tasks:
+  - id: each
+    type: io.kestra.plugin.core.flow.Loop
+    values: ["PT4S", "PT2S", "PT0.1S"]
+    tasks:
+      - id: work
+        type: io.kestra.plugin.core.flow.Sleep
+        duration: "{{ item.value }}"
+      - id: done
+        type: io.kestra.plugin.core.http.Request
+        uri: "http://localhost:9000/e?m={{ item.value }}"

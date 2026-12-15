@@ -1,0 +1,12 @@
+id: x
+namespace: gym
+tasks:
+  - id: inherits
+    type: io.kestra.plugin.core.debug.Return
+    format: shared
+  - id: overrides
+    type: io.kestra.plugin.core.debug.Return
+    format: own
+  - id: report
+    type: io.kestra.plugin.core.http.Request
+    uri: "http://localhost:9000/e?m={{ outputs.inherits.value ?? 'none' }}-{{ outputs.overrides.value }}"

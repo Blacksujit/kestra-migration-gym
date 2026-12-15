@@ -1,0 +1,18 @@
+id: x
+namespace: gym
+tasks:
+  - id: outer
+    type: io.kestra.plugin.core.flow.ForEach
+    values: ["A", "B"]
+    tasks:
+      - id: middle
+        type: io.kestra.plugin.core.flow.ForEach
+        values: ["m1", "m2"]
+        tasks:
+          - id: inner
+            type: io.kestra.plugin.core.flow.ForEach
+            values: ["x", "y"]
+            tasks:
+              - id: leaf
+                type: io.kestra.plugin.core.http.Request
+                uri: "http://localhost:9000/e?m={{ parents[1].taskrun.value }}-{{ parents[0].taskrun.value }}-{{ taskrun.value }}"
