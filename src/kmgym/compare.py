@@ -7,6 +7,8 @@ import sys
 # allow_failure: https://github.com/kestra-io/kestra/issues/22705 (Loop loses the WARNING of an iteration)
 KNOWN_STATE_CHANGES = {"allow_failure": "SUCCESS"}
 
+# probe.py returns these without an "effects" key because the flow never ran.
+NEVER_RAN = {"REJECTED", "NOT_STARTED"}
 _VARIANT = re.compile(r"^v2_(good|bad)(_[A-Za-z0-9]+)*$")
 
 
@@ -34,6 +36,8 @@ def _check_records(name, runs):
         if not isinstance(status, int) or isinstance(status, bool):
             raise GradingError(f"{where}: 'save_status' must be an int, got {status!r}")
         effects = r.get("effects")
+        if "effects" not in r and r["outcome"] in NEVER_RAN:
+            continue
         if not isinstance(effects, list) or not all(isinstance(e, str) for e in effects):
             raise GradingError(f"{where}: 'effects' must be a list of strings, got {effects!r}")
 

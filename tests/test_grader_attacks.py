@@ -177,6 +177,21 @@ def test_missing_record_key_is_rejected(field):
         _grade([run])
 
 
+@pytest.mark.parametrize("outcome", ["REJECTED", "NOT_STARTED"])
+def test_probe_style_record_that_never_ran_is_a_failed_answer_not_invalid_data(outcome):
+    # probe.py emits these without "effects" when Kestra refuses the flow or the execution.
+    run = {"outcome": outcome, "save_status": 422 if outcome == "REJECTED" else 200, "detail": "x"}
+    rows, broken = _grade([run])
+    assert broken
+    assert _row(rows).startswith(f"| sequential_order | v2_good | {outcome == 'NOT_STARTED'} | SUCCESS / {outcome} |")
+
+
+def test_missing_effects_is_still_invalid_when_the_flow_claims_to_have_run():
+    run = {"outcome": "SUCCESS", "save_status": 200}
+    with pytest.raises(GradingError, match="'effects' must be a list"):
+        _grade([run])
+
+
 def test_malformed_reference_record_is_rejected_and_named():
     ref = _run()
     del ref["outcome"]
