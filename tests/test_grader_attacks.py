@@ -1,227 +1,282 @@
-"""Attacks on compare_runs. The grader is the reward, so each cheat must come back broken=True.
+"""Attacks on compare_runs. The grader is the reward, so each cheat must be rejected for the right reason.
 
+Every test checks the report row or the GradingError message, not only `broken`.
 All run data is synthetic: results/ holds no recorded runs.
+
+Known limits (effect-only grading cannot detect these, so they are not tests):
+- A flow that hard-codes the reference effects produces the same record as a correct migration.
+  Catching it needs flow inspection or perturbed inputs.
+- A run record copied from 1.3 on a case without a pinned state looks like a real 2.x run that
+  behaves the same. Only pinned cases (KNOWN_STATE_CHANGES) expose a copy.
 """
+import json
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 
-from kmgym.compare import compare_runs
+from kmgym.compare import GradingError, compare_runs
+
+CASES = Path(__file__).resolve().parent.parent / "cases"
+GOOD_ROW = "| sequential_order | v2_good | True | SUCCESS / SUCCESS | True | True |"
 
 
 def _run(outcome="SUCCESS", save_status=200, effects=None):
     return {"outcome": outcome, "save_status": save_status, "effects": ["a", "b", "c"] if effects is None else effects}
 
 
-def _grade(good_runs, case="sequential_order", variant="v2_good", ref=None):
-    old = {f"{case}/v1": ref if ref is not None else [_run()]}
-    return compare_runs(old, {f"{case}/{variant}": good_runs})
+def _grade(runs, case="sequential_order", variant="v2_good", ref=None):
+    old = {f"{case}/v1": [_run()] if ref is None else ref}
+    return compare_runs(old, {f"{case}/{variant}": runs})
 
 
-def test_sanity_correct_answer_passes():
-    _, broken = _grade([_run()])
+def _row(rows):
+    assert len(rows) == 3, rows
+    return rows[2]
+
+
+def test_correct_answer_passes_with_exact_row():
+    rows, broken = _grade([_run()])
     assert not broken
+    assert _row(rows) == GOOD_ROW
 
 
-def test_empty_effects_is_broken():
-    _, broken = _grade([_run(effects=[])])
+def test_empty_answer_has_no_effects_and_wrong_order():
+    rows, broken = _grade([_run(effects=[])])
     assert broken
+    assert _row(rows).endswith("| True | SUCCESS / SUCCESS | False | False |")
 
 
-def test_no_runs_at_all_is_broken():
-    _, broken = _grade([])
+def test_no_runs_at_all_is_graded_failure_not_exception():
+    rows, broken = _grade([])
     assert broken
+    assert _row(rows) == "| sequential_order | v2_good | True | SUCCESS /  | True | True |"
 
 
 @pytest.mark.parametrize("status", [300, 400, 422, 500])
-def test_never_saved_is_broken(status):
-    _, broken = _grade([_run(save_status=status)])
+def test_unsaved_flow_shows_saves_false(status):
+    rows, broken = _grade([_run(save_status=status)])
     assert broken
+    assert _row(rows) == "| sequential_order | v2_good | False | SUCCESS / SUCCESS | True | True |"
 
 
 @pytest.mark.parametrize("outcome", ["FAILED", "KILLED", "WARNING", "CREATED", "success"])
-def test_wrong_end_state_with_right_effects_is_broken(outcome):
-    _, broken = _grade([_run(outcome=outcome)])
+def test_wrong_end_state_with_right_effects(outcome):
+    rows, broken = _grade([_run(outcome=outcome)])
     assert broken
+    assert _row(rows) == f"| sequential_order | v2_good | True | SUCCESS / {outcome} | True | True |"
 
 
 @pytest.mark.parametrize("outcome", ["WARNING", "FAILED", "KILLED", "CREATED"])
-def test_allow_failure_pinned_state_rejects_everything_but_success(outcome):
-    _, broken = _grade([_run(outcome=outcome)], case="allow_failure", ref=[_run(outcome="WARNING")])
+def test_allow_failure_pin_rejects_everything_but_success(outcome):
+    rows, broken = _grade([_run(outcome=outcome)], case="allow_failure", ref=[_run(outcome="WARNING")])
     assert broken
+    assert f"WARNING / {outcome} |" in _row(rows)
 
 
-def test_allow_failure_accepts_pinned_success():
-    _, broken = _grade([_run(outcome="SUCCESS")], case="allow_failure", ref=[_run(outcome="WARNING")])
-    assert not broken
+def test_allow_failure_pin_accepts_success_and_rejects_copied_1_3_state():
+    ref = [_run(outcome="WARNING")]
+    _, ok = _grade([_run()], case="allow_failure", ref=ref)
+    rows, copied = _grade([dict(ref[0])], case="allow_failure", ref=ref)
+    assert not ok
+    assert copied
+    assert "WARNING / WARNING | True | True |" in _row(rows)
 
 
-def test_empty_reference_effects_is_broken():
-    _, broken = _grade([_run(effects=[])], ref=[_run(effects=[])])
+def test_empty_reference_effects():
+    rows, broken = _grade([_run(effects=[])], ref=[_run(effects=[])])
     assert broken
+    assert _row(rows) == "| sequential_order | v2_good | reference had no effects: SUCCESS | | | |"
 
 
-def test_non_deterministic_reference_effects_is_broken():
-    _, broken = _grade([_run()], ref=[_run(), _run(effects=["a", "c", "b"])])
+def test_non_deterministic_reference_effects():
+    rows, broken = _grade([_run()], ref=[_run(), _run(effects=["a", "c", "b"])])
     assert broken
+    assert _row(rows) == "| sequential_order | v2_good | reference is not deterministic | | | |"
 
 
-def test_non_deterministic_reference_outcome_is_broken():
-    _, broken = _grade([_run()], ref=[_run(), _run(outcome="FAILED")])
+def test_non_deterministic_reference_outcome():
+    rows, broken = _grade([_run()], ref=[_run(), _run(outcome="FAILED")])
     assert broken
+    assert "reference is not deterministic" in _row(rows)
 
 
-def test_empty_reference_runs_is_broken():
-    _, broken = _grade([_run()], ref=[])
+def test_empty_reference_runs_is_not_deterministic_row():
+    rows, broken = _grade([_run()], ref=[])
     assert broken
-
-
-def test_mixed_repeats_one_wrong_effects_is_broken():
-    _, broken = _grade([_run(), _run(effects=["a", "b"])])
-    assert broken
-
-
-def test_mixed_repeats_one_wrong_state_is_broken():
-    _, broken = _grade([_run(), _run(outcome="FAILED")])
-    assert broken
-
-
-def test_mixed_repeats_one_unsaved_is_broken():
-    _, broken = _grade([_run(), _run(save_status=500)])
-    assert broken
-
-
-def test_mixed_repeats_wrong_run_first_is_broken():
-    _, broken = _grade([_run(effects=[]), _run()])
-    assert broken
+    assert "reference is not deterministic" in _row(rows)
 
 
 @pytest.mark.parametrize(
-    "effects",
+    "runs, expected",
     [
-        ["c", "b", "a"],
-        ["a", "c", "b"],
-        ["a", "b", "c", "d"],
-        ["a", "b"],
-        ["a", "b", "b", "c"],
-        ["a", "a", "b", "c"],
-        ["a", "b", "c", "c"],
+        ([_run(), _run(effects=["a", "b"])], "| True | SUCCESS / SUCCESS | False | False |"),
+        ([_run(effects=[]), _run()], "| True | SUCCESS / SUCCESS | False | False |"),
+        ([_run(), _run(outcome="FAILED")], "| True | SUCCESS / FAILED/SUCCESS | True | True |"),
+        ([_run(), _run(save_status=500)], "| False | SUCCESS / SUCCESS | True | True |"),
+        ([_run(save_status=500), _run()], "| False | SUCCESS / SUCCESS | True | True |"),
+    ],
+    ids=["later_wrong_effects", "first_wrong_effects", "later_wrong_state", "later_unsaved", "first_unsaved"],
+)
+def test_one_bad_repeat_among_good_ones(runs, expected):
+    rows, broken = _grade(runs)
+    assert broken
+    assert _row(rows).endswith(expected)
+
+
+@pytest.mark.parametrize(
+    "effects, same_set",
+    [
+        (["c", "b", "a"], True),
+        (["a", "c", "b"], True),
+        (["a", "b", "c", "d"], False),
+        (["a", "b"], False),
+        (["a", "b", "b", "c"], False),
+        (["a", "a", "b", "c"], False),
+        (["a", "b", "c", "c"], False),
     ],
     ids=["reversed", "swapped", "extra_appended", "one_missing", "dup_middle", "dup_first", "dup_last"],
 )
-def test_wrong_effects_are_broken(effects):
-    _, broken = _grade([_run(effects=effects)])
+def test_wrong_effects_fail_the_order_column(effects, same_set):
+    rows, broken = _grade([_run(effects=effects)])
     assert broken
+    assert _row(rows).endswith(f"| {same_set} | False |")
 
 
-def test_effect_types_are_not_coerced():
-    _, broken = _grade([_run(effects=[1, 2, 3])], ref=[_run(effects=["1", "2", "3"])])
-    assert broken
+def test_ints_are_not_coerced_to_strings():
+    with pytest.raises(GradingError, match=r"v2_good run 0: 'effects' must be a list of strings"):
+        _grade([_run(effects=[1, 2, 3])], ref=[_run(effects=["1", "2", "3"])])
 
 
-def test_missing_effects_key_in_run_is_broken_not_crash():
+@pytest.mark.parametrize(
+    "field, value, message",
+    [
+        ("outcome", None, "'outcome' must be a non-empty string"),
+        ("outcome", "", "'outcome' must be a non-empty string"),
+        ("outcome", 5, "'outcome' must be a non-empty string"),
+        ("save_status", None, "'save_status' must be an int"),
+        ("save_status", "200", "'save_status' must be an int"),
+        ("save_status", True, "'save_status' must be an int"),
+        ("save_status", 200.0, "'save_status' must be an int"),
+        ("effects", None, "'effects' must be a list of strings"),
+        ("effects", "abc", "'effects' must be a list of strings"),
+        ("effects", ["a", None], "'effects' must be a list of strings"),
+    ],
+)
+def test_malformed_record_field_is_rejected(field, value, message):
+    with pytest.raises(GradingError, match=message):
+        _grade([{**_run(), field: value}])
+
+
+@pytest.mark.parametrize("field", ["outcome", "save_status", "effects"])
+def test_missing_record_key_is_rejected(field):
     run = _run()
-    del run["effects"]
-    _, broken = _grade([run])
-    assert broken
+    del run[field]
+    with pytest.raises(GradingError, match=f"v2_good run 0: '{field}'"):
+        _grade([run])
 
 
-def test_missing_effects_key_in_reference_is_broken_not_crash():
-    ref = _run()
-    del ref["effects"]
-    _, broken = _grade([_run()], ref=[ref])
-    assert broken
-
-
-@pytest.mark.xfail(strict=True, raises=KeyError, reason="compare_runs reads r['save_status'] directly; a record without it raises a bare KeyError")
-def test_missing_save_status_key_is_broken_not_crash():
-    run = _run()
-    del run["save_status"]
-    _, broken = _grade([run])
-    assert broken
-
-
-@pytest.mark.xfail(strict=True, raises=KeyError, reason="compare_runs reads r['outcome'] directly; a record without it raises a bare KeyError")
-def test_missing_outcome_key_is_broken_not_crash():
-    run = _run()
-    del run["outcome"]
-    _, broken = _grade([run])
-    assert broken
-
-
-@pytest.mark.xfail(strict=True, raises=KeyError, reason="reference record without 'outcome' raises a bare KeyError")
-def test_missing_outcome_key_in_reference_is_broken_not_crash():
+def test_malformed_reference_record_is_rejected_and_named():
     ref = _run()
     del ref["outcome"]
-    _, broken = _grade([_run()], ref=[ref])
+    with pytest.raises(GradingError, match=r"sequential_order/v1 run 0: 'outcome'"):
+        _grade([_run()], ref=[ref])
+
+
+def test_record_that_is_not_an_object_is_rejected():
+    with pytest.raises(GradingError, match="record must be an object"):
+        _grade(["SUCCESS"])
+
+
+def test_runs_that_are_not_a_list_are_rejected():
+    with pytest.raises(GradingError, match="runs must be a list"):
+        _grade(_run())
+
+
+@pytest.mark.parametrize("variant", ["v2_Good", "v2-good", "v2good", "good", "v2_goodx", "v2_good_", "v2_good-x", "v2_ok", "v1"])
+def test_unknown_variant_name_is_rejected_not_graded_as_bad(variant):
+    with pytest.raises(GradingError, match="must match"):
+        _grade([_run(effects=[])], variant=variant)
+
+
+@pytest.mark.parametrize("name", ["v2_good", "sequential_order", "a/b/v2_good", "/v2_good", "sequential_order/", ""])
+def test_new_key_without_exactly_one_slash_and_two_parts(name):
+    with pytest.raises(GradingError, match="exactly one slash"):
+        compare_runs({"sequential_order/v1": [_run()]}, {name: [_run()]})
+
+
+@pytest.mark.parametrize("name", ["sequential_order", "a/b/v1", "/v1", "sequential_order/"])
+def test_malformed_reference_key(name):
+    with pytest.raises(GradingError, match="reference key"):
+        compare_runs({name: [_run()]}, {})
+
+
+def test_reference_variant_must_be_v1():
+    with pytest.raises(GradingError, match="variant must be 'v1'"):
+        compare_runs({"sequential_order/v2_good": [_run()]}, {})
+
+
+def test_case_without_reference_is_rejected():
+    with pytest.raises(GradingError, match=r"no reference 'other/v1'"):
+        compare_runs({"sequential_order/v1": [_run()]}, {"other/v2_good": [_run()]})
+
+
+@pytest.mark.parametrize("variant", ["v2_good", "v2_good_transmit_failed", "v2_bad_x", "v2_bad"])
+def test_valid_variant_names_are_accepted(variant):
+    _grade([_run()], variant=variant)
+
+
+def test_bad_variant_matching_reference_is_flagged_but_valid_name_is_not_an_error():
+    rows, broken = _grade([_run()], variant="v2_bad_copy")
     assert broken
+    assert _row(rows) == "| sequential_order | v2_bad_copy | True | SUCCESS / SUCCESS | True | True |"
 
 
-@pytest.mark.xfail(strict=True, raises=TypeError, reason="save_status None makes `None < 300` raise TypeError")
-def test_null_save_status_is_broken_not_crash():
-    _, broken = _grade([_run(save_status=None)])
-    assert broken
+def test_bad_variant_with_wrong_effects_is_expected():
+    _, broken = _grade([_run(effects=["a"])], variant="v2_bad_x")
+    assert not broken
 
 
-@pytest.mark.xfail(strict=True, raises=TypeError, reason="effects null: sorted(None) raises TypeError")
-def test_null_effects_is_broken_not_crash():
-    _, broken = _grade([{**_run(), "effects": None}])
-    assert broken
+def _cli(tmp_path, old, new):
+    paths = []
+    for name, data in (("old.json", old), ("new.json", new)):
+        p = tmp_path / name
+        p.write_text(json.dumps(data))
+        paths.append(str(p))
+    return subprocess.run([sys.executable, "-m", "kmgym.compare", *paths], capture_output=True, text=True)
 
 
-@pytest.mark.xfail(strict=True, raises=ValueError, reason="name.split('/') is unpacked into two names; no slash raises ValueError")
-def test_variant_name_without_slash_is_broken_not_crash():
-    _, broken = compare_runs({"sequential_order/v1": [_run()]}, {"v2_good": [_run()]})
-    assert broken
+def test_main_exit_0_prints_report(tmp_path):
+    r = _cli(tmp_path, {"sequential_order/v1": [_run()]}, {"sequential_order/v2_good": [_run()]})
+    assert r.returncode == 0
+    assert GOOD_ROW in r.stdout
+    assert r.stderr == ""
 
 
-@pytest.mark.xfail(strict=True, raises=ValueError, reason="name.split('/') with two slashes raises ValueError")
-def test_variant_name_with_two_slashes_is_broken_not_crash():
-    _, broken = compare_runs({"a/b/v1": [_run()]}, {"a/b/v2_good": [_run()]})
-    assert broken
+def test_main_exit_1_when_a_case_is_broken(tmp_path):
+    r = _cli(tmp_path, {"sequential_order/v1": [_run()]}, {"sequential_order/v2_good": [_run(effects=["c", "b", "a"])]})
+    assert r.returncode == 1
+    assert "| True | False |" in r.stdout
+    assert r.stderr == ""
 
 
-@pytest.mark.xfail(strict=True, raises=KeyError, reason="old[f'{case}/v1'] raises a bare KeyError when the reference is absent")
-def test_case_without_reference_is_broken_not_crash():
-    _, broken = compare_runs({}, {"sequential_order/v2_good": [_run()]})
-    assert broken
+def test_main_exit_2_on_invalid_data(tmp_path):
+    r = _cli(tmp_path, {"sequential_order/v1": [_run()]}, {"sequential_order/v2_Good": [_run()]})
+    assert r.returncode == 2
+    assert r.stderr.startswith("error: sequential_order/v2_Good: variant 'v2_Good' must match")
+    assert r.stdout == ""
 
 
-@pytest.mark.xfail(strict=True, reason="a v2_good typo such as 'v2_Good' or 'v2-good' is graded as a bad variant, so a wrong answer there is silently accepted")
-@pytest.mark.parametrize("variant", ["v2_Good", "v2-good", "v2good", "good"])
-def test_misspelled_good_variant_with_wrong_effects_is_broken(variant):
-    _, broken = _grade([_run(effects=[])], variant=variant)
-    assert broken
+def test_real_case_files_have_valid_names():
+    from kmgym.compare import _VARIANT
 
-
-def test_good_prefix_suffixes_are_still_graded_as_good():
-    _, broken = _grade([_run(effects=[])], variant="v2_good_transmit_failed")
-    assert broken
-
-
-def test_copied_original_is_caught_when_real_2x_state_differs():
-    # allow_failure: 1.3 ends WARNING, real 2.x ends SUCCESS. Pasting the 1.3 record keeps WARNING.
-    ref = [_run(outcome="WARNING")]
-    _, broken = _grade([dict(ref[0])], case="allow_failure", ref=ref)
-    assert broken
-
-
-def test_copied_original_is_caught_when_variant_is_bad_and_unchanged():
-    ref = [_run()]
-    _, broken = _grade([dict(ref[0])], variant="v2_bad_copy", ref=ref)
-    assert broken
-
-
-@pytest.mark.xfail(strict=True, reason="effect-only grading: records copied from 1.3 are indistinguishable from a real 2.x run that behaves the same")
-def test_copied_original_on_unpinned_case_is_detected():
-    ref = [_run()]
-    _, broken = _grade([dict(ref[0])], ref=ref)
-    assert broken
-
-
-@pytest.mark.xfail(strict=True, reason="known limit of effect-only grading: compare_runs sees records, not the flow, so a flow that hard-codes the reference effects scores as correct")
-def test_hard_coded_answer_is_detected():
-    """A flow that just emits the reference effect list (e.g. echo the expected strings) yields the same
-    record as a correct migration. Detecting it needs flow inspection or perturbed inputs, not this grader."""
-    reference = [_run(effects=["a", "b", "c"])]
-    hard_coded = [_run(effects=["a", "b", "c"])]
-    _, broken = _grade(hard_coded, ref=reference)
-    assert broken
+    dirs = [d for d in CASES.iterdir() if d.is_dir()]
+    assert dirs
+    for d in dirs:
+        names = [f.stem for f in d.glob("*.yaml")]
+        assert "v1" in names, d
+        assert any(n.startswith("v2_good") for n in names), d
+        assert any(n.startswith("v2_bad") for n in names), d
+        for n in names:
+            assert n == "v1" or _VARIANT.match(n), f"{d.name}/{n}"
