@@ -24,3 +24,5 @@ Real runs found the following differences in `cases/`:
 - One product (Kestra).
 - One version jump (1.3 to 2.x).
 - No model baselines yet.
+- The grader compares effects only. A flow that hard-codes the reference effects scores as correct.
+- On a case without a pinned state, a run record copied from 1.3 is indistinguishable from a real 2.x run.
