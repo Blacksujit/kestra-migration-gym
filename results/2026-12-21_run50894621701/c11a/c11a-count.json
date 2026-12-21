@@ -1,0 +1,149 @@
+{
+  "counts": {
+    "n": 126,
+    "accepted": 105,
+    "rejected": 17,
+    "excluded_plugin_missing": 0,
+    "excluded_broken_input": 4,
+    "error": 0,
+    "rejected_warned": 17,
+    "rejected_silent": 0,
+    "accepted_with_install_notice": 0,
+    "details": [
+      {
+        "path": "additional-test-cases/calendar-custom-date.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"conditions\" (class io.kestra.plugin.core.trigger.Schedule), not marked as ignorable | Unrecognized field \"conditions\" (class io.kestra.plugin.core.trigger.Schedule), not marked as ignorable | Unrecognized field \"conditions\" (class io.kestra.plugin.core.trigger.Schedule), not mark"
+      },
+      {
+        "path": "additional-test-cases/ee-git-clone.yaml",
+        "class": "excluded_broken_input",
+        "warned": false,
+        "error": "Validation error: Invalid type: io.kestra.plugin.ee.git.Clone"
+      },
+      {
+        "path": "example-blueprints/airbyte-cloud-dbt.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable"
+      },
+      {
+        "path": "example-blueprints/airbyte-sync-parallel-with-dbt.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable | must not be null | must not be null | must not be null"
+      },
+      {
+        "path": "example-blueprints/argocd-single-tenant-wave-rollout.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable | Invalid type: io.kestra.plugin.core.flow.ForEach"
+      },
+      {
+        "path": "example-blueprints/ci-cd-github-webhook.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Invalid Flow: Missing inputs for Webhook Trigger 'github', missing inputs: 'payload'"
+      },
+      {
+        "path": "example-blueprints/copy-flows-to-new-tenant.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable"
+      },
+      {
+        "path": "example-blueprints/fivetran-sync-parallel-dbt-core.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable | must not be null | must not be null | must not be null | must not be null | must not be null | must not be null | must not be null | must not be null"
+      },
+      {
+        "path": "example-blueprints/get-all-namespaces.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable"
+      },
+      {
+        "path": "example-blueprints/git-flows-files-kv-sync-from-gitlab.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Invalid type: io.kestra.plugin.core.flow.ForEach | Invalid type: io.kestra.plugin.core.flow.ForEach | Invalid type: io.kestra.plugin.core.flow.ForEach"
+      },
+      {
+        "path": "example-blueprints/git-flows-files-kv-sync-to-gitlab.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable | Invalid type: io.kestra.plugin.core.flow.ForEach"
+      },
+      {
+        "path": "example-blueprints/hubspot-postgres-sync.yml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable | Invalid type: io.kestra.plugin.core.flow.ForEach | must not be null"
+      },
+      {
+        "path": "example-blueprints/huggingface_message_classification.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable | must not be null | must not be null"
+      },
+      {
+        "path": "example-blueprints/nutanix-safe-patching-workflow.yaml",
+        "class": "excluded_broken_input",
+        "warned": true,
+        "error": "Validation error: Invalid type: io.kestra.plugin.ee.nutanix.ahv.CreateVm"
+      },
+      {
+        "path": "example-blueprints/redis-set-parallel.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Invalid type: io.kestra.plugin.core.flow.ForEach"
+      },
+      {
+        "path": "example-blueprints/s3-map-over-objects.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Invalid type: io.kestra.plugin.core.flow.ForEach"
+      },
+      {
+        "path": "example-blueprints/salesforce-postgres-sync.yml",
+        "class": "excluded_broken_input",
+        "warned": true,
+        "error": "Validation error: Invalid type: io.kestra.plugin.ee.salesforce.Create"
+      },
+      {
+        "path": "example-blueprints/snowflake-query-trigger.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable | Invalid type: io.kestra.plugin.core.flow.ForEach | must not be null | must not be null"
+      },
+      {
+        "path": "example-blueprints/vm-event-based-cleanup.yaml",
+        "class": "excluded_broken_input",
+        "warned": true,
+        "error": "Validation error: Invalid type: io.kestra.plugin.ee.vmware.vcenter.Trigger"
+      },
+      {
+        "path": "example-blueprints/weekly-confluence-recap.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Invalid type: io.kestra.plugin.core.flow.ForEach | Invalid type: io.kestra.plugin.core.flow.ForEach"
+      },
+      {
+        "path": "example-blueprints/weekly-notion-recap.yaml",
+        "class": "rejected",
+        "warned": true,
+        "error": "Invalid type: io.kestra.plugin.core.flow.ForEach | Invalid type: io.kestra.plugin.core.flow.ForEach"
+      }
+    ]
+  },
+  "missing_groups_v1": [
+    "io.kestra.plugin.ee"
+  ],
+  "missing_groups_v2": [
+    "io.kestra.plugin.ee"
+  ],
+  "pool_rows": 413,
+  "pool_not_matching_committed": []
+}
