@@ -1,0 +1,19 @@
+id: x
+namespace: gym
+tasks:
+  - id: dag
+    type: io.kestra.plugin.core.flow.Dag
+    tasks:
+      - task:
+          id: boom
+          type: io.kestra.plugin.core.execution.Fail
+      - task:
+          id: wait
+          type: io.kestra.plugin.core.flow.Sleep
+          duration: PT5S
+      - task:
+          id: sibling_done
+          type: io.kestra.plugin.core.http.Request
+          uri: "http://localhost:9000/e?m=sibling_done"
+        dependsOn:
+          - wait

@@ -283,18 +283,32 @@ def test_main_exit_2_on_invalid_data(tmp_path):
     assert r.stdout == ""
 
 
-def test_real_case_files_have_valid_names():
-    from kmgym.compare import _VARIANT
+def _layout_problem(names):
+    from kmgym.compare import _OBSERVED, _VARIANT
 
+    for n in names:
+        if n != "v1" and not (_VARIANT.match(n) or _OBSERVED.match(n)):
+            return f"bad name {n}"
+    if "v1" not in names:
+        return "no v1"
+    if not any(n.startswith(("v2_bad", "v2_observed")) for n in names):
+        return "no v2_bad or v2_observed"
+    if not any(n.startswith(("v2_good", "v2_observed")) for n in names):
+        return "no v2_good or v2_observed"
+    return None
+
+
+def test_real_case_files_have_valid_names():
     dirs = [d for d in CASES.iterdir() if d.is_dir()]
     assert dirs
     for d in dirs:
-        names = [f.stem for f in d.glob("*.yaml")]
-        assert "v1" in names, d
-        assert any(n.startswith("v2_good") for n in names), d
-        assert any(n.startswith("v2_bad") for n in names), d
-        for n in names:
-            assert n == "v1" or _VARIANT.match(n), f"{d.name}/{n}"
+        assert _layout_problem([f.stem for f in d.glob("*.yaml")]) is None, d
+
+
+def test_case_layout_without_bad_or_observed_variant_is_rejected():
+    assert _layout_problem(["v1", "v2_good"]) == "no v2_bad or v2_observed"
+    assert _layout_problem(["v1", "v2_bad_x"]) == "no v2_good or v2_observed"
+    assert _layout_problem(["v1", "v2_observed_x"]) is None
 
 
 @pytest.mark.parametrize("args", [["missing.json", "new.json"], ["bad.json", "new.json"], ["new.json"]])
