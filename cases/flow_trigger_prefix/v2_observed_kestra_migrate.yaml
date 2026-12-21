@@ -1,0 +1,15 @@
+id: x
+namespace: company.team
+
+tasks:
+  - id: fired
+    type: io.kestra.plugin.core.http.Request
+    uri: "http://localhost:9000/e?m=downstream_fired"
+
+triggers:
+  - id: flow
+    type: io.kestra.plugin.core.trigger.Flow
+    dependsOn:
+      - when: "{{ trigger.namespace startsWith 'company.engineering' }}"
+        states:
+          - FAILED
