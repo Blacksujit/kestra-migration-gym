@@ -58,6 +58,19 @@ jobs:
           chmod +x kestra-migrate
       - name: Print --help
         run: ./kestra-migrate --help
+      - name: Check out kestra-migrate PR #15 at its head
+        uses: actions/checkout@v4
+        with:
+          repository: kestra-io/kestra2-flow-migration
+          ref: 6f55e403f371abf78e7aa8fcaa160544271f7f01
+          path: pr15-src
+      - uses: actions/setup-go@v5
+        with: { go-version-file: pr15-src/go.mod }
+      - name: Build kestra-migrate from PR #15
+        working-directory: pr15-src
+        run: |
+          go build -o ../kestra-migrate-pr15 .
+          ../kestra-migrate-pr15 --help
       - name: Migrate the listed cases
         env:
           # The update reminder on stderr would change the saved logs whenever a new release appears.
@@ -76,6 +89,24 @@ jobs:
               echo "::warning::$case: expected one output file, found: ${produced:-none}"
             fi
           done < cases/KESTRA_MIGRATE.txt
+      - name: Migrate the PR #15 cases
+        env:
+          # The update reminder on stderr would change the saved logs whenever a new release appears.
+          KESTRA_MIGRATE_NO_UPDATE_CHECK: "1"
+        run: |
+          while read -r case; do
+            [ -n "$case" ] || continue
+            out=$(mktemp -d)
+            rc=0
+            ./kestra-migrate-pr15 --out "$out" "cases/$case/v1.yaml" 2> "cases/$case/kestra_migrate_pr15.log" || rc=$?
+            echo "exit=$rc" >> "cases/$case/kestra_migrate_pr15.log"
+            produced=$(find "$out" -type f -name '*.y*ml')
+            if [ "$(echo "$produced" | grep -c .)" = 1 ]; then
+              mv "$produced" "cases/$case/v2_good_pr15.yaml"
+            else
+              echo "::warning::$case: expected one output file, found: ${produced:-none}"
+            fi
+          done < cases/KESTRA_MIGRATE_PR15.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: kestra-migrate-output, path: cases/ }
