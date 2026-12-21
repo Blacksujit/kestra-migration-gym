@@ -114,12 +114,18 @@ def run(source, flow_id):
     return {**result, "outcome": state, "effects": effects}
 
 
+class SearchFailed(Exception):
+    pass
+
+
 def find_execution(namespace, flow_id):
-    """First execution of a flow, or None. GET /executions?namespace&flowId exists on 1.3 and 2.x."""
+    """First execution of a flow, or None. GET /executions?namespace&flowId exists on 1.3 and 2.x.
+    Raises SearchFailed on any other reply, so an API error is never read as "not triggered"."""
     query = urllib.parse.urlencode({"namespace": namespace, "flowId": flow_id, "size": 10})
     status, found = call("GET", f"/executions?{query}")
-    results = found.get("results") if status == 200 and isinstance(found, dict) else None
-    return results[0] if results else None
+    if status != 200 or not isinstance(found, dict) or not isinstance(found.get("results"), list):
+        raise SearchFailed({"status": status, "body": found})
+    return found["results"][0] if found["results"] else None
 
 
 def delete_flow(namespace, flow_id):
@@ -164,7 +170,10 @@ def _trigger_steps(source, upstream_source, flow_id, saved):
     result["upstream_outcome"] = wait_state(execution["id"])
     outcome, deadline = "NOT_TRIGGERED", time.time() + TRIGGER_WAIT_S
     while True:
-        found = find_execution(namespace, flow_id)
+        try:
+            found = find_execution(namespace, flow_id)
+        except SearchFailed as error:
+            return {**result, "outcome": "SEARCH_FAILED", "detail": error.args[0]}
         if found:
             outcome = wait_state(found["id"])
             break

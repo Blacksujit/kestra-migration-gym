@@ -13,9 +13,10 @@ PLAIN = "id: x\nnamespace: gym\ntasks: []\n"
 class FakeKestra:
     """Stands in for the Kestra API and the clock. Every sleep moves the clock forward."""
 
-    def __init__(self, fires=True, delete_status=200, save_status=200):
+    def __init__(self, fires=True, delete_status=200, save_status=200, search_status=200):
         self.now, self.calls, self.flows = 1000.0, [], set()
         self.fires, self.delete_status, self.save_status = fires, delete_status, save_status
+        self.search_status = search_status
         self.executions = {}
 
     def time(self):
@@ -37,6 +38,8 @@ class FakeKestra:
             self.executions[f"e-{flow_id}"] = (ns, flow_id)
             return 200, {"id": f"e-{flow_id}"}
         if method == "GET" and path.startswith("/executions?"):
+            if self.search_status != 200:
+                return self.search_status, "server error"
             flow_id = path.split("flowId=")[1].split("&")[0]
             hit = [{"id": f"e-{i}"} for _, i in self.executions.values() if i == flow_id]
             if not hit and self.fires and any(i.endswith("-up") for _, i in self.executions.values()):
@@ -86,6 +89,15 @@ def test_no_downstream_execution_is_not_triggered_and_flows_are_still_deleted(ke
         ("DELETE", "/flows/company.team/case-0"),
         ("DELETE", "/flows/company.engineering.probe/case-0-up"),
     ]
+
+
+def test_failed_execution_search_is_not_read_as_not_triggered(kestra):
+    # NOT_TRIGGERED is the result C12 rests on, so an API error must not look like it.
+    fake = kestra(search_status=500)
+    result = probe.run_trigger(DOWN, UP, "case-0")
+    assert result["outcome"] == "SEARCH_FAILED"
+    assert result["detail"] == {"status": 500, "body": "server error"}
+    assert len([c for c in fake.calls if c[0] == "DELETE"]) == 2
 
 
 def test_failed_delete_is_recorded(kestra):
