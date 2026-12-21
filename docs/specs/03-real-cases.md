@@ -63,3 +63,14 @@ Model baselines (spec 04), the systematic related-work search, cover image. Clai
 ## Delegation
 
 Sampling script, adaptation and drafts: a Sonnet subagent in a worktree, from `drafts/cc-brief-07-real-cases.md`. I check each provenance link and adaptation diff myself before CI runs.
+
+## Amendment 1 (2026-12-21): blueprints gave no cases; sample migration issues instead
+
+**Blueprint result (recorded as a negative result, not dropped).** `scripts/sample_blueprints.py` scanned 690 blueprint flows. 288 use a changed construct, 232 need a secret or service with no recorder stand-in, and 53 were held for review. Only 3 were selected, and all 3 were excluded at adaptation (`cases/SAMPLE.md`). The held flows were also checked by hand. The ForEach ones with scripts only print or write temp files, so they would fail gate 2 (no external effect) even with every plugin present. A one-off CI run (50800838912) showed that a script task runs on both images only when the Docker socket is mounted. So with the gym's current observation (recorder calls only), 0 of the 288 blueprints are testable. Blueprints are demos: they either call real services or only print. This limit is stated next to any claim built on cases.
+
+**New source (rule fixed before any issue is read).**
+1. Pool: issues in `kestra-io/kestra` and `kestra-io/agent-skills`, created on or after 2026-09-07 (the v2.0.0 release), that match the GitHub search `migration` or `upgrade` or `migrate`. The issues are listed by `gh api search/issues` on the mining date, and the date and totals are recorded.
+2. Mechanical filter: the body or a comment contains a YAML block with a top-level `tasks:` key.
+3. Classification by hand, written per issue in `cases/SAMPLE_ISSUES.md`. An issue is in if both hold: (a) it reports a flow that behaved differently, failed, or needed a change when moved from 1.x to 2.x; (b) the flow can be rebuilt from the issue text without inventing tasks. Every other issue gets a reason. Issues already behind a case (agent-skills#68, #80) are counted and marked `already a case`.
+4. Cases follow "Building a case" above. `v2_bad_*` is the migration the reporter says broke (it is documented by the issue itself). `v2_good` is the fix from the maintainers' reply or the guide; if there is none, the case has no good variant and says so. The adaptation rules and gates are unchanged.
+5. C9 becomes: of the N in-scope issues that pass the gates, k have a broken migration that 2.1.1 saves and runs to the same end state as 1.3 with different effects. The denominator is issues, and the limit is stated: these are reported problems, a sample biased toward failures, not a rate over all migrations. C10 (blueprint upstream migrations) is dropped for now, with the reason above.
