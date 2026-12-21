@@ -1,6 +1,6 @@
 # Spec 04: test kestra-migrate by running what it produces
 
-Status: draft, awaiting the user's approval (2026-12-21).
+Status: approved for build (2026-12-21), with Amendment 1 below.
 
 ## Question
 
@@ -58,3 +58,12 @@ ForEach and `pluginDefaults` (warn-only: the tool does not rewrite them, so ther
 ## Delegation
 
 Case YAML and the probe extension: a Sonnet subagent in a worktree with a brief. I check each case against the guide, and every CI result, before anything is written up.
+
+## Amendment 1 (2026-12-21, before any build)
+
+Found while writing brief 10, from reading `compare.py` and the kestra-migrate release list:
+- **Binary.** Use the official release `2.6.14` (linux_amd64), not `go build`. Its code equals `afd42ea`: the compare `2.6.14...afd42ea` is 2 commits ahead, and they touch only `.github/workflows/auto-release.yml` and `security-scan.yml`. It is also what users install. Its sha256 (`d1799b94c3e849173661858c828b58b5b6b3a5895a8f5cfc5441bd67ea0e5783`, from the release's `checksums.txt`) is pinned in the workflow, and the job fails if the file does not match.
+- **Unlabelled variants.** `compare.py` accepts only `v2_good*` and `v2_bad*`. Output whose verdict is a result and not an expectation gets the prefix `v2_observed_`: the tool's output is `v2_observed_kestra_migrate.yaml`. Such rows are shown with their verdict but never make the run fail. Spec 03's `v2_upstream` becomes `v2_observed_upstream` when that branch is merged.
+- **Case 3** has no `v2_good`: kestra#22377 says the guide's fix may not restore the 1.x effects, so its guide migration is `v2_observed_guide`.
+- **Warnings.** The tool has no JSON output. Its stderr is saved per case as `kestra_migrate.log` and checked like the YAML.
+- **Committed output.** CI regenerates the tool output on every push and fails if it differs from the committed files (`git diff --exit-code`, the same pattern as the mutation job). The first committed copy comes from that job's artifact, not from a local run.
