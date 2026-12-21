@@ -10,12 +10,12 @@ This repo runs the old flow on Kestra 1.3, the migrated flow on Kestra 2.x, and 
 Replay the stored results of a real CI run (needs only Python):
 
 ```
-pip install -e .[notebooks]
+pip install -e .[notebooks] jupyterlab
 python -m kmgym.compare results/2026-12-21_run50784414100/v1.json results/2026-12-21_run50784414100/v2.json
 jupyter lab notebooks/01_the_problem.ipynb
 ```
 
-Start with [notebook 01](notebooks/01_the_problem.ipynb). Live mode (`KMGYM_LIVE=1`) needs Docker.
+Start with [notebook 01](notebooks/01_the_problem.ipynb). Live mode (`KMGYM_LIVE=1`) needs Docker on Linux.
 
 ## Findings so far
 

@@ -1,3 +1,4 @@
+import os
 import pathlib
 
 import pytest
@@ -6,10 +7,13 @@ nbformat = pytest.importorskip("nbformat")
 nbclient = pytest.importorskip("nbclient")
 
 NOTEBOOKS = pathlib.Path(__file__).resolve().parent.parent / "notebooks"
+# Replay unless KMGYM_LIVE=1 (the kernel inherits it); live starts two Kestra servers, so it needs longer.
+LIVE = os.environ.get("KMGYM_LIVE") == "1"
 
 
 @pytest.mark.parametrize("path", sorted(NOTEBOOKS.glob("*.ipynb")), ids=lambda p: p.name)
-def test_notebook_runs_in_replay_mode(path, monkeypatch):
-    monkeypatch.delenv("KMGYM_LIVE", raising=False)
+def test_notebook_runs(path):
     nb = nbformat.read(path, as_version=4)
-    nbclient.NotebookClient(nb, timeout=120, resources={"metadata": {"path": str(NOTEBOOKS)}}).execute()
+    nbclient.NotebookClient(nb, timeout=1500 if LIVE else 120, resources={"metadata": {"path": str(NOTEBOOKS)}}).execute()
+    mode = next(o for c in nb.cells if c.cell_type == "code" for o in c.get("outputs", []) if "mode" in o.get("text", "").lower())
+    assert ("live" in mode["text"].lower()) == LIVE, mode["text"]
