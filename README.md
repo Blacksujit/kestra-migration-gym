@@ -26,6 +26,20 @@ Real runs found the following differences in `cases/`:
 - `plugin_defaults/`: dropped default.
 - `allow_failure/`: known upstream change, kestra#22705.
 
+All 9 variants from [CI run 50784414100](https://github.com/Blacksujit/kestra-migration-gym/actions/runs/50784414100) (raw data in `results/2026-12-21_run50784414100/`). Every `v2_bad*` variant is saved by 2.x, and 3 of the 4 end in the same state as on 1.3, so only their effects show the difference. The `allow_failure` good variants end `SUCCESS` instead of `WARNING` because no 2.1.1 migration can keep that state (kestra#22705); the grader pins this change.
+
+| case | variant | 2.x saves it | state 1.3 / 2.x | same effects | same order |
+|---|---|---|---|---|---|
+| allow_failure | v2_bad_dropped_guard | True | WARNING / FAILED | False | False |
+| allow_failure | v2_good | True | WARNING / SUCCESS | True | True |
+| allow_failure | v2_good_transmit_failed | True | WARNING / SUCCESS | True | True |
+| nested_parents | v2_bad_skill_mapping | True | SUCCESS / SUCCESS | False | False |
+| nested_parents | v2_good | True | SUCCESS / SUCCESS | True | True |
+| plugin_defaults | v2_bad_dropped | True | SUCCESS / SUCCESS | False | False |
+| plugin_defaults | v2_good | True | SUCCESS / SUCCESS | True | True |
+| sequential_order | v2_bad_default_concurrency | True | SUCCESS / SUCCESS | True | False |
+| sequential_order | v2_good | True | SUCCESS / SUCCESS | True | True |
+
 ## Limits
 
 - Four hand-written cases only.
