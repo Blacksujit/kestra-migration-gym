@@ -286,6 +286,7 @@ def test_main_exit_2_on_invalid_data(tmp_path):
 def _layout_problem(names):
     from kmgym.compare import _OBSERVED, _VARIANT
 
+    names = [n for n in names if n != "upstream"]  # the trigger cases' upstream flow is not a variant
     for n in names:
         if n != "v1" and not (_VARIANT.match(n) or _OBSERVED.match(n)):
             return f"bad name {n}"
@@ -309,6 +310,14 @@ def test_case_layout_without_bad_or_observed_variant_is_rejected():
     assert _layout_problem(["v1", "v2_good"]) == "no v2_bad or v2_observed"
     assert _layout_problem(["v1", "v2_bad_x"]) == "no v2_good or v2_observed"
     assert _layout_problem(["v1", "v2_observed_x"]) is None
+
+
+def test_upstream_is_allowed_in_the_layout_but_is_not_a_variant():
+    assert _layout_problem(["upstream", "v1", "v2_observed_x"]) is None
+    assert _layout_problem(["upstream", "v1"]) == "no v2_bad or v2_observed"
+    assert _layout_problem(["upstream", "v1", "v2_good"]) == "no v2_bad or v2_observed"
+    assert _layout_problem(["upstream_x", "v1", "v2_observed_x"]) == "bad name upstream_x"
+    assert _layout_problem(["v1", "v2_observed_x", "upstream2"]) == "bad name upstream2"
 
 
 @pytest.mark.parametrize("args", [["missing.json", "new.json"], ["bad.json", "new.json"], ["new.json"]])
