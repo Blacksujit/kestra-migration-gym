@@ -1,7 +1,7 @@
 Notebooks:
 
 1. `01_the_problem.ipynb`: a migrated flow that Kestra 2.x accepts and runs to `SUCCESS`, yet behaves differently. Ready.
-2. `02_the_grader.ipynb` (planned)
+2. `02_the_grader.ipynb`: which grader checks matter. Five graders, each adding one check, scored on the stored run, plus a mutation analysis of the grader. Replay only. Ready.
 3. `03_baselines.ipynb` (planned)
 4. `04_results.ipynb` (planned)
 
