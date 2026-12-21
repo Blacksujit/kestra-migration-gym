@@ -19,5 +19,6 @@ Status: `proven` = CI-run evidence and an `assert` behind it; `supported` = evid
 - 4 cases. A rate needs more cases and, ideally, real migrated flows.
 - Real blueprints gave no cases (spec 03, Amendment 1; `cases/SAMPLE.md`): of 690 blueprint flows, 288 use a changed construct, but 0 are testable with recorder-only observation. They call real services or only print.
 - Real migration issues gave no cases (`cases/SAMPLE_ISSUES.md`): of 122 issues in `kestra-io/kestra` and `kestra-io/agent-skills` since the v2.0.0 release, 17 show a flow, 0 are in scope, 4 need review, and the 2 behind existing cases (agent-skills#68, #80) do not pass the filter. Public reports of migration mistakes are rare, so demand for a migration grader is not shown by issues.
+- The Parallel/Dag `onChildFailure` change (spec 04, C13) gave no case: on these flows 1.3.52 already ended the execution `FAILED` at once and never started the waiting sibling, the same observable result as 2.1.1 (CI run 50848516171; spec 04, Amendment 3). The guide's "in 1.x, the other tasks kept running" held only for a task already running in the worker.
 - No model baselines: whether models make these mistakes is open.
 - C7 needs a systematic search, not five papers.

@@ -9,7 +9,4 @@
 
 The `allow_failure` good variants end `SUCCESS` instead of `WARNING` on 2.1.1: [kestra#22705](https://github.com/kestra-io/kestra/issues/22705), open on 2026-12-21.
 
-| case / variant | source | upstream status (checked 2026-12-21) |
-|---|---|---|
-| `parallel_child_failure/v2_observed_guide` | The "After" block of the [Parallel and Dag onChildFailure guide](https://kestra.io/docs/migration-guide/v2.0.0/parallel-dag-on-child-failure) (kestra-io/docs `ce76b0c83b99b1b7d21447570fec9ac946e7203f`): `onChildFailure: CONTINUE` on the Parallel. Observed, not graded: [kestra#22377](https://github.com/kestra-io/kestra/issues/22377) reports that CONTINUE still stops Sequential branches. | kestra#22377 open |
-| `dag_child_failure/v2_good` | The guide's Dag example (same page): `onChildFailure: CONTINUE` on the Dag. 2.1.1 is past 2.0.8, where the Dag default became FAIL. | none |
+The Parallel and Dag `onChildFailure` cases (spec 04, C13) were removed after CI run 50848516171: see spec 04, Amendment 3.

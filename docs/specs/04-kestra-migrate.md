@@ -71,3 +71,15 @@ Found while writing brief 10, from reading `compare.py` and the kestra-migrate r
 ## Amendment 2 (2026-12-21, during the build)
 
 A flat Parallel cannot show C13 with recorder-only observation: a Sleep and a Request are concurrent siblings, so the effect arrives at once on both versions. Its only difference is the sibling's task state, which the probe does not compare. So cases 1 and 3 merge into `parallel_child_failure` (the sleeping sibling is a Sequential branch), and the guide migration there is `v2_observed_guide`, not `v2_good` (kestra#22377). C13's "the guide's fix restores the effect" is tested on `dag_child_failure` only. The case-layout test accepts a case with no `v2_bad` or no `v2_good` when it has a `v2_observed_*` variant.
+
+## Amendment 3 (2026-12-21, after CI run 50848516171): C13 is a negative result
+
+C13 assumed that on 1.3.52 a sibling keeps running after a child fails. The run shows it does not, for flows of this shape:
+- `parallel_child_failure/v1` on 1.3.52 (server log of the v1 job, both repeats): `boom` fails, the execution ends `FAILED` about 0.1 s later, the `wait` Sleep that had already started finishes `SUCCESS` 5 s later in the worker, and `sibling_done` is never started (no task run exists for it).
+- `dag_child_failure/v1`: `FAILED`, no effects, `wait` ends `SUCCESS`. The server log is cut off before this execution started, so its timeline is not shown.
+- Both flows saved and validated cleanly on 1.3.52, so the cause is not the case YAML.
+- On 2.1.1 every variant (the tool's output and the guide's `onChildFailure: CONTINUE` migrations) ends `FAILED` with no effects.
+
+So 1.3.52 and 2.1.1 give the same observable result, and there is no silent difference here for kestra-migrate to miss. The guide's "in 1.x, the other tasks kept running" holds only for a task already running in the worker. Whether 2.x stops such a task instead of letting it finish was not tested: it needs one task that works and then calls the recorder (a Script task, so a Docker runner), and was not pursued.
+
+Decision (user, 2026-12-21): C13 is recorded as a negative result in `paper/CLAIMS.md` (gaps) and both cases are removed. The run's results stay in `results/2026-12-21_run50848516171/` as the evidence. `cases/KESTRA_MIGRATE.txt` is empty until the next case, so the `migrate` job does nothing. Nothing goes upstream for C13.
