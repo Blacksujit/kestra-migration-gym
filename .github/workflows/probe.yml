@@ -43,3 +43,12 @@ jobs:
       - run: |
           set -o pipefail
           python -m kmgym.compare v1.json v2.json | tee -a "$GITHUB_STEP_SUMMARY"
+  notebooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .[notebooks] pytest
+      - run: python -m pytest -q
