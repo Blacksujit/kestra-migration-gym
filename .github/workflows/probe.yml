@@ -149,3 +149,93 @@ jobs:
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
       - run: python -m pytest -q tests/test_notebooks.py
         env: { KMGYM_LIVE: "1" }
+  corpus-migrate:
+    # C11(a): runs the released kestra-migrate once per file on the tool's own corpus and records which files it rewrites.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: kestra-io/kestra2-flow-migration
+          ref: afd42ea9e61aa228c7523e8e01ff6facade3b221
+          path: corpus-src
+      - name: Download kestra-migrate 2.6.14 and check its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download 2.6.14 -R kestra-io/kestra2-flow-migration -p kestra-migrate_2.6.14_linux_amd64 -O kestra-migrate
+          echo "d1799b94c3e849173661858c828b58b5b6b3a5895a8f5cfc5441bd67ea0e5783  kestra-migrate" | sha256sum -c -
+          chmod +x kestra-migrate
+      - name: Run it once per input file
+        env:
+          KESTRA_MIGRATE_NO_UPDATE_CHECK: "1"
+        run: |
+          n=0
+          while IFS= read -r file; do
+            mkdir -p "work/$n/out"
+            printf '%s\n' "${file#corpus-src/input-flows/}" > "work/$n/path"
+            rc=0
+            ./kestra-migrate --out "work/$n/out" "$file" 2> "work/$n/stderr.log" > /dev/null || rc=$?
+            echo "exit=$rc" >> "work/$n/stderr.log"
+            # --check marks a V2Incompatible warning with a red "✗"; the default mode prints no such marker.
+            ./kestra-migrate --check "$file" > "work/$n/check.log" 2>&1 || true
+            n=$((n + 1))
+          done < <(find corpus-src/input-flows -type f \( -name '*.yaml' -o -name '*.yml' \) | LC_ALL=C sort)
+          echo "ran $n files"
+      - run: pip install -e .
+      - run: python -m kmgym.c11 pool --corpus corpus-src --work work --dest pool
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pool, path: pool/ }
+  c11a-validate:
+    needs: corpus-migrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { major: v1, image: "kestra/kestra:v1.3.52" }
+          - { major: v2, image: "kestra/kestra:v2.1.1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pool, path: pool }
+      - name: Start Kestra
+        run: |
+          docker run -d --name kestra --network host -e KESTRA_CONFIGURATION='
+          kestra:
+            server:
+              basic-auth:
+                username: admin@kestra.io
+                password: Admin1234!
+          ' ${{ matrix.image }} server local
+      - run: pip install -e .
+      - run: python -m kmgym.c11 validate --major ${{ matrix.major }} --pool pool/pool.json --out c11a-${{ matrix.major }}.json
+      - if: always()
+        run: |
+          docker logs kestra > "kestra-c11a-${{ matrix.major }}.log" 2>&1
+          tail -50 "kestra-c11a-${{ matrix.major }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "c11a-${{ matrix.major }}", path: "c11a-${{ matrix.major }}.json" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "kestra-log-c11a-${{ matrix.major }}", path: "kestra-c11a-${{ matrix.major }}.log" }
+  c11a-count:
+    needs: c11a-validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "c11a-v*", merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: pool, path: pool }
+      - run: pip install -e .
+      - run: |
+          set -o pipefail
+          python -m kmgym.c11 count c11a-v1.json c11a-v2.json pool/pool.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: c11a-count, path: c11a-count.json }
