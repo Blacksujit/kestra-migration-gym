@@ -1,0 +1,6 @@
+id: x
+namespace: company.engineering.probe
+
+tasks:
+  - id: fail
+    type: io.kestra.plugin.core.execution.Fail
