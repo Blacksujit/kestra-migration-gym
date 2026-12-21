@@ -48,10 +48,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }  # mutation.py records the last commit that changed compare.py
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -e .[notebooks] pytest
       - run: python -m pytest -q
+      - name: Re-run the mutation analysis; the committed table must still match
+        run: |
+          latest=$(ls results/mutation/*.md | sort | tail -1)
+          python scripts/mutation.py --date "$(basename "$latest" .md)"
+          git diff --exit-code results/mutation/
   notebook-live:
     # Manual only: starts both Kestra versions, so it takes several minutes.
     if: github.event_name == 'workflow_dispatch'

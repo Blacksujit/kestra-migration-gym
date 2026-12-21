@@ -11,4 +11,4 @@ Each section may cite only claims from `CLAIMS.md` with status `proven` or `supp
 5. **Limits.** Few hand-written cases, one engine, one version jump, effects-only grading can be gamed by hard-coding effects.
 6. **Next.** More cases from real flows, model baselines, other engines.
 
-Not started: writing. The first draft starts when C2 to C5 are `proven` and the case provenance gap is closed.
+Not started: writing. C1 to C5 and C8 are `proven`; the first draft waits for more cases (see the gaps in `CLAIMS.md`).
