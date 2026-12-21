@@ -28,10 +28,15 @@ jobs:
       - run: pip install -e .
       - run: python -m kmgym.probe --major ${{ matrix.major }} --out ${{ matrix.major }}.json
       - if: always()
-        run: docker logs kestra 2>&1 | tail -150
+        run: |
+          docker logs kestra > "kestra-${{ matrix.major }}.log" 2>&1
+          tail -150 "kestra-${{ matrix.major }}.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "${{ matrix.major }}", path: "${{ matrix.major }}.json" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "kestra-log-${{ matrix.major }}", path: "kestra-${{ matrix.major }}.log" }
   compare:
     needs: run
     runs-on: ubuntu-latest
