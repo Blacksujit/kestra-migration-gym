@@ -1,0 +1,246 @@
+{
+  "allow_failure/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "allow-failure-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "WARNING",
+      "effects": [
+        "ok1",
+        "ok2",
+        "after"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "allow-failure-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "WARNING",
+      "effects": [
+        "ok1",
+        "ok2",
+        "after"
+      ]
+    }
+  ],
+  "flow_trigger_prefix/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "flow-trigger-prefix-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstream_outcome": "FAILED",
+      "outcome": "SUCCESS",
+      "effects": [
+        "downstream_fired"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "flow-trigger-prefix-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstream_outcome": "FAILED",
+      "outcome": "SUCCESS",
+      "effects": [
+        "downstream_fired"
+      ]
+    }
+  ],
+  "nested_parents/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "nested-parents-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "A-m1-x",
+        "A-m1-y",
+        "A-m2-x",
+        "A-m2-y",
+        "B-m1-x",
+        "B-m1-y",
+        "B-m2-x",
+        "B-m2-y"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "nested-parents-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "A-m1-x",
+        "A-m1-y",
+        "A-m2-x",
+        "A-m2-y",
+        "B-m1-x",
+        "B-m1-y",
+        "B-m2-x",
+        "B-m2-y"
+      ]
+    }
+  ],
+  "plugin_defaults/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "plugin-defaults-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "shared-own"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "plugin-defaults-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "shared-own"
+      ]
+    }
+  ],
+  "sequential_order/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "sequential-order-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "PT4S",
+        "PT2S",
+        "PT0.1S"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "sequential-order-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "PT4S",
+        "PT2S",
+        "PT0.1S"
+      ]
+    }
+  ]
+}

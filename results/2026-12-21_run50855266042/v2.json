@@ -1,0 +1,574 @@
+{
+  "allow_failure/v2_bad_dropped_guard": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "allow-failure-v2-bad-dropped-guard-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "FAILED",
+      "effects": [
+        "ok1"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "allow-failure-v2-bad-dropped-guard-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "FAILED",
+      "effects": [
+        "ok1"
+      ]
+    }
+  ],
+  "allow_failure/v2_good": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "allow-failure-v2-good-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "ok1",
+        "ok2",
+        "after"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "allow-failure-v2-good-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "ok1",
+        "ok2",
+        "after"
+      ]
+    }
+  ],
+  "allow_failure/v2_good_transmit_failed": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "allow-failure-v2-good-transmit-failed-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "ok1",
+        "ok2",
+        "after"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "allow-failure-v2-good-transmit-failed-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "ok1",
+        "ok2",
+        "after"
+      ]
+    }
+  ],
+  "flow_trigger_prefix/v2_good_pr15": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "flow-trigger-prefix-v2-good-pr15-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstream_outcome": "FAILED",
+      "outcome": "SUCCESS",
+      "effects": [
+        "downstream_fired"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "flow-trigger-prefix-v2-good-pr15-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstream_outcome": "FAILED",
+      "outcome": "SUCCESS",
+      "effects": [
+        "downstream_fired"
+      ]
+    }
+  ],
+  "flow_trigger_prefix/v2_observed_kestra_migrate": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "flow-trigger-prefix-v2-observed-kestra-migrate-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstream_outcome": "FAILED",
+      "outcome": "NOT_TRIGGERED",
+      "effects": []
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "flow-trigger-prefix-v2-observed-kestra-migrate-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstream_outcome": "FAILED",
+      "outcome": "NOT_TRIGGERED",
+      "effects": []
+    }
+  ],
+  "nested_parents/v2_bad_skill_mapping": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "nested-parents-v2-bad-skill-mapping-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "m1-A-x",
+        "m1-A-y",
+        "m2-A-x",
+        "m2-A-y",
+        "m1-B-x",
+        "m1-B-y",
+        "m2-B-x",
+        "m2-B-y"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "nested-parents-v2-bad-skill-mapping-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "m1-A-x",
+        "m1-A-y",
+        "m2-A-x",
+        "m2-A-y",
+        "m1-B-x",
+        "m1-B-y",
+        "m2-B-x",
+        "m2-B-y"
+      ]
+    }
+  ],
+  "nested_parents/v2_good": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "nested-parents-v2-good-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "A-m1-x",
+        "A-m1-y",
+        "A-m2-x",
+        "A-m2-y",
+        "B-m1-x",
+        "B-m1-y",
+        "B-m2-x",
+        "B-m2-y"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "nested-parents-v2-good-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "A-m1-x",
+        "A-m1-y",
+        "A-m2-x",
+        "A-m2-y",
+        "B-m1-x",
+        "B-m1-y",
+        "B-m2-x",
+        "B-m2-y"
+      ]
+    }
+  ],
+  "plugin_defaults/v2_bad_dropped": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "plugin-defaults-v2-bad-dropped-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "none-own"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "plugin-defaults-v2-bad-dropped-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "none-own"
+      ]
+    }
+  ],
+  "plugin_defaults/v2_good": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "plugin-defaults-v2-good-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "shared-own"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "plugin-defaults-v2-good-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "shared-own"
+      ]
+    }
+  ],
+  "sequential_order/v2_bad_default_concurrency": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "sequential-order-v2-bad-default-concurrency-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "PT0.1S",
+        "PT2S",
+        "PT4S"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "sequential-order-v2-bad-default-concurrency-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "PT0.1S",
+        "PT2S",
+        "PT4S"
+      ]
+    }
+  ],
+  "sequential_order/v2_good": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "sequential-order-v2-good-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "PT4S",
+        "PT2S",
+        "PT0.1S"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "gym",
+            "flow": "sequential-order-v2-good-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "outcome": "SUCCESS",
+      "effects": [
+        "PT4S",
+        "PT2S",
+        "PT0.1S"
+      ]
+    }
+  ]
+}
