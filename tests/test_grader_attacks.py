@@ -295,3 +295,15 @@ def test_real_case_files_have_valid_names():
         assert any(n.startswith("v2_bad") for n in names), d
         for n in names:
             assert n == "v1" or _VARIANT.match(n), f"{d.name}/{n}"
+
+
+@pytest.mark.parametrize("args", [["missing.json", "new.json"], ["bad.json", "new.json"], ["new.json"]])
+def test_main_exit_2_on_unreadable_input(tmp_path, args):
+    # A crash must not exit 1, or CI would read unreadable data as a broken migration.
+    (tmp_path / "bad.json").write_text("{not json")
+    (tmp_path / "new.json").write_text("{}")
+    paths = [str(tmp_path / a) for a in args]
+    r = subprocess.run([sys.executable, "-m", "kmgym.compare", *paths], capture_output=True, text=True)
+    assert r.returncode == 2
+    assert r.stderr.startswith("error: ")
+    assert "Traceback" not in r.stderr

@@ -98,10 +98,20 @@ def compare_runs(old, new):
     return rows, broken
 
 
+def _load(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        raise GradingError(f"cannot read {path}: {e}") from e
+
+
 def main():
     """Exit codes: 0 all cases fine, 1 a case is broken, 2 invalid data."""
-    old, new = (json.load(open(path)) for path in sys.argv[1:3])
     try:
+        if len(sys.argv) != 3:
+            raise GradingError("usage: python -m kmgym.compare OLD.json NEW.json")
+        old, new = (_load(path) for path in sys.argv[1:3])
         rows, broken = compare_runs(old, new)
     except GradingError as e:
         print(f"error: {e}", file=sys.stderr)
