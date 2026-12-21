@@ -67,3 +67,7 @@ Found while writing brief 10, from reading `compare.py` and the kestra-migrate r
 - **Case 3** has no `v2_good`: kestra#22377 says the guide's fix may not restore the 1.x effects, so its guide migration is `v2_observed_guide`.
 - **Warnings.** The tool has no JSON output. Its stderr is saved per case as `kestra_migrate.log` and checked like the YAML.
 - **Committed output.** CI regenerates the tool output on every push and fails if it differs from the committed files (`git diff --exit-code`, the same pattern as the mutation job). The first committed copy comes from that job's artifact, not from a local run.
+
+## Amendment 2 (2026-12-21, during the build)
+
+A flat Parallel cannot show C13 with recorder-only observation: a Sleep and a Request are concurrent siblings, so the effect arrives at once on both versions. Its only difference is the sibling's task state, which the probe does not compare. So cases 1 and 3 merge into `parallel_child_failure` (the sleeping sibling is a Sequential branch), and the guide migration there is `v2_observed_guide`, not `v2_good` (kestra#22377). C13's "the guide's fix restores the effect" is tested on `dag_child_failure` only. The case-layout test accepts a case with no `v2_bad` or no `v2_good` when it has a `v2_observed_*` variant.
