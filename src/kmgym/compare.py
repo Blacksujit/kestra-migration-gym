@@ -10,6 +10,8 @@ KNOWN_STATE_CHANGES = {"allow_failure": "SUCCESS"}
 # probe.py returns these without an "effects" key because the flow never ran.
 NEVER_RAN = {"REJECTED", "NOT_STARTED"}
 _VARIANT = re.compile(r"^v2_(good|bad)(_[A-Za-z0-9]+)*$")
+# Output whose verdict is a result, not an expectation: reported, never graded.
+_OBSERVED = re.compile(r"^v2_observed(_[A-Za-z0-9]+)*$")
 
 
 class GradingError(ValueError):
@@ -52,8 +54,8 @@ def _validate(old, new):
         _check_records(name, runs)
     for name, runs in new.items():
         case, variant = _split(name, "variant")
-        if not _VARIANT.match(variant):
-            raise GradingError(f"{name}: variant {variant!r} must match {_VARIANT.pattern}")
+        if not (_VARIANT.match(variant) or _OBSERVED.match(variant)):
+            raise GradingError(f"{name}: variant {variant!r} must match {_VARIANT.pattern} or {_OBSERVED.pattern}")
         if f"{case}/v1" not in old:
             raise GradingError(f"{name}: no reference '{case}/v1' in old")
         _check_records(name, runs)
@@ -69,19 +71,21 @@ def compare_runs(old, new):
     _validate(old, new)
     rows = []
     broken = False
+    verdicts = []
     rows.append("| case | variant | 2.x saves it | state 1.3 / 2.x | same effects | same order |")
     rows.append("|---|---|---|---|---|---|")
     for name, runs in new.items():
         case, variant = name.split("/")
+        observed = bool(_OBSERVED.match(variant))
         reference = old[f"{case}/v1"]
         if len({json.dumps([r["outcome"], r.get("effects")]) for r in reference}) != 1:
             rows.append(f"| {case} | {variant} | reference is not deterministic | | | |")
-            broken = True
+            broken = broken or not observed
             continue
         want = reference[0]
         if not want.get("effects"):
             rows.append(f"| {case} | {variant} | reference had no effects: {want['outcome']} | | | |")
-            broken = True
+            broken = broken or not observed
             continue
         saved = all(r["save_status"] < 300 for r in runs)
         same_set = all(sorted(r.get("effects", [])) == sorted(want["effects"]) for r in runs)
@@ -90,12 +94,16 @@ def compare_runs(old, new):
         rows.append(
             f"| {case} | {variant} | {saved} | {want['outcome']} / {states} | {same_set} | {same_order} |"
         )
+        if observed:
+            same = saved and same_order and states == want["outcome"]
+            verdicts.append(f"observed: {case}/{variant}: {'same' if same else 'different'}")
+            continue
         good = variant.startswith("v2_good")
         if good and not (saved and same_order and states == KNOWN_STATE_CHANGES.get(case, want["outcome"])):
             broken = True
         if not good and same_order and states == want["outcome"]:
             broken = True  # the harness failed to notice a wrong migration
-    return rows, broken
+    return rows + verdicts, broken
 
 
 def _load(path):

@@ -307,3 +307,28 @@ def test_main_exit_2_on_unreadable_input(tmp_path, args):
     assert r.returncode == 2
     assert r.stderr.startswith("error: ")
     assert "Traceback" not in r.stderr
+
+
+def test_observed_variant_that_differs_is_reported_and_does_not_fail_the_run():
+    rows, broken = _grade([_run(effects=["a"])], variant="v2_observed_tool")
+    assert not broken
+    assert rows[2] == "| sequential_order | v2_observed_tool | True | SUCCESS / SUCCESS | False | False |"
+    assert rows[3] == "observed: sequential_order/v2_observed_tool: different"
+
+
+def test_observed_variant_that_matches_is_reported_and_does_not_fail_the_run():
+    rows, broken = _grade([_run()], variant="v2_observed")
+    assert not broken
+    assert rows[2] == "| sequential_order | v2_observed | True | SUCCESS / SUCCESS | True | True |"
+    assert rows[3] == "observed: sequential_order/v2_observed: same"
+
+
+def test_observed_variant_with_other_end_state_or_unsaved_is_different():
+    assert _grade([_run(outcome="FAILED")], variant="v2_observed_a")[0][3].endswith(": different")
+    assert _grade([_run(save_status=422)], variant="v2_observed_a")[0][3].endswith(": different")
+
+
+@pytest.mark.parametrize("variant", ["v2_obs", "v2_observedX", "v2_observed_", "v2_Observed", "v2_observed-x"])
+def test_near_miss_of_observed_is_still_a_grading_error(variant):
+    with pytest.raises(GradingError, match="must match"):
+        _grade([_run()], variant=variant)
