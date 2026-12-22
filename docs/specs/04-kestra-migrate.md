@@ -108,3 +108,17 @@ Sized from a read-only tarball of kestra2-flow-migration at `afd42ea` (scripts i
 - **Counting.** A function with a test, as for C9. (a) rejected / n, with exclusions listed. (b) is reported by cause as well as by flow. Outputs that carry `trigger.namespace startsWith` (F2, about 24) are counted as "known, PR #15", and PR #15's output runs as a control where it applies. Each difference is also split into warned and silent. Near-copies (sanitychecks against example-blueprints) are reported both ways.
 - **Order.** Each batch must be green before the next: (a), then K2, K1, K3, K4. Shard K2 into a job matrix under spec 03's 12-minute rule.
 - **Upstream.** Nothing without the user's approval of each step. A silent difference not caused by F2 is reproduced as a minimal case and duplicate-checked before any issue. The C11 count by itself is not posted.
+
+## Amendment 6 (2026-12-22, before building K2): K2 mechanics
+
+Written after reading the 126 pool flows from CI run 50894621701 and `Flow.java` / `FlowTriggerService.java` at v1.3.52 and v2.1.1. The approved design of Amendment 5 stands; this fixes how it is carried out.
+
+- **Count.** K2 is 39 flows, not 41: 12 core-only and 27 with only notification sinks. The estimate counted two sink-only flows that have no Flow trigger: `sanitychecks/blueprints/business-processes.yaml` (moves to K1) and `sanitychecks/blueprints/microservices-and-apis.yaml` (has a Schedule trigger, sorted under K3 or excluded when K3 is built).
+- **Excluded before the run, recorded with the reason.** `flow_multiple_preconditions_deadline.yaml`: it can only fire between midnight and 09:00 UTC, so its result would depend on when CI runs. `bad_example.yaml`: its conditions contradict each other (its own description says it will not work), so no upstream satisfies it. That leaves at most 37 cases before gate 1.
+- **Location.** K2 cases live in `corpus/k2/<case>/`, not in `cases/`, and run in their own workflow only when K2 files change. The normal push run stays as it is.
+- **Upstream ids.** Many conditions name an exact upstream `flowId`. K2 upstreams therefore keep the id and namespace they are written with. The downstream still gets a per-run id, one downstream is deployed at a time, and all flows are deleted after each run.
+- **One run, two phases.** Save the downstream and the upstreams. Execute the negative upstream(s), wait `NEGATIVE_WAIT_S = 10` after they end, then execute the positive upstream(s) and wait up to `TRIGGER_WAIT_S = 60`, then `SETTLE_S = 5` for further executions. Each downstream execution is assigned to a phase by the upstream execution id in its trigger variables, not by its time of arrival. A negative that fires late is therefore still counted as a negative that fired. Limit: when the positive does not fire either, the negative result rests on the full wait of both phases, not on a live trigger.
+- **Conditions on two upstreams.** The negative phase runs the first upstream only. The positive phase then runs the second.
+- **Sinks.** All tasks of a K2 flow are sinks, so the `tasks` block is replaced as a whole and nothing outside it is touched. `io.kestra.plugin.core.debug.Return` counts as a sink, with `format` as its message.
+- **Rendered values.** Run-specific ids (the upstream execution id, the downstream's own id) are replaced by fixed markers before the comparison, and the raw text is kept in the record.
+- **Counting.** The two near-identical `flow-condition-executionflow` flows are counted both ways, as Amendment 5 says.
