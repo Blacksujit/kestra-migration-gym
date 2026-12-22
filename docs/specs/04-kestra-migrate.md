@@ -142,3 +142,43 @@ Written after reading the 126 pool flows from CI run 50894621701 and `Flow.java`
 - **Why.** In that run, `create_pagerduty_alert_on_failure/v1` did not fire on 1.3.52 in the first of two repeats, so the reference was not deterministic and the run failed. It was the first flow saved on that server, and the server log shows it was saved just before `Executor started`. `wait_ready` only checks that the API answers. Three of the six 1.3.52 servers in that run saved flows before the executor started, and one of them lost the trigger. In run 51038192972 none did, and none lost it. This fits a startup race; the race was not reproduced on its own.
 - **Change.** After `wait_ready`, the probe saves one plain `Log` flow, runs it to `SUCCESS` and deletes it, before any case is saved. If it does not succeed, the run stops. This applies to both probes and both versions.
 - **Results.** No case, wait or comparison rule changes. The other 35 references and all 55 outputs on 2.1.1 gave the same result as run 51038192972, whose committed results stay as they are.
+
+## Amendment 10 (2026-12-23, approved by the user before building K1): K1 mechanics
+
+Written after reading the 15 flows and their tool output from CI run 50894621701. Kestra behaviour marked (P) is assumed and is checked by the pilot, not by this text.
+
+- **Count.** 15 flows with no trigger and only core or sink tasks. All 15, before and after migration, were accepted by the validate endpoint in C11(a), so any difference K1 finds is one that validation does not see.
+- **Rewritten tasks are kept.** K2 replaced every sink. In K1 the rewrite is often the sink itself (Echo to Log, the Slack type), so replacing it would remove what we test. Instead:
+  - HTTP and Slack tasks stay, and only their address changes to the recorder.
+  - `Log` and `Echo` tasks stay. Their lines are read from `GET /logs/{executionId}`, which exists on both versions, and recorded as task id, level and message (P: both versions return comparable lines).
+  - One recorder task, `kmgym_end`, is appended to both versions. It shows that the flow reached its end and carries the values listed below.
+- **Order of steps.** As in Amendment 5: the tool runs on the original, then the same substitution goes to both versions, and a check asserts that every line the tool changed is still there (for the pause below, the property name).
+- **Runs per case.** A case may have several named runs with different inputs. All their effects go into one record, prefixed with the run name. A start that Kestra refuses is recorded as the effect `<run>: not started`, with the raw reply kept. `compare.py` does not change.
+- **Recorder.** It also records method, path, body and the `Authorization` header, answers 401 with a Basic challenge on the auth path when the header is missing, and serves a small fixed JSON for `/products`.
+- **Rendered values.** Execution ids and storage URIs are replaced by fixed markers, as in K2.
+- **Pilot first.** `echo_to_log`, `simple_check` and `output_types`, two repeats on both versions. They settle the three assumptions (log lines, refused starts, where flow outputs are read). The other cases wait for it.
+- **Gate 1.** A flow whose v1 does not end as intended on 1.3.52 in both repeats is dropped and recorded, as in K2.
+
+| case | runs and what is compared | prediction for the tool's output |
+|---|---|---|
+| canceled_state | default; final state | dropped at gate 1: 1.3.52 only knows `CANCELLED`, so v1 should fail |
+| echo_to_log | default; log line with level WARN | same |
+| myflow | default; `kmgym_end` sends both inputs | same |
+| output_types | default; flow outputs (P) | same |
+| retry_scope | default; log line | same, but the retry is not exercised |
+| state_to_kv | default; log line | same |
+| guarded_ingest | prod at 12:00 (runs), prod at 03:00 (refused) | same |
+| simple_check | `kestra` (runs), `other` (refused) | same |
+| task_run_if_simple | true, false; `kmgym_end` sends the task output or `skipped` | same |
+| business_processes | default, pause cut from PT5M to PT5S on both; Slack call, then the request, with bodies | same |
+| fetch | default; final state | different, warned: `logs.Fetch` needs credentials on 2.x |
+| pause | default; `kmgym_end` arrives at least 1 s after the start | same |
+| request_basicauth_deprecated | default; `Authorization` header | same |
+| request (core) | default; request arrives | same, but the dropped idle timeout is not exercised |
+| request (plugin-fs) | default; JSON assertion passes | same |
+
+- **Fetch control.** A hand-written `v2_good_auth.yaml`: the tool's output plus an `auth:` block. If it matches 1.3.52, missing credentials are the cause.
+- **Limits, stated with the result.** `retry_scope` and `request` (core) run the flow but not the property the tool changed. They are listed as "ran, change not exercised" and are not counted as evidence that the change is safe. The pause length of `business_processes` is shortened.
+- **Not in K1.** kv-store-purge, runif-task-attribute, taxi-trip-data and microservices-and-apis have a Schedule trigger and are sorted when K3 is built.
+- **Flow outputs.** Each run starts with `?wait=true`. In the source of both versions that reply carries the flow outputs. (P)
+- **Code.** `src/kmgym/k1.py`, cases in `corpus/k1/`, own workflow `k1.yml`. `probe.py` and `compare.py` are not changed, so K2 does not rerun.

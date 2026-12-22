@@ -1,0 +1,12 @@
+--- original/original-condition-flows/simple_check.yaml
++++ adapted/original-condition-flows/simple_check.yaml
+@@ -15,3 +15,9 @@
+   - id: hello
+     type: io.kestra.plugin.core.log.Log
+     message: Hello World! 🚀
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

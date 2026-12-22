@@ -1,0 +1,12 @@
+--- original/additional-test-cases/echo-to-log.yaml
++++ adapted/additional-test-cases/echo-to-log.yaml
+@@ -7,3 +7,9 @@
+     type: io.kestra.plugin.core.debug.Echo
+     level: WARN
+     format: "Hello from Echo in {{ flow.namespace }}"
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

@@ -1,0 +1,8 @@
+{
+  "kestra": {
+    "name": "kestra"
+  },
+  "other": {
+    "name": "other"
+  }
+}

@@ -1,0 +1,22 @@
+# kestra2-flow-migration#44: flow outputs share the input type enum, so BOOLEAN/ENUM are rejected there too
+id: output_types
+namespace: migration.flows
+
+tasks:
+  - id: log
+    type: io.kestra.plugin.core.log.Log
+    message: done
+  - id: kmgym_end
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
+    contentType: text/plain
+    body: reached
+
+outputs:
+  - id: succeeded
+    type: BOOL
+    value: true
+  - id: color
+    type: STRING
+    value: red

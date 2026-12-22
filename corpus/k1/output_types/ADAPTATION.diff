@@ -1,0 +1,15 @@
+--- original/additional-test-cases/output-types.yaml
++++ adapted/additional-test-cases/output-types.yaml
+@@ -6,6 +6,12 @@
+   - id: log
+     type: io.kestra.plugin.core.log.Log
+     message: done
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached
+ 
+ outputs:
+   - id: succeeded
