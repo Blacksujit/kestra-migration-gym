@@ -1,0 +1,12 @@
+--- original/additional-test-cases/retry-scope.yaml
++++ adapted/additional-test-cases/retry-scope.yaml
+@@ -19,3 +19,9 @@
+       type: constant
+       interval: PT1S
+       maxAttempt: 3
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

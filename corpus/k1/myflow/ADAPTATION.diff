@@ -1,0 +1,12 @@
+--- original/additional-test-cases/myflow.yaml
++++ adapted/additional-test-cases/myflow.yaml
+@@ -12,3 +12,9 @@
+   - id: hello
+     type: io.kestra.plugin.core.log.Log
+     message: Hello World! 🚀
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: "beverage={{ inputs.beverage }} quantity={{ inputs.quantity }}"

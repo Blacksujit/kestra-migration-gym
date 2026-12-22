@@ -1,0 +1,13 @@
+id: pause_flow
+namespace: sanitychecks.core
+
+tasks:
+  - id: pause_flow
+    type: io.kestra.plugin.core.flow.Pause
+    pauseDuration: PT1S
+  - id: kmgym_end
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
+    contentType: text/plain
+    body: reached

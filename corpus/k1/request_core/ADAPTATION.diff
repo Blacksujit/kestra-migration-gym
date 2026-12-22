@@ -1,0 +1,21 @@
+--- original/sanitychecks/plugins/core/request.yaml
++++ adapted/sanitychecks/plugins/core/request.yaml
+@@ -4,7 +4,7 @@
+ tasks:
+   - id: request
+     type: io.kestra.plugin.core.http.Request
+-    uri: https://www.google.com
++    uri: http://localhost:9000
+     method: GET
+     options:
+       connectionPoolIdleTimeout: PT1M
+@@ -14,3 +14,9 @@
+     errorMessage: "Invalid response code {{ outputs.request.code }}"
+     conditions:
+       - "{{ outputs.request.code == 200 }}"
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

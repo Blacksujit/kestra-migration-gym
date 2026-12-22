@@ -1,0 +1,30 @@
+--- original/sanitychecks/blueprints/business-processes.yaml
++++ adapted/sanitychecks/blueprints/business-processes.yaml
+@@ -13,7 +13,7 @@
+     defaults: 2024-07-07
+   - id: slack_webhook_uri
+     type: URI
+-    defaults: https://reqres.in/api/slack
++    defaults: http://localhost:9000/api/slack
+ tasks:
+   - id: send_approval_request
+     type: io.kestra.plugin.notifications.slack.SlackIncomingWebhook
+@@ -25,10 +25,16 @@
+       }
+   - id: wait_for_approval
+     type: io.kestra.plugin.core.flow.Pause
+-    delay: "PT5M"
++    delay: "PT5S"
+   - id: process_request
+     type: io.kestra.plugin.core.http.Request
+-    uri: https://reqres.in/api/products
++    uri: http://localhost:9000/api/products
+     method: POST
+     contentType: application/json
+     body: "{{ inputs.request }}"
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

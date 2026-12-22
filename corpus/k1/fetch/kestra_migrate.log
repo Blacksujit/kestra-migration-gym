@@ -1,0 +1,5 @@
+[33m⚠  fetch.yaml: line 14: `io.kestra.plugin.kestra.logs.Fetch` calls the Kestra API and requires SDK authentication in v2 — add an `auth:` block, or configure credentials at namespace/tenant or server level[0m
+[2m   ↳ docs: https://kestra.io/docs/migration-guide/v2.0.0/sdk-authentication[0m
+[33m⚠  fetch.yaml: line 19: `io.kestra.plugin.kestra.logs.Fetch` calls the Kestra API and requires SDK authentication in v2 — add an `auth:` block, or configure credentials at namespace/tenant or server level[0m
+[2m   ↳ docs: https://kestra.io/docs/migration-guide/v2.0.0/sdk-authentication[0m
+exit=0

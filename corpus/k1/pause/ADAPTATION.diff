@@ -1,0 +1,12 @@
+--- original/sanitychecks/plugins/core/pause.yaml
++++ adapted/sanitychecks/plugins/core/pause.yaml
+@@ -5,3 +5,9 @@
+   - id: pause_flow
+     type: io.kestra.plugin.core.flow.Pause
+     delay: PT1S
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

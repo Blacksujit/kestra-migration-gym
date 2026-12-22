@@ -1,0 +1,12 @@
+--- original/additional-test-cases/state-to-kv.yaml
++++ adapted/additional-test-cases/state-to-kv.yaml
+@@ -20,3 +20,9 @@
+   - id: delete
+     type: io.kestra.plugin.core.state.Delete
+     name: demo
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

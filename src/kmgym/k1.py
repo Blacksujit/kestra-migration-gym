@@ -4,6 +4,7 @@
 and `merge` checks that both result files are complete.
 """
 import argparse
+import datetime
 import difflib
 import json
 import pathlib
@@ -11,6 +12,7 @@ import re
 import sys
 import threading
 import time
+import urllib.parse
 from http.server import ThreadingHTTPServer
 from typing import NamedTuple
 
@@ -24,6 +26,12 @@ LOG_TRIES = 10  # one second apart
 _GENERATED = {"v1.yaml", "v2_observed_kestra_migrate.yaml", "kestra_migrate.log", "ADAPTATION.diff", "source.txt",
               "runs.json"}
 _STORAGE_URI = re.compile(r"kestra://[^\s\"']+")
+_FOREIGN_URL = re.compile(r"https?://(?!localhost[:/])[^\s\"']+")
+RECORDER = "http://localhost:9000"
+# Public sites the corpus flows call. Only the host changes, so the path still tells the calls apart.
+HOSTS = ("https://dummyjson.com", "https://reqres.in", "https://testpages.eviltester.com", "https://www.google.com")
+PAUSE = "io.kestra.plugin.core.flow.Pause"
+PRODUCTS = b'{"products": [{"id": 1, "title": "one"}]}'
 END_TASK = """\
   - id: kmgym_end
     type: io.kestra.plugin.core.http.Request
@@ -36,29 +44,70 @@ END_TASK = """\
 
 class Case(NamedTuple):
     name: str
-    runs: dict | None = None  # run name -> inputs; None: not built yet
+    runs: dict = {"default": {}}  # run name -> inputs
+    end: str = "reached"  # what kmgym_end sends
+    swaps: tuple = ()  # (old, new), each exactly once in the flow
+    dropped: str = ""  # gate 1: why v1 cannot serve as a reference
 
 
-_DEFAULT = {"default": {}}
 # Every flow Amendment 10 selects. `build` fails if the corpus gives another set.
 CASES = {
     "additional-test-cases/canceled-state.yaml": Case("canceled_state"),
-    "additional-test-cases/echo-to-log.yaml": Case("echo_to_log", _DEFAULT),
-    "additional-test-cases/myflow.yaml": Case("myflow"),
-    "additional-test-cases/output-types.yaml": Case("output_types", _DEFAULT),
+    "additional-test-cases/echo-to-log.yaml": Case("echo_to_log"),
+    "additional-test-cases/myflow.yaml":
+        Case("myflow", end="beverage={{ inputs.beverage }} quantity={{ inputs.quantity }}"),
+    "additional-test-cases/output-types.yaml": Case("output_types"),
     "additional-test-cases/retry-scope.yaml": Case("retry_scope"),
     "additional-test-cases/state-to-kv.yaml": Case("state_to_kv"),
-    "original-condition-flows/guarded_ingest.yaml": Case("guarded_ingest"),
+    "original-condition-flows/guarded_ingest.yaml":
+        Case("guarded_ingest", {"noon": {"environment": "prod", "run_date": "2026-01-15T12:00:00Z"},
+                                "night": {"environment": "prod", "run_date": "2026-01-15T03:00:00Z"}}),
     "original-condition-flows/simple_check.yaml":
         Case("simple_check", {"kestra": {"name": "kestra"}, "other": {"name": "other"}}),
-    "original-condition-flows/task_run_if_simple.yaml": Case("task_run_if_simple"),
-    "sanitychecks/blueprints/business-processes.yaml": Case("business_processes"),
+    "original-condition-flows/task_run_if_simple.yaml":
+        Case("task_run_if_simple", {"true": {"run_task": "true"}, "false": {"run_task": "false"}},
+             end="{{ outputs.conditional_task.value ?? 'skipped' }}"),
+    "sanitychecks/blueprints/business-processes.yaml": Case("business_processes", swaps=(("PT5M", "PT5S"),)),
     "sanitychecks/plugins/core/fetch.yaml": Case("fetch"),
     "sanitychecks/plugins/core/pause.yaml": Case("pause"),
     "sanitychecks/plugins/core/request-basicauth-deprecated.yaml": Case("request_basicauth_deprecated"),
     "sanitychecks/plugins/core/request.yaml": Case("request_core"),
     "sanitychecks/plugins/plugin-fs/request.yaml": Case("request_plugin_fs"),
 }
+# Variants written by hand, by case. Any other file that build did not write is an error.
+CONTROLS = {"fetch": {"v2_good_auth.yaml"}}
+
+
+class Recorder(probe.Recorder):
+    """Also keeps method, path, Authorization and arrival time, and plays the sites in HOSTS.
+    A flow's own requests carry no execution id: K1 runs one execution at a time, so they belong to that one."""
+
+    def _answer(self):
+        query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query, keep_blank_values=True)
+        chunked = "Transfer-Encoding" in self.headers
+        body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
+        authorization = self.headers.get("Authorization", "")
+        with probe.LOCK:
+            probe.RAW.append({"method": self.command, "m": query.get("m", [self.path])[0],
+                              "body": "<chunked body, not read>" if chunked else body,
+                              "execution": query.get("x", [""])[0], "authorization": authorization,
+                              "at": time.time()})
+        status, reply, kind = 200, b"ok", "text/plain"
+        if chunked:
+            status = 501
+        elif "basic-auth" in self.path and not authorization:
+            status, reply = 401, b"no"
+        elif self.command == "GET" and self.path.startswith("/products"):
+            reply, kind = PRODUCTS, "application/json"
+        self.send_response(status)
+        if status == 401:
+            self.send_header("WWW-Authenticate", 'Basic realm="kmgym"')
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(reply)))
+        self.end_headers()
+        self.wfile.write(reply)
+
+    do_GET = do_POST = _answer
 
 
 def _types(node):
@@ -80,12 +129,26 @@ def selected(source):
     return all(t.startswith("io.kestra.plugin.core.") or k2.is_sink(t) for t in _types(flow))
 
 
-def adapt(source):
-    """Append the end task to the tasks block; every other byte stays."""
+def _replace(text, swaps):
+    for old, new in [*((host, RECORDER) for host in HOSTS), *swaps]:
+        text = text.replace(old, new)
+    return text
+
+
+def adapt(source, end_body="reached", swaps=()):
+    """Point the public addresses at the recorder, apply the swaps and append the end task; every other byte stays."""
+    for old, _ in swaps:
+        if source.count(old) != 1:
+            raise k2.BuildError(f"{old!r} is in the flow {source.count(old)} times, expected once")
+    source = _replace(source, swaps)
+    foreign = _FOREIGN_URL.findall(source)
+    if foreign:
+        raise k2.BuildError(f"the flow would still call {foreign}")
+    end_task = END_TASK if end_body == "reached" else END_TASK.replace("body: reached", f"body: {json.dumps(end_body)}")
     lines = source.splitlines(keepends=True)
     _, end = k2._tasks_span(lines)
     head = "".join(lines[:end])
-    adapted = head + ("" if head.endswith("\n") else "\n") + END_TASK + "".join(lines[end:])
+    adapted = head + ("" if head.endswith("\n") else "\n") + end_task + "".join(lines[end:])
     before, after = yaml.safe_load(source), yaml.safe_load(adapted)
     if after["tasks"][:-1] != before["tasks"] or after["tasks"][-1]["id"] != "kmgym_end":
         raise k2.BuildError("the end task did not land at the end of the task list")
@@ -97,7 +160,7 @@ def changed_lines(before, after):
     return [line for line in diff if line.startswith(("- ", "+ "))]
 
 
-def build(pool_dir, out_dir, cases=CASES):
+def build(pool_dir, out_dir, cases=CASES, controls=CONTROLS):
     pool_dir, out_dir = pathlib.Path(pool_dir), pathlib.Path(out_dir)
     rows = {r["path"]: r for r in json.loads((pool_dir / "pool.json").read_text(encoding="utf-8")) if r["rewritten"]}
     sources = {path: k2._read(pool_dir / "inputs" / path) for path in rows}
@@ -105,11 +168,11 @@ def build(pool_dir, out_dir, cases=CASES):
     if found != set(cases):
         raise k2.BuildError(f"selection changed: new {sorted(found - set(cases))}, gone {sorted(set(cases) - found)}")
     for path, case in cases.items():
-        if case.runs is None:
+        if case.dropped:
             continue
         source, release = sources[path], k2._read(pool_dir / "outputs" / path)
-        v1, v2 = adapt(source), adapt(release)
-        if changed_lines(v1, v2) != changed_lines(source, release):
+        v1, v2 = (adapt(text, case.end, case.swaps) for text in (source, release))
+        if changed_lines(v1, v2) != [_replace(line, case.swaps) for line in changed_lines(source, release)]:
             raise k2.BuildError(f"{path}: the adaptation changed what the tool rewrote")
         folder = out_dir / case.name
         folder.mkdir(parents=True, exist_ok=True)
@@ -124,10 +187,11 @@ def build(pool_dir, out_dir, cases=CASES):
             "runs.json": json.dumps(case.runs, indent=2) + "\n",
         }.items():
             k2._write(folder / name, text)
-    built = {case.name for case in cases.values() if case.runs is not None}
+    built = {case.name for case in cases.values() if not case.dropped}
     out_dir.mkdir(parents=True, exist_ok=True)
     stray = [p.name for p in out_dir.iterdir() if p.name not in built | {"SAMPLE.md"}]
-    stray += [f"{name}/{p.name}" for name in built for p in (out_dir / name).iterdir() if p.name not in _GENERATED]
+    stray += [f"{name}/{p.name}" for name in built for p in (out_dir / name).iterdir()
+              if p.name not in _GENERATED | controls.get(name, set())]
     if stray:
         raise k2.BuildError(f"files that build did not write, remove them: {sorted(stray)}")
     k2._write(out_dir / "SAMPLE.md", "\n".join([
@@ -138,7 +202,7 @@ def build(pool_dir, out_dir, cases=CASES):
         "",
         "| corpus path | case | status |",
         "|---|---|---|",
-        *(f"| {p} | {c.name} | {'after the pilot' if c.runs is None else 'built'} |" for p, c in sorted(cases.items())),
+        *(f"| {p} | {c.name} | {f'dropped at gate 1: {c.dropped}' if c.dropped else 'built'} |" for p, c in sorted(cases.items())),
         "",
     ]))
     print(f"selected: {len(cases)}, built: {len(built)}")
@@ -172,7 +236,42 @@ def read_logs(execution_id, task_ids):
     return sorted(previous, key=lambda e: e["timestamp"])
 
 
-def _one_run(name, inputs, namespace, flow_id, task_ids):
+def pauses(source):
+    """Pause task id -> its duration in seconds, under the 1.3 or the 2.x property name."""
+    found = {}
+    for task in yaml.safe_load(source)["tasks"]:
+        if task["type"] == PAUSE:
+            seconds = re.fullmatch(r"PT(\d+)S", str(task.get("pauseDuration", task.get("delay"))))
+            found[task["id"]] = int(seconds[1]) if seconds else None
+    return found
+
+
+def pause_lines(execution_id, expected, sent):
+    """(effects, raw seconds). Counted from the moment the task entered PAUSED to the next request, because the time
+    since the start also holds the server's own delays, which could hide a pause that did not happen."""
+    if not expected:
+        return [], {}
+    task_runs = probe._execution(execution_id).get("taskRunList")
+    if not isinstance(task_runs, list):
+        raise probe.HarnessError(f"execution {execution_id} has no task runs")
+    lines, raw = [], {}
+    for task, seconds in expected.items():
+        paused = [h["date"] for r in task_runs if r["taskId"] == task for h in r["state"]["histories"]
+                  if h["state"] == "PAUSED"]
+        if not paused:
+            lines.append(f"pause {task}: never paused")
+            continue
+        # Python 3.10 only reads 3 or 6 decimals, Kestra writes up to 9.
+        date = re.sub(r"\.(\d+)", lambda m: f".{m[1][:6]:0<6}", paused[0]).replace("Z", "+00:00")
+        since = datetime.datetime.fromisoformat(date).timestamp()
+        waits = [e["at"] - since for e in sent if e["at"] >= since]
+        raw[task] = min(waits, default=None)
+        held = bool(waits) and seconds is not None and raw[task] >= seconds
+        lines.append(f"pause {task}: next request at least {seconds} s later: {held}")
+    return lines, raw
+
+
+def _one_run(name, inputs, namespace, flow_id, task_ids, expected_pauses):
     with probe.LOCK:
         probe.RAW.clear()
     status, reply = start_and_wait(namespace, flow_id, inputs)
@@ -185,18 +284,20 @@ def _one_run(name, inputs, namespace, flow_id, task_ids):
     time.sleep(1)  # late effects would mean work outlives the execution
     with probe.LOCK:
         sent = list(probe.RAW)
-    stray = [e for e in sent if e["execution"] != execution_id]
+    stray = [e for e in sent if e["execution"] not in ("", execution_id)]
     if stray:
         raise probe.HarnessError(f"run {name}: effect from another execution: {stray}")
     logs = read_logs(execution_id, task_ids)
     markers = [(execution_id, "<execution>"), (flow_id, "<flow>")]
     outputs = json.dumps(reply.get("outputs") or {}, sort_keys=True, ensure_ascii=False)
-    lines = [f"sent {e['m']} {e['body']}" for e in sent]
+    lines = [" ".join(filter(None, ("sent", e["method"], e["m"], e["authorization"], e["body"]))) for e in sent]
+    paused, waited = pause_lines(execution_id, expected_pauses, sent)
+    lines += paused
     lines += [f"log {e['taskId']} {e.get('level')} {e.get('message')}" for e in logs]
     lines.append(f"outputs {outputs}")
     effects = [f"{name}: {_STORAGE_URI.sub('<storage uri>', probe._mark(line, markers))}" for line in lines]
     return state, effects, {"status": status, "execution": execution_id, "logs": logs, "sent": sent,
-                            "outputs": reply.get("outputs")}
+                            "outputs": reply.get("outputs"), "pause_seconds": waited}
 
 
 def run_case(source, runs, flow_id):
@@ -214,7 +315,7 @@ def run_case(source, runs, flow_id):
     states, effects = [], []
     try:
         for name, inputs in runs.items():
-            state, seen, raw = _one_run(name, inputs, namespace, flow_id, task_ids)
+            state, seen, raw = _one_run(name, inputs, namespace, flow_id, task_ids, pauses(source))
             states.append(state)
             effects += seen
             result["runs"][name] = {"state": state, **raw}
@@ -263,7 +364,7 @@ def main(argv=None):
     if args.command == "build":
         build(args.pool, args.out)
     elif args.command == "run":
-        threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 9000), probe.Recorder).serve_forever,
+        threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 9000), Recorder).serve_forever,
                          daemon=True).start()
         probe.wait_ready()
         probe.wait_executor()

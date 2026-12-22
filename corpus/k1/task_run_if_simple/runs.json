@@ -1,0 +1,8 @@
+{
+  "true": {
+    "run_task": "true"
+  },
+  "false": {
+    "run_task": "false"
+  }
+}

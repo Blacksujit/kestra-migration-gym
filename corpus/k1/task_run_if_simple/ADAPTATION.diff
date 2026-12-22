@@ -1,0 +1,12 @@
+--- original/original-condition-flows/task_run_if_simple.yaml
++++ adapted/original-condition-flows/task_run_if_simple.yaml
+@@ -11,3 +11,9 @@
+     type: io.kestra.plugin.core.debug.Return
+     format: "Hello World!"
+     runIf: "{{ inputs.run_task }}"
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: "{{ outputs.conditional_task.value ?? 'skipped' }}"

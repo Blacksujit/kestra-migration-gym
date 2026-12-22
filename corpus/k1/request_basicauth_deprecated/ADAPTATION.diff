@@ -1,0 +1,21 @@
+--- original/sanitychecks/plugins/core/request-basicauth-deprecated.yaml
++++ adapted/sanitychecks/plugins/core/request-basicauth-deprecated.yaml
+@@ -4,7 +4,7 @@
+ tasks:
+   - id: request
+     type: io.kestra.plugin.core.http.Request
+-    uri: https://testpages.eviltester.com/styled/auth/basic-auth-results.html
++    uri: http://localhost:9000/styled/auth/basic-auth-results.html
+     method: GET
+     options:
+       basicAuthUser: authorized
+@@ -15,3 +15,9 @@
+     errorMessage: "Invalid response code {{ outputs.request.code }}"
+     conditions:
+       - "{{ outputs.request.code == 200 }}"
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

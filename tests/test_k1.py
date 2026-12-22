@@ -1,6 +1,10 @@
 import json
 import pathlib
+import threading
 import types
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
 
 import pytest
 
@@ -73,7 +77,7 @@ def test_build_refuses_another_selection_and_stray_files(tmp_path):
 
 def test_committed_cases_are_the_built_ones():
     root = pathlib.Path(__file__).parents[1] / k1.ROOT
-    built = {c.name: c.runs for c in k1.CASES.values() if c.runs is not None}
+    built = {c.name: c.runs for c in k1.CASES.values() if not c.dropped}
     assert {p.name for p in root.iterdir() if p.is_dir()} == set(built)
     for name, runs in built.items():
         assert json.loads((root / name / "runs.json").read_text(encoding="utf-8")) == runs
@@ -93,7 +97,8 @@ class FakeKestra:
                 return self.start
             self.count += 1
             execution = f"exec{self.count}"
-            probe.RAW.append({"m": "kmgym_end", "body": "reached", "execution": "else" if self.stray else execution})
+            probe.RAW.append({"method": "POST", "m": "kmgym_end", "body": "reached", "authorization": "", "at": 0,
+                              "execution": "else" if self.stray else execution})
             return 200, {"id": execution, "outputs": self.outputs}
         if method == "POST":
             return 200, {}
@@ -125,7 +130,7 @@ def test_one_record_holds_every_run_with_ids_and_uris_masked(kestra):
     record = k1.run_case(k1.adapt(V1), {"ok": {"name": "kestra"}, "bad": {"name": "other"}}, "k1-a")
     assert record["outcome"] == "SUCCESS+NOT_STARTED"
     assert record["effects"] == [
-        "ok: sent kmgym_end reached",
+        "ok: sent POST kmgym_end reached",
         "ok: log echo WARN hi <execution> <storage uri>",
         'ok: outputs {"a": true, "b": 1}',
         "bad: not started",
@@ -159,3 +164,84 @@ def test_a_harness_fault_is_an_error_and_never_a_result(kestra, fault):
     assert record["error"]
     with pytest.raises(compare.GradingError):
         compare.compare_runs({"a/v1": [record]}, {"a/v2_good": [record]})
+
+
+def test_addresses_and_swaps_change_and_the_end_task_sends_the_values():
+    source = V1.replace("format: hi", 'format: "https://dummyjson.com/products?limit=5 PT5M"')
+    adapted = k1.adapt(source, "x={{ inputs.x ?? 'skipped' }}", (("PT5M", "PT5S"),))
+    tasks = yaml.safe_load(adapted)["tasks"]
+    assert tasks[0]["format"] == "http://localhost:9000/products?limit=5 PT5S"
+    assert tasks[-1]["body"] == "x={{ inputs.x ?? 'skipped' }}"
+
+
+@pytest.mark.parametrize("text, swaps, message", [
+    ("https://example.org/a", (), "would still call"),
+    ("PT5M PT5M", (("PT5M", "PT5S"),), "2 times"),
+    ("hi", (("PT5M", "PT5S"),), "0 times"),
+])
+def test_a_flow_that_cannot_be_adapted_is_refused(text, swaps, message):
+    with pytest.raises(k2.BuildError, match=message):
+        k1.adapt(V1.replace("format: hi", f"format: {text}"), swaps=swaps)
+
+
+def test_a_dropped_case_is_listed_with_its_reason_and_not_built(tmp_path):
+    out = tmp_path / "k1"
+    k1.build(_pool(tmp_path), out, {"a.yaml": k1.Case("a", dropped="v1 was refused")})
+    assert [p.name for p in out.iterdir()] == ["SAMPLE.md"]
+    assert "dropped at gate 1: v1 was refused" in (out / "SAMPLE.md").read_text(encoding="utf-8")
+
+
+def test_the_fetch_control_is_the_tool_output_plus_credentials():
+    folder = pathlib.Path(__file__).parents[1] / k1.ROOT / "fetch"
+    tool, control = (yaml.safe_load((folder / f).read_text(encoding="utf-8"))
+                     for f in ("v2_observed_kestra_migrate.yaml", "v2_good_auth.yaml"))
+    removed = [t.pop("auth") for t in control["tasks"] if t["type"].endswith("logs.Fetch")]
+    assert removed == [{"username": "admin@kestra.io", "password": "Admin1234!"}] * 2
+    assert control == tool
+
+
+@pytest.fixture
+def recorder():
+    server = ThreadingHTTPServer(("127.0.0.1", 0), k1.Recorder)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    probe.RAW.clear()
+    yield f"http://127.0.0.1:{server.server_port}"
+    server.shutdown()
+    server.server_close()
+    probe.RAW.clear()
+
+
+def test_the_recorder_keeps_method_path_credentials_and_body(recorder):
+    def send(path, **kw):
+        with urllib.request.urlopen(urllib.request.Request(recorder + path, **kw), timeout=5) as reply:
+            return reply.read()
+
+    auth = "/styled/auth/basic-auth-results.html"
+    assert json.loads(send("/products?limit=5"))["products"][0]["id"] == 1
+    send("/api/products", data=b"hello")
+    send(auth, headers={"Authorization": "Basic eA=="})
+    with pytest.raises(urllib.error.HTTPError) as refused:
+        send(auth)
+    assert refused.value.code == 401 and refused.value.headers["WWW-Authenticate"].startswith("Basic")
+    assert [(e["method"], e["m"], e["authorization"], e["body"]) for e in probe.RAW] == [
+        ("GET", "/products?limit=5", "", ""), ("POST", "/api/products", "", "hello"),
+        ("GET", auth, "Basic eA==", ""), ("GET", auth, "", "")]
+
+
+@pytest.mark.parametrize("name", ["delay", "pauseDuration"])
+def test_the_pause_is_read_under_both_names(name):
+    flow = f"tasks:\n  - {{id: p, type: {k1.PAUSE}, {name}: PT5S}}\n  - {{id: q, type: x}}\n"
+    assert k1.pauses(flow) == {"p": 5}
+
+
+@pytest.mark.parametrize("state, at, line", [
+    ("PAUSED", 1.5, "next request at least 1 s later: True"),
+    ("PAUSED", 0.2, "next request at least 1 s later: False"),
+    ("PAUSED", None, "next request at least 1 s later: False"),
+    ("RUNNING", 1.5, "never paused"),
+])
+def test_a_pause_that_was_skipped_or_cut_short_is_seen(monkeypatch, state, at, line):
+    task_run = {"taskId": "p", "state": {"histories": [{"state": state, "date": "1970-01-01T00:01:40.123456789Z"}]}}
+    monkeypatch.setattr(probe, "_execution", lambda _: {"taskRunList": [task_run]})
+    sent = [{"at": 99.0}] + ([] if at is None else [{"at": 100.123456 + at}])
+    assert k1.pause_lines("e", {"p": 1}, sent)[0] == [f"pause p: {line}"]

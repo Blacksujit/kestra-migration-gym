@@ -1,0 +1,20 @@
+--- original/sanitychecks/plugins/plugin-fs/request.yaml
++++ adapted/sanitychecks/plugins/plugin-fs/request.yaml
+@@ -4,10 +4,16 @@
+ tasks:
+   - id: request
+     type: io.kestra.plugin.core.http.Request
+-    uri: https://dummyjson.com/products
++    uri: http://localhost:9000/products
+ 
+   - id: assert
+     type: io.kestra.plugin.core.execution.Assert
+     conditions:
+       - "{{ outputs.request.code == 200 }}"
+       - "{{ json(outputs.request.body).products[0].id == 1}}"
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

@@ -1,0 +1,3 @@
+[33m⚠  state-to-kv.yaml: task `set`: state.Set merged `data` into the stored state, kv.Set replaces the value — if several Set tasks or executions each update part of the state, combine the fields yourself before setting[0m
+[2m   ↳ docs: https://kestra.io/docs/migration-guide/v2.0.0[0m
+exit=0

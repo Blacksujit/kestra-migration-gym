@@ -182,3 +182,10 @@ Written after reading the 15 flows and their tool output from CI run 50894621701
 - **Not in K1.** kv-store-purge, runif-task-attribute, taxi-trip-data and microservices-and-apis have a Schedule trigger and are sorted when K3 is built.
 - **Flow outputs.** Each run starts with `?wait=true`. In the source of both versions that reply carries the flow outputs. (P)
 - **Code.** `src/kmgym/k1.py`, cases in `corpus/k1/`, own workflow `k1.yml`. `probe.py` and `compare.py` are not changed, so K2 does not rerun.
+
+**Details fixed while building the other 12 cases (2026-12-23, before their first run).**
+
+- **Addresses.** Only the host of a public address changes, in every place it appears (in `guarded_ingest` also in the check and its message). `build` refuses a flow that would still call another site.
+- **Pause.** The table says "at least 1 s after the start". That time also holds the server's own delays, so a skipped pause could pass. Instead we take the time from the moment the task entered `PAUSED` to the next request, and record "never paused" if it never did. `business_processes` gets the same check with 5 s.
+- **Requests of the flow itself** carry no execution id. K1 runs one execution at a time, so they are counted for that one.
+- **Fetch control.** On 2.x each `logs.Fetch` also writes its own INFO line ("Kestra URL: ...") to the execution it reads. The flow asserts exactly 2 INFO lines, so `v2_good_auth` may find 3 and fail, or change from run to run. If so, credentials alone do not repair the flow, and the control's failure is a finding about `fetch`, to be read in the logs before it is claimed.

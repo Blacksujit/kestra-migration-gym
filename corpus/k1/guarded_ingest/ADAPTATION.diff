@@ -1,0 +1,32 @@
+--- original/original-condition-flows/guarded_ingest.yaml
++++ adapted/original-condition-flows/guarded_ingest.yaml
+@@ -11,7 +11,7 @@
+     defaults: "{{ now() }}"
+   - id: payload_url
+     type: URI
+-    defaults: https://dummyjson.com/products?limit=5
++    defaults: http://localhost:9000/products?limit=5
+ 
+ checks:
+   # Block risky prod runs outside the allowed window
+@@ -21,8 +21,8 @@
+     behavior: BLOCK_EXECUTION
+ 
+   # Warn if the payload is not the approved source
+-  - message: "Non-approved source detected. Use https://dummyjson.com when possible."
+-    condition: "{{ inputs.payload_url | startsWith('https://dummyjson.com') }}"
++  - message: "Non-approved source detected. Use http://localhost:9000 when possible."
++    condition: "{{ inputs.payload_url | startsWith('http://localhost:9000') }}"
+     style: WARNING
+     behavior: CREATE_EXECUTION
+ 
+@@ -34,3 +34,9 @@
+   - id: log_run
+     type: io.kestra.plugin.core.log.Log
+     message: "Run {{ execution.id }} in {{ inputs.environment }} with file {{ outputs.fetch.uri }}"
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached

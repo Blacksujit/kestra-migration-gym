@@ -1,0 +1,12 @@
+--- original/sanitychecks/plugins/core/fetch.yaml
++++ adapted/sanitychecks/plugins/core/fetch.yaml
+@@ -26,3 +26,9 @@
+     conditions:
+       - "{{ outputs.fetch_info.size == 2 }}"
+       - "{{ outputs.fetch_warning.size == 1 }}"
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached
