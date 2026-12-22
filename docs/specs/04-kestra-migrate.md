@@ -203,3 +203,10 @@ Written after reading the 15 flows and their tool output from CI run 50894621701
 - **fetch is still open.** Tool output: 9 SUCCESS, 1 FAILED, on `fetch_info.size == 2`. Control: 10 SUCCESS. 2.1.1 does not return task outputs with the execution, so the counted size was not recorded. 10 out of 10 is weak evidence: at a failure rate of 1 in 10 it happens by luck about 35% of the time.
 - **Third run.** The task outputs are read with `POST /executions/{id}/actions/eval`, and `fetch` alone runs 50 more times per variant. The hypothesis holds only if every failed run of the tool's output has size 3, every passed run has size 2, and the control never has size 3. Any other count is reported as a different cause.
 - **canceled_state is dropped at gate 1.** v1 failed on 1.3.52 in 10 of 10 repeats: `Unrecognized token 'CANCELED'` in the purge task. The tool's output succeeded in 10 of 10 on 2.1.1, but there is no working original to compare it with.
+
+**Result (run 51168718138, 10 repeats, 60 for `fetch`).**
+
+- 13 of 14 flows behave the same. `fetch` differs. See C11(b)-K1 in `paper/CLAIMS.md`.
+- **The `fetch` hypothesis holds.** All 4 failed runs of the tool's output counted 3 lines, all 56 passed runs counted 2, and the control never counted 3 (60 runs).
+- **Not predicted:** the original failed once in 60 runs on 1.3.52, with a count of 1. The flow was already fragile there, for another reason. We therefore claim a new cause, not a higher failure rate.
+- **Later plugin versions may differ.** plugin-kestra#254 (merged 2026-12-17) makes these tasks fail when no credentials resolve. We did not test a version that has it.

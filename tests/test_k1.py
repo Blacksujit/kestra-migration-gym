@@ -276,3 +276,32 @@ def test_a_pause_that_was_skipped_or_cut_short_is_seen(monkeypatch, state, at, l
     monkeypatch.setattr(probe, "_execution", lambda _: {"taskRunList": [task_run]})
     sent = [{"at": 99.0}] + ([] if at is None else [{"at": 100.123456 + at}])
     assert k1.pause_lines("e", {"p": 1}, sent)[0] == [f"pause p: {line}"]
+
+
+def test_the_committed_evidence_run_supports_the_k1_claim():
+    # Counted from the raw records, not through compare.py, so the claim does not rest on the grader alone.
+    run = pathlib.Path(__file__).parents[1] / "results" / "2026-12-23_run51168718138" / "k1"
+    v1, v2, fetch_v1, fetch_v2 = (json.loads((run / f"{name}.json").read_text(encoding="utf-8"))
+                                  for name in ("v1", "v2", "fetch-v1", "fetch-v2"))
+    assert all(len(records) == 10 for records in [*v1.values(), *v2.values()])
+    assert not any("error" in r for data in (v1, v2, fetch_v1, fetch_v2) for records in data.values() for r in records)
+
+    def seen(records):
+        return {json.dumps([r["outcome"], r["effects"]]) for r in records}
+
+    cases = {key.split("/")[0] for key in v1}
+    assert len(cases) == 14 and all(len(seen(records)) == 1 for records in v1.values())
+    same = {c for c in cases if seen(v2[f"{c}/v2_observed_kestra_migrate"]) == seen(v1[f"{c}/v1"])}
+    assert cases - same == {"fetch"}
+
+    def sizes(key, *sources):
+        counts = {}
+        for record in (r for source in sources for r in source[key]):
+            raw = record["runs"]["default"]
+            pair = raw["state"], raw["task_outputs"]["fetch_info"]["size"]
+            counts[pair] = counts.get(pair, 0) + 1
+        return counts
+
+    assert sizes("fetch/v1", v1, fetch_v1) == {("SUCCESS", 2): 59, ("FAILED", 1): 1}
+    assert sizes("fetch/v2_observed_kestra_migrate", v2, fetch_v2) == {("SUCCESS", 2): 56, ("FAILED", 3): 4}
+    assert sizes("fetch/v2_good_tasks_id", v2, fetch_v2) == {("SUCCESS", 2): 60}
