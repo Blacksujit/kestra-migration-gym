@@ -1,0 +1,8 @@
+# differs in state: ends SUCCESS
+id: probe_upstream
+namespace: company.team
+
+tasks:
+  - id: work
+    type: io.kestra.plugin.core.log.Log
+    message: upstream

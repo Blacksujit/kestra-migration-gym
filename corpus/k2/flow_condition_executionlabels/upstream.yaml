@@ -1,0 +1,10 @@
+# label: owner john.doe, ends FAILED
+id: probe_upstream
+namespace: company.team
+
+labels:
+  owner: john.doe
+
+tasks:
+  - id: fail
+    type: io.kestra.plugin.core.execution.Fail

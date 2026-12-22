@@ -1,0 +1,11 @@
+# differs in namespace: io.kestra.other instead of io.kestra.tests.probe
+id: probe_upstream
+namespace: io.kestra.other
+
+labels:
+  some: label
+
+tasks:
+  - id: work
+    type: io.kestra.plugin.core.log.Log
+    message: upstream

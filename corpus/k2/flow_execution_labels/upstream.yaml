@@ -1,0 +1,11 @@
+# label: env production, ends SUCCESS
+id: probe_upstream
+namespace: company.team
+
+labels:
+  env: production
+
+tasks:
+  - id: work
+    type: io.kestra.plugin.core.log.Log
+    message: upstream

@@ -1,0 +1,8 @@
+# second of two upstreams; completes the condition
+id: flow_b
+namespace: company.team
+
+tasks:
+  - id: work
+    type: io.kestra.plugin.core.log.Log
+    message: upstream

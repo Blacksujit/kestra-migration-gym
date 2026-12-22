@@ -1,0 +1,11 @@
+# differs in label: env staging
+id: probe_upstream
+namespace: company.team
+
+labels:
+  env: staging
+
+tasks:
+  - id: work
+    type: io.kestra.plugin.core.log.Log
+    message: upstream

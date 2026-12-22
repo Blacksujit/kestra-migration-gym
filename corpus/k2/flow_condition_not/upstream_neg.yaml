@@ -1,0 +1,8 @@
+# differs in namespace: company.analytics.probe instead of company.team
+id: probe_upstream
+namespace: company.analytics.probe
+
+tasks:
+  - id: work
+    type: io.kestra.plugin.core.log.Log
+    message: upstream

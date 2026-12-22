@@ -1,0 +1,8 @@
+# first of two upstreams; alone it is the negative: flow_b has not run
+id: flow_a
+namespace: company.team
+
+tasks:
+  - id: work
+    type: io.kestra.plugin.core.log.Log
+    message: upstream

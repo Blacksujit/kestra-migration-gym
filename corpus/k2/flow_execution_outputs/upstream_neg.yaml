@@ -1,0 +1,13 @@
+# differs in namespace: company.other instead of company.team
+id: extract
+namespace: company.other
+
+tasks:
+  - id: count
+    type: io.kestra.plugin.core.debug.Return
+    format: "5"
+
+outputs:
+  - id: row_count
+    type: INT
+    value: "{{ outputs.count.value }}"

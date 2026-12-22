@@ -1,0 +1,8 @@
+# differs in namespace: system.test instead of system.prod
+id: system_flow
+namespace: system.test
+
+tasks:
+  - id: wait
+    type: io.kestra.plugin.core.flow.Sleep
+    duration: PT5S

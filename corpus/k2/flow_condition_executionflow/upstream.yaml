@@ -1,0 +1,8 @@
+# namespace: system.prod.system_flow, RUNNING for a few seconds
+id: system_flow
+namespace: system.prod
+
+tasks:
+  - id: wait
+    type: io.kestra.plugin.core.flow.Sleep
+    duration: PT5S
