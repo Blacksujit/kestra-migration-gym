@@ -21,6 +21,7 @@ class FakeKestra:
         self.search_status, self.save_status, self.rejected_upstream = search_status, save_status, rejected_upstream
         self.unknown_trigger, self.effect_execution = unknown_trigger, effect_execution
         self.pending, self.downstream, self.count = [], {}, 0
+        self.timed = []
 
     def time(self):
         return self.now
@@ -39,6 +40,7 @@ class FakeKestra:
 
     def call(self, method, path, body=None, content_type=None):
         self.calls.append((method, path))
+        self.timed.append((method, path, self.now))
         if path == "/flows/validate":
             return 200, []
         if method == "PUT":
@@ -89,6 +91,50 @@ def test_waits_are_the_amendment_6_constants():
     assert (probe.NEGATIVE_WAIT_S, probe.SETTLE_S, probe.TRIGGER_WAIT_S) == (10, 5, 60)
 
 
+def _registration_gap(fake):
+    saves = [t for m, p, t in fake.timed if m == "POST" and p == "/flows"]
+    first = next(t for m, p, t in fake.timed if m == "POST" and p.startswith("/executions/"))
+    return first - max(saves)
+
+
+def test_the_first_upstream_waits_for_the_triggers_to_register(kestra):
+    fake = kestra()
+    result = probe.run_k2(DOWN, [NEG], [POS], "k2-a")
+    assert probe.REGISTER_WAIT_S == 10
+    assert _registration_gap(fake) == 10
+    assert result["register_wait_s"] == 10
+
+
+def test_the_pilot_can_override_the_registration_wait(kestra):
+    fake = kestra()
+    result = probe.run_k2(DOWN, [NEG], [POS], "k2-a", register_wait=0)
+    assert (_registration_gap(fake), result["register_wait_s"]) == (0, 0)
+
+
+@pytest.mark.parametrize("extra, wait", [([], 10), (["--register-wait", "0"], 0)])
+def test_register_wait_option_reaches_every_k2_run(monkeypatch, tmp_path, extra, wait):
+    case = tmp_path / "corpus" / "k2" / "one"
+    case.mkdir(parents=True)
+    for name in ("v1", "upstream", "upstream_neg"):
+        (case / f"{name}.yaml").write_text("id: a\n")
+    seen = []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(probe, "run_k2", lambda *a, register_wait: seen.append(register_wait) or {})
+    monkeypatch.setattr(probe, "ThreadingHTTPServer",
+                        lambda *a: types.SimpleNamespace(serve_forever=lambda: None))
+    monkeypatch.setattr(probe, "wait_ready", lambda: None)
+    monkeypatch.setattr("sys.argv", ["probe", "--major", "v1", "--k2", "--out", "o.json", *extra])
+    probe.main()
+    assert seen == [wait, wait]
+
+
+def test_register_wait_is_refused_outside_k2(monkeypatch):
+    monkeypatch.setattr(probe, "ThreadingHTTPServer", lambda *a: pytest.fail("started the recorder"))
+    monkeypatch.setattr("sys.argv", ["probe", "--major", "v1", "--out", "o.json", "--register-wait", "0"])
+    with pytest.raises(SystemExit):
+        probe.main()
+
+
 def test_positive_fires_negative_does_not_and_markers_replace_run_specific_values(kestra):
     fake = kestra(fires={"company.team/extract": 2})
     result = probe.run_k2(DOWN, [NEG], [POS], "k2-a")
@@ -117,7 +163,7 @@ def test_not_triggered_waits_for_the_whole_trigger_window(kestra):
     result = probe.run_k2(DOWN, [NEG], [POS], "k2-a")
     assert (result["outcome"], result["effects"], result["executions"]) == ("NOT_TRIGGERED", [], [])
     waited = fake.now - 1000.0
-    total = probe.NEGATIVE_WAIT_S + probe.TRIGGER_WAIT_S + probe.SETTLE_S
+    total = probe.REGISTER_WAIT_S + probe.NEGATIVE_WAIT_S + probe.TRIGGER_WAIT_S + probe.SETTLE_S
     assert total <= waited < total + 10
 
 

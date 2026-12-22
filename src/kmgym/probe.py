@@ -19,6 +19,7 @@ BASE = "http://localhost:8080/api/v1/main"
 AUTH = "Basic " + base64.b64encode(b"admin@kestra.io:Admin1234!").decode()
 TERMINAL = {"SUCCESS", "WARNING", "FAILED", "KILLED", "CANCELLED", "RETRIED", "SKIPPED"}
 TRIGGER_WAIT_S = 60
+REGISTER_WAIT_S = 10  # a trigger the server has not registered yet cannot fire (Amendment 7)
 NEGATIVE_WAIT_S = 10
 SETTLE_S = 5
 EFFECTS, LOCK = [], threading.Lock()
@@ -251,12 +252,13 @@ def _save_upstream(source, saved):
         saved.append((ns, fid))
 
 
-def _k2_steps(namespace, flow_id, negatives, positives, saved, result):
+def _k2_steps(namespace, flow_id, negatives, positives, saved, result, register_wait):
     current = {}
     for source in [*negatives, *positives]:
         if _flow_key(source) not in current:
             _save_upstream(source, saved)
             current[_flow_key(source)] = source
+    time.sleep(register_wait)
     with LOCK:
         RAW.clear()
     phases, upstreams = {}, result["upstreams"]
@@ -310,7 +312,7 @@ def _k2_steps(namespace, flow_id, negatives, positives, saved, result):
         result.update(record if phase == "positive" else {"negative": record})
 
 
-def run_k2(source, negatives, positives, flow_id):
+def run_k2(source, negatives, positives, flow_id, register_wait=REGISTER_WAIT_S):
     """Save the downstream and its upstreams, run the negative upstreams, then the positive ones, and
     attribute every downstream execution and effect to a phase through the upstream execution id."""
     source = with_id(source, flow_id)
@@ -322,9 +324,9 @@ def run_k2(source, negatives, positives, flow_id):
     if status >= 300:
         return {**result, "outcome": "REJECTED", "detail": created, "negative": {"outcome": "REJECTED"}}
     saved = [(namespace, flow_id)]
-    result.update(upstreams=[], executions=[], raw_effects=[])
+    result.update(register_wait_s=register_wait, upstreams=[], executions=[], raw_effects=[])
     try:
-        _k2_steps(namespace, flow_id, negatives, positives, saved, result)
+        _k2_steps(namespace, flow_id, negatives, positives, saved, result, register_wait)
     except (HarnessError, OSError) as error:
         result.update(outcome="ERROR", effects=[], negative={"outcome": "ERROR", "effects": []}, error=str(error))
     finally:
@@ -381,7 +383,7 @@ def main_k2(args):
         results[name] = []
         for n in range(args.repeats):
             started = time.time()
-            item = run_k2(source, negatives, positives, f"{flow_id}-{n}")
+            item = run_k2(source, negatives, positives, f"{flow_id}-{n}", register_wait=args.register_wait)
             results[name].append(item)
             shown = {k: item.get(k) for k in ("save_status", "outcome", "effects", "negative", "error")}
             print(name, f"{time.time() - started:.0f}s", json.dumps(shown)[:1500], flush=True)
@@ -395,7 +397,12 @@ def main():
     parser.add_argument("--repeats", type=int, default=2)
     parser.add_argument("--k2", action="store_true")
     parser.add_argument("--shard", default="1/1")
+    parser.add_argument("--register-wait", type=int, help=f"K2 pilot only; default {REGISTER_WAIT_S}")
     args = parser.parse_args()
+    if args.register_wait is None:
+        args.register_wait = REGISTER_WAIT_S
+    elif not args.k2:
+        parser.error("--register-wait needs --k2")
     threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 9000), Recorder).serve_forever,
                      daemon=True).start()
     wait_ready()
