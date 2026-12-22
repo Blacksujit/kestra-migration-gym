@@ -122,3 +122,11 @@ Written after reading the 126 pool flows from CI run 50894621701 and `Flow.java`
 - **Sinks.** All tasks of a K2 flow are sinks, so the `tasks` block is replaced as a whole and nothing outside it is touched. `io.kestra.plugin.core.debug.Return` counts as a sink, with `format` as its message.
 - **Rendered values.** Run-specific ids (the upstream execution id, the downstream's own id) are replaced by fixed markers before the comparison, and the raw text is kept in the record.
 - **Counting.** The two near-identical `flow-condition-executionflow` flows are counted both ways, as Amendment 5 says.
+
+## Amendment 7 (2026-12-22, approved by the user after K2 run 51026053560): registration wait and the RUNNING control
+
+- **Why.** In run 51026053560 the first upstream started about 40 ms after the downstream was saved. A trigger the server has not registered yet cannot fire, so a negative that did not fire proves nothing, and `multiplecondition_listener` fired on 2.1.1 in only one of two repeats. The negative results of that run are not used.
+- **Change.** `REGISTER_WAIT_S = 10` between the last save and the first upstream, the same for every case and both versions.
+- **Pilot first.** `multiplecondition_listener` on 2.1.1, six repeats with a wait of 0 and six with 10. This tests the registration explanation. If it still misses with 10, the full run waits until the cause is known.
+- **RUNNING control.** `flow_condition_executionflow` gets a hand-written `v2_good_trigger_states.yaml`: the tool's output plus `states: [RUNNING]` on the trigger itself. If the default trigger-level `states` is the cause, it fires on 2.1.1. If it does not fire, the explanation is wrong.
+- **Then one full rerun**, which replaces run 51026053560 as the evidence for K2. The old results stay committed.
