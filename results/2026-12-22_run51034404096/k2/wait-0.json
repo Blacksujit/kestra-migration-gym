@@ -1,0 +1,352 @@
+{
+  "multiplecondition_listener/v2_observed_kestra_migrate": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-multiplecondition-listener-v2-observed-kestra-migrate-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 0,
+      "upstreams": [
+        {
+          "flow": "company.team.multiplecondition_flow_a",
+          "phase": "negative",
+          "id": "7daMe2ucQS81yZD4rZQAQm",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.multiplecondition_flow_b",
+          "phase": "positive",
+          "id": "7QxtZVxlb3hVu3V3pDituc",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2BwgiS17inwzoh7sQ6WUYM",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "7QxtZVxlb3hVu3V3pDituc"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "only_listener",
+          "body": "children",
+          "execution": "2BwgiS17inwzoh7sQ6WUYM",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "only_listener children"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-multiplecondition-listener-v2-observed-kestra-migrate-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 0,
+      "upstreams": [
+        {
+          "flow": "company.team.multiplecondition_flow_a",
+          "phase": "negative",
+          "id": "5x2Z99TxYV2SiZCJgaeI8u",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.multiplecondition_flow_b",
+          "phase": "positive",
+          "id": "1vpaqb2tBOqpRIWkQbxPwr",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6sHKhzOtUA1Tbq7F1ZFNwo",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "1vpaqb2tBOqpRIWkQbxPwr"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "only_listener",
+          "body": "children",
+          "execution": "6sHKhzOtUA1Tbq7F1ZFNwo",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "only_listener children"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-multiplecondition-listener-v2-observed-kestra-migrate-2",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 0,
+      "upstreams": [
+        {
+          "flow": "company.team.multiplecondition_flow_a",
+          "phase": "negative",
+          "id": "1XTpzaZ8XGhWdytSoBnubk",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.multiplecondition_flow_b",
+          "phase": "positive",
+          "id": "31UlQG6csM9emYErP0k75F",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6DkhRlrqsaIKnBtRWlVdVK",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "31UlQG6csM9emYErP0k75F"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "only_listener",
+          "body": "children",
+          "execution": "6DkhRlrqsaIKnBtRWlVdVK",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "only_listener children"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-multiplecondition-listener-v2-observed-kestra-migrate-3",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 0,
+      "upstreams": [
+        {
+          "flow": "company.team.multiplecondition_flow_a",
+          "phase": "negative",
+          "id": "5moswVKjStq6vnKiwLS609",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.multiplecondition_flow_b",
+          "phase": "positive",
+          "id": "3txS1nYOF8lgybREyySOEu",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3QZ3RzoSek2CFE8F1F4WbY",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3txS1nYOF8lgybREyySOEu"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "only_listener",
+          "body": "children",
+          "execution": "3QZ3RzoSek2CFE8F1F4WbY",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "only_listener children"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-multiplecondition-listener-v2-observed-kestra-migrate-4",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 0,
+      "upstreams": [
+        {
+          "flow": "company.team.multiplecondition_flow_a",
+          "phase": "negative",
+          "id": "5gQ0Fd3GRxtLwlaoLHZkGh",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.multiplecondition_flow_b",
+          "phase": "positive",
+          "id": "1YdelajuuOBMnzjpuRZ11p",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3Mc4OFPBvjiQjbpw9YvBG",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "1YdelajuuOBMnzjpuRZ11p"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "only_listener",
+          "body": "children",
+          "execution": "3Mc4OFPBvjiQjbpw9YvBG",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "only_listener children"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-multiplecondition-listener-v2-observed-kestra-migrate-5",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 0,
+      "upstreams": [
+        {
+          "flow": "company.team.multiplecondition_flow_a",
+          "phase": "negative",
+          "id": "uxrB8jfF6LngJYjSKQOps",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.multiplecondition_flow_b",
+          "phase": "positive",
+          "id": "6HEVi7IwpyTaaslQPrfOnD",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2VLj5YIkxZldFRt2eHvQhi",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6HEVi7IwpyTaaslQPrfOnD"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "only_listener",
+          "body": "children",
+          "execution": "2VLj5YIkxZldFRt2eHvQhi",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "only_listener children"
+      ]
+    }
+  ]
+}

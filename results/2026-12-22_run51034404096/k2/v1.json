@@ -1,0 +1,116 @@
+{
+  "flow_condition_executionflow/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionflow-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 10,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "RKf0ZQNPeKYOm4QAvumMs",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "5z1PRAG9CXKbUxdHN0AFFC",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3yADOAFsxrWDdLpnYuTpOj",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5z1PRAG9CXKbUxdHN0AFFC"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "task of the triggered flow",
+          "execution": "3yADOAFsxrWDdLpnYuTpOj",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello task of the triggered flow"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionflow-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 10,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "13jEm8nFZmjit99ee3Ab5n",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "38oNQEcNeOXEdsEwx8MbTT",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "DlMForidldpZBYefiLiIw",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "38oNQEcNeOXEdsEwx8MbTT"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "task of the triggered flow",
+          "execution": "DlMForidldpZBYefiLiIw",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello task of the triggered flow"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "flow_condition_executionflow/v2_good_trigger_states": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionflow-v2-good-trigger-states-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 10,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "7Ju81DzBryCsptqKh4lvTB",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "4LpdaxpgvDmQkeqqlZEQPh",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "32rtuicCCoo80X700BdK2R",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "4LpdaxpgvDmQkeqqlZEQPh"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "task of the triggered flow",
+          "execution": "32rtuicCCoo80X700BdK2R",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello task of the triggered flow"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionflow-v2-good-trigger-states-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 10,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "cKgGHjGZkRSyg9yvavO5Y",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "6zMdc9P2ynkdSUSUjhu51y",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "hFbloKzJd0tNYga1mp2wj",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6zMdc9P2ynkdSUSUjhu51y"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "task of the triggered flow",
+          "execution": "hFbloKzJd0tNYga1mp2wj",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello task of the triggered flow"
+      ]
+    }
+  ],
+  "flow_condition_executionflow/v2_observed_kestra_migrate": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionflow-v2-observed-kestra-migrate-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 10,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "7Co5NFWVUMlqtHv1kZrXmd",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "3DSpHueohWi0T2YwOTAIGS",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [],
+      "raw_effects": [],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "NOT_TRIGGERED",
+      "effects": []
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionflow-v2-observed-kestra-migrate-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "register_wait_s": 10,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "75s8w22Fm2boHMpIY989yv",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "6N3Be7yySeqwHA9y4kTjBV",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [],
+      "raw_effects": [],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "NOT_TRIGGERED",
+      "effects": []
+    }
+  ]
+}
