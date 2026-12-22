@@ -28,7 +28,7 @@ EXCLUDED = {
 GATE1_DROPPED = {
     "flow_execution_outputs": "v1 NOT_TRIGGERED on 1.3.52 in both repeats, its negative NOT_TRIGGERED (CI run 51023405281)",
 }
-SHARDS = {"v1": 5, "v2": 14}
+SHARDS = {"v1": 6, "v2": 14}
 
 _CORE_SINKS = {"io.kestra.plugin.core.log.Log", "io.kestra.plugin.core.debug.Echo", "io.kestra.plugin.core.debug.Return"}
 _NOTIFICATION = re.compile(r"(Execution|IncomingWebhook|MailSend|notify|Notification)$|notifications?\.", re.I)

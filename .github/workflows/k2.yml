@@ -114,39 +114,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "kestra-log-k2-${{ matrix.major }}-${{ matrix.index }}", path: "kestra-k2-${{ matrix.major }}-${{ matrix.index }}.log" }
-  pilot-wait:
-    # Temporary (Amendment 7 pilot): does the registration wait explain the multiplecondition_listener miss?
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        wait: [0, 10]
-    steps:
-      - uses: actions/checkout@v4
-      - name: Start Kestra
-        run: |
-          docker run -d --name kestra --network host -e KESTRA_CONFIGURATION='
-          kestra:
-            server:
-              basic-auth:
-                username: admin@kestra.io
-                password: Admin1234!
-          ' kestra/kestra:v2.1.1 server local
-      - run: pip install -e .
-      - run: |
-          echo multiplecondition_listener > corpus/k2/PILOT
-          python -m kmgym.probe --major v2 --k2 --repeats 6 --register-wait ${{ matrix.wait }} --out wait-${{ matrix.wait }}.json
-      - if: always()
-        run: docker logs kestra > "kestra-wait-${{ matrix.wait }}.log" 2>&1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: k2-wait-${{ matrix.wait }}
-          path: |
-            wait-${{ matrix.wait }}.json
-            kestra-wait-${{ matrix.wait }}.log
   compare:
     needs: [build, run]
     if: ${{ !cancelled() && needs.build.result == 'success' }}
