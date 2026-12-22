@@ -1,0 +1,4050 @@
+{
+  "alert_or_namespaces/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.system",
+            "flow": "k2-alert-or-namespaces-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "1ih5Gp9un8N9MfF3oMXKE6",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.product.probe.probe_upstream",
+          "phase": "positive",
+          "id": "3WWBPXUnW3mgmNVHqci1vy",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "1GRGxM6TxgHqMMeiAQZIds",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3WWBPXUnW3mgmNVHqci1vy"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send",
+          "body": "executionId=3WWBPXUnW3mgmNVHqci1vy",
+          "execution": "1GRGxM6TxgHqMMeiAQZIds",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.system",
+            "flow": "k2-alert-or-namespaces-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "7eOnjTQYDo363IfRATxCpa",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.product.probe.probe_upstream",
+          "phase": "positive",
+          "id": "7YSy6DR9NV5Oay7CSG5Sbx",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3dVZ3I3QKffuSjK9cYZM8h",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "7YSy6DR9NV5Oay7CSG5Sbx"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send",
+          "body": "executionId=7YSy6DR9NV5Oay7CSG5Sbx",
+          "execution": "3dVZ3I3QKffuSjK9cYZM8h",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send executionId=<upstream>"
+      ]
+    }
+  ],
+  "create_pagerduty_alert_on_failure/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-create-pagerduty-alert-on-failure-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "156x1B7bgz12ZKfOiOwgZG",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "6lfL9BmNDTmnNbSWAyP4xM",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "5Rii5YYDSIJC3ZLW4bxycd",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6lfL9BmNDTmnNbSWAyP4xM"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "create_pagerduty_alert",
+          "body": "payloadSummary=Kestra Workflow Failure: 6lfL9BmNDTmnNbSWAyP4xM has failed on 2026-12-22T09:50:53.332179Z\nexecutionId=6lfL9BmNDTmnNbSWAyP4xM",
+          "execution": "5Rii5YYDSIJC3ZLW4bxycd",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "create_pagerduty_alert payloadSummary=Kestra Workflow Failure: <upstream> has failed on <time>Z\nexecutionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-create-pagerduty-alert-on-failure-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "2QXvT0o4BYkt4Utu6TfUtJ",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "24lAcyUvYMyMXPFQLrtoN2",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6MtNue1AqLMp3MLKwungJT",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "24lAcyUvYMyMXPFQLrtoN2"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "create_pagerduty_alert",
+          "body": "payloadSummary=Kestra Workflow Failure: 24lAcyUvYMyMXPFQLrtoN2 has failed on 2026-12-22T09:51:10.643878Z\nexecutionId=24lAcyUvYMyMXPFQLrtoN2",
+          "execution": "6MtNue1AqLMp3MLKwungJT",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "create_pagerduty_alert payloadSummary=Kestra Workflow Failure: <upstream> has failed on <time>Z\nexecutionId=<upstream>"
+      ]
+    }
+  ],
+  "discord_alert/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-discord-alert-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "2gofb91iYXk3nYrNoT4eES",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.analytics.probe.probe_upstream",
+          "phase": "positive",
+          "id": "2rAKKfeNiYUfYWwiInGmXu",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "4baSsO7SqqXlrPu18OybYM",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "2rAKKfeNiYUfYWwiInGmXu"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_discord_message",
+          "body": "executionId=2rAKKfeNiYUfYWwiInGmXu",
+          "execution": "4baSsO7SqqXlrPu18OybYM",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_discord_message executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-discord-alert-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "4f8I8SBBO8PTNmB6Y6kfYH",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.analytics.probe.probe_upstream",
+          "phase": "positive",
+          "id": "2Ee4A2OdVBN1xBxCgHdfVK",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "5fkeK3sYpmxny1kfil4bg3",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "2Ee4A2OdVBN1xBxCgHdfVK"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_discord_message",
+          "body": "executionId=2Ee4A2OdVBN1xBxCgHdfVK",
+          "execution": "5fkeK3sYpmxny1kfil4bg3",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_discord_message executionId=<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_discord/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-discord-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "5HDOn1iLKBwplPTNgqvKlK",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "2hrXqHlAFVS3bs0scQnAu5",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "15jf5a8dpElSd01Wq8KxB3",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "2hrXqHlAFVS3bs0scQnAu5"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=2hrXqHlAFVS3bs0scQnAu5",
+          "execution": "15jf5a8dpElSd01Wq8KxB3",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-discord-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "3zMUZUTuqodSgzOYwfB04u",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "5aB0MJlz70fDzbBvAq4Bfz",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "15cT92YJaZCqoQ0reX6sae",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5aB0MJlz70fDzbBvAq4Bfz"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=5aB0MJlz70fDzbBvAq4Bfz",
+          "execution": "15cT92YJaZCqoQ0reX6sae",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_email/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-email-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "3Ce1ZoVLkaT40XCHm1iq43",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "6kP5r1YVKego9MGZv97vDM",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "4Ch9sn1jMEtEHWjxuPmBVG",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6kP5r1YVKego9MGZv97vDM"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "notify",
+          "body": "subject=Failed Execution - 6kP5r1YVKego9MGZv97vDM\nhtmlTextContent=6kP5r1YVKego9MGZv97vDM",
+          "execution": "4Ch9sn1jMEtEHWjxuPmBVG",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "notify subject=Failed Execution - <upstream>\nhtmlTextContent=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-email-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "14SJTSTNzG8uHOwxIkpD1f",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "5drLsgxbr02V7WgKXmJJCQ",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "12kpn6RNxS1rsQT058u519",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5drLsgxbr02V7WgKXmJJCQ"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "notify",
+          "body": "subject=Failed Execution - 5drLsgxbr02V7WgKXmJJCQ\nhtmlTextContent=5drLsgxbr02V7WgKXmJJCQ",
+          "execution": "12kpn6RNxS1rsQT058u519",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "notify subject=Failed Execution - <upstream>\nhtmlTextContent=<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_gmail/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-gmail-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "7V2uKHHhGVrZ3knrv2ib5N",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "Nqb05Huiu3N08yPYc6VYa",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "5iScgrxjXgBEjcg6Uf0owc",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "Nqb05Huiu3N08yPYc6VYa"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "notify",
+          "body": "subject=Failed Execution - Nqb05Huiu3N08yPYc6VYa\nhtmlTextContent=Nqb05Huiu3N08yPYc6VYa",
+          "execution": "5iScgrxjXgBEjcg6Uf0owc",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "notify subject=Failed Execution - <upstream>\nhtmlTextContent=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-gmail-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "3FCqZOE5zhNirrRAqEtjM5",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "2SSRiu0zp67vZOm5FMUDV0",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6TiWELl418biVlhsDN3f2r",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "2SSRiu0zp67vZOm5FMUDV0"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "notify",
+          "body": "subject=Failed Execution - 2SSRiu0zp67vZOm5FMUDV0\nhtmlTextContent=2SSRiu0zp67vZOm5FMUDV0",
+          "execution": "6TiWELl418biVlhsDN3f2r",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "notify subject=Failed Execution - <upstream>\nhtmlTextContent=<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_googlechat/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-failure-alert-googlechat-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "7bQP9LVA1JrgMKH5GYFW1F",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "2xelIqY0zIeCNmKyx24uUe",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6gfc2sOCpzjT85bE8ZbdEy",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "2xelIqY0zIeCNmKyx24uUe"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_notification",
+          "body": "Kestra Workflow Failure: 2xelIqY0zIeCNmKyx24uUe has failed on 2026-12-22T09:51:28.166312Z",
+          "execution": "6gfc2sOCpzjT85bE8ZbdEy",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-failure-alert-googlechat-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "562G6ET1Rl5JqM8CPIbhtQ",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "3Ex62Lk1dGIPpQYt1ERnl9",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "66U2xqR8kzBUaO9g6gYcSU",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3Ex62Lk1dGIPpQYt1ERnl9"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_notification",
+          "body": "Kestra Workflow Failure: 3Ex62Lk1dGIPpQYt1ERnl9 has failed on 2026-12-22T09:51:45.307167Z",
+          "execution": "66U2xqR8kzBUaO9g6gYcSU",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    }
+  ],
+  "failure_alert_sentry/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-sentry-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "6z0PyGe8Tbehq6KWWBh8pV",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "5vpm4ZHUz5DMW4b6CQHL8F",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2yBAlg1eDxCqAyR73Np5Ee",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5vpm4ZHUz5DMW4b6CQHL8F"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=5vpm4ZHUz5DMW4b6CQHL8F\ntransaction=/execution/id/5vpm4ZHUz5DMW4b6CQHL8F",
+          "execution": "2yBAlg1eDxCqAyR73Np5Ee",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>\ntransaction=/execution/id/<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-sentry-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "1bsag58RVDG5Zq5jAXHZ0b",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "18x9JyUDiEMMXp8zH1wxsh",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "1e22V5EVywp9b4DV0beI0y",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "18x9JyUDiEMMXp8zH1wxsh"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=18x9JyUDiEMMXp8zH1wxsh\ntransaction=/execution/id/18x9JyUDiEMMXp8zH1wxsh",
+          "execution": "1e22V5EVywp9b4DV0beI0y",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>\ntransaction=/execution/id/<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_sentry_1/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-sentry-1-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "5XOlxrpHdSw03yjjNQ0Jdl",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "5dxAcRFewWCh5T2QpJwGFF",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "5eSHqc1muy7q8F6lzYkJca",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5dxAcRFewWCh5T2QpJwGFF"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=5dxAcRFewWCh5T2QpJwGFF\ntransaction=/execution/id/5dxAcRFewWCh5T2QpJwGFF",
+          "execution": "5eSHqc1muy7q8F6lzYkJca",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>\ntransaction=/execution/id/<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-sentry-1-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "7GKRR15E3WVBcNCCuySTFl",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "2GbPvBIt2ksvuGTPfHm8tD",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6VljUHCB5QMyjn2wLMvG0",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "2GbPvBIt2ksvuGTPfHm8tD"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=2GbPvBIt2ksvuGTPfHm8tD\ntransaction=/execution/id/2GbPvBIt2ksvuGTPfHm8tD",
+          "execution": "6VljUHCB5QMyjn2wLMvG0",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>\ntransaction=/execution/id/<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_slack/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-slack-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "DuQso76Zo2Ujv3F48juiB",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "3qfwmkaP1cQmXaZtMOgmpY",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2aAUFX7wHNugIbH1nXSLZn",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3qfwmkaP1cQmXaZtMOgmpY"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=3qfwmkaP1cQmXaZtMOgmpY",
+          "execution": "2aAUFX7wHNugIbH1nXSLZn",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-slack-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "5sXRG0Qj1Xw8RdhY9EgQnH",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "3GWvGIZeEmLeyYjC5cnXVy",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "39UQiYlUGuQ00EXB555LN8",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3GWvGIZeEmLeyYjC5cnXVy"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=3GWvGIZeEmLeyYjC5cnXVy",
+          "execution": "39UQiYlUGuQ00EXB555LN8",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_teams/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-teams-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "4jQqDKy0pRW9odSoTkxpts",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "66rOdfGwh1V2K10x3UU7AE",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3lpPkJ2Fj4DmXDOVYhSR5J",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "66rOdfGwh1V2K10x3UU7AE"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=66rOdfGwh1V2K10x3UU7AE",
+          "execution": "3lpPkJ2Fj4DmXDOVYhSR5J",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-teams-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "4biaeSktEHNLQFBjQUytN9",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "ZNpWxfTlW01uKHMnzOXMz",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3bk83vdJt8YWVTq9dvfZ6h",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "ZNpWxfTlW01uKHMnzOXMz"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=ZNpWxfTlW01uKHMnzOXMz",
+          "execution": "3bk83vdJt8YWVTq9dvfZ6h",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_to_slack/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.monitoring",
+            "flow": "k2-failure-alert-to-slack-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "2ANC8XzjjmQmRUgN0dzyCG",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.analytics.probe.probe_upstream",
+          "phase": "positive",
+          "id": "Y15sfH3Ddy1jpGZ52VcD5",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3BZMLmsKSnqxxrrSIuwWtR",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "Y15sfH3Ddy1jpGZ52VcD5"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send",
+          "body": "executionId=Y15sfH3Ddy1jpGZ52VcD5",
+          "execution": "3BZMLmsKSnqxxrrSIuwWtR",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.monitoring",
+            "flow": "k2-failure-alert-to-slack-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "6P44lpplRFWPIbq1RRh691",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.analytics.probe.probe_upstream",
+          "phase": "positive",
+          "id": "1n8svyDXRzPcH77qQD20Tm",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "24ewTF4Gyv59ZI9KoNfLxz",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "1n8svyDXRzPcH77qQD20Tm"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send",
+          "body": "executionId=1n8svyDXRzPcH77qQD20Tm",
+          "execution": "24ewTF4Gyv59ZI9KoNfLxz",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send executionId=<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_tutorial/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-tutorial-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "3n1n7WEgGrZaKQbV9NWGKo",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.team.probe.probe_upstream",
+          "phase": "positive",
+          "id": "5dnjjZkmK5qLVQV0Fex6CR",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6wPe3SoOZFWD45cSBMBZP4",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5dnjjZkmK5qLVQV0Fex6CR"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send",
+          "body": "executionId=5dnjjZkmK5qLVQV0Fex6CR",
+          "execution": "6wPe3SoOZFWD45cSBMBZP4",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-tutorial-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "6kPvoQO3b9Wtmbg1MylFEB",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.team.probe.probe_upstream",
+          "phase": "positive",
+          "id": "48gQMPE4uX7DvRsvpWcb7y",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6ImpA5YgUS7BLklJJfqKMd",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "48gQMPE4uX7DvRsvpWcb7y"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send",
+          "body": "executionId=48gQMPE4uX7DvRsvpWcb7y",
+          "execution": "6ImpA5YgUS7BLklJJfqKMd",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send executionId=<upstream>"
+      ]
+    }
+  ],
+  "failure_alert_twilio/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-failure-alert-twilio-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "FtfjNy1ApDc3aHXnJzZ9C",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "1WOGSCGqrlm5hGm6at1OML",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3lD86o1D5cdrQvDFUng0Z7",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "1WOGSCGqrlm5hGm6at1OML"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_twilio_notification",
+          "body": "Kestra Workflow Failure: 1WOGSCGqrlm5hGm6at1OML has failed on 2026-12-22T09:52:36.522111Z",
+          "execution": "3lD86o1D5cdrQvDFUng0Z7",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_twilio_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-failure-alert-twilio-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "2lSt8BMQSnTjYPJsT9AN8n",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "3X8bFQxTBzY3zzTjMBWxyh",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "7IppqTlPO9AYSBKUTCnABE",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3X8bFQxTBzY3zzTjMBWxyh"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_twilio_notification",
+          "body": "Kestra Workflow Failure: 3X8bFQxTBzY3zzTjMBWxyh has failed on 2026-12-22T09:52:53.633417Z",
+          "execution": "7IppqTlPO9AYSBKUTCnABE",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_twilio_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    }
+  ],
+  "failure_alert_zenduty/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-zenduty-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "6NBJJDmqDyF7clpIx3fksb",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "3XNdV0xi6Egxd9Ypp4UmI0",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2QnByndVRbcjkegzzamyB2",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3XNdV0xi6Egxd9Ypp4UmI0"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=3XNdV0xi6Egxd9Ypp4UmI0",
+          "execution": "2QnByndVRbcjkegzzamyB2",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-failure-alert-zenduty-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "1Og3QAqie4Did3LIwKZYGE",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "5APPUrbfEoHlWcVayiQyY1",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "7LrhDlXe0QQ28biuWwM9l6",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5APPUrbfEoHlWcVayiQyY1"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=5APPUrbfEoHlWcVayiQyY1",
+          "execution": "7LrhDlXe0QQ28biuWwM9l6",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    }
+  ],
+  "flow_condition_executionflow/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionflow-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "6OTlCjImkFjIHKe7mCxJcm",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "ljJ8EUnWm6SE81RIv9B7R",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "7kAOKpYj4przXHaE5Fnj27",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "ljJ8EUnWm6SE81RIv9B7R"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "task of the triggered flow",
+          "execution": "7kAOKpYj4przXHaE5Fnj27",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello task of the triggered flow"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionflow-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "3VekbEPbzy7qiBJYSWktt3",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "347RHG68CvUxZrnlWC3dqr",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6gA0dHotuDyHOB8fuCgZsX",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "347RHG68CvUxZrnlWC3dqr"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "task of the triggered flow",
+          "execution": "6gA0dHotuDyHOB8fuCgZsX",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello task of the triggered flow"
+      ]
+    }
+  ],
+  "flow_condition_executionlabels/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionlabels-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "2eSrU4ntgePnJc9XTrzDO6",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "2HjOdBVebPMws17trpxPx6",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "5abEkLChgehBZiy1vsHOJL",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "2HjOdBVebPMws17trpxPx6"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_email",
+          "body": "subject=The workflow execution 2HjOdBVebPMws17trpxPx6 failed for the flow probe_upstream in the namespace company.team\nexecutionId=2HjOdBVebPMws17trpxPx6",
+          "execution": "5abEkLChgehBZiy1vsHOJL",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_email subject=The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.team\nexecutionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionlabels-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "45HIAQ2qewaprhO69dT67M",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "42OpcEawPJVlG8SviQcETH",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3brQDTQ4qvsFQBSYoLaCA8",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "42OpcEawPJVlG8SviQcETH"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_email",
+          "body": "subject=The workflow execution 42OpcEawPJVlG8SviQcETH failed for the flow probe_upstream in the namespace company.team\nexecutionId=42OpcEawPJVlG8SviQcETH",
+          "execution": "3brQDTQ4qvsFQBSYoLaCA8",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_email subject=The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.team\nexecutionId=<upstream>"
+      ]
+    }
+  ],
+  "flow_condition_executionnamespace/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionnamespace-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "5ZqOzl4D5m2byPBlXcvHHz",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.engineering.probe.probe_upstream",
+          "phase": "positive",
+          "id": "47xliBMp1cQuCC0gv3spuR",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3nJF0COKW8y6cQMG41apR0",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "47xliBMp1cQuCC0gv3spuR"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_slack_message",
+          "body": "The workflow execution 47xliBMp1cQuCC0gv3spuR failed for the flow probe_upstream in the namespace company.engineering.probe",
+          "execution": "3nJF0COKW8y6cQMG41apR0",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_slack_message The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.engineering.probe"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionnamespace-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "1Axze9mGG7efLGwrky1hgb",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.engineering.probe.probe_upstream",
+          "phase": "positive",
+          "id": "7er1Tezwb4EgxstwOdGOFl",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "58TNOdNWrqZeyepmFksGem",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "7er1Tezwb4EgxstwOdGOFl"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_slack_message",
+          "body": "The workflow execution 7er1Tezwb4EgxstwOdGOFl failed for the flow probe_upstream in the namespace company.engineering.probe",
+          "execution": "58TNOdNWrqZeyepmFksGem",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_slack_message The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.engineering.probe"
+      ]
+    }
+  ],
+  "flow_condition_executionstatus/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionstatus-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "3u2nSn4skBlS6PyESHBrK5",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "3On9mNyHv7boTAFoAT74Sm",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "su0kBzDXyYq3DufaOY1ra",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3On9mNyHv7boTAFoAT74Sm"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_slack_message",
+          "body": "The workflow execution 3On9mNyHv7boTAFoAT74Sm failed for the flow probe_upstream in the namespace company.team",
+          "execution": "su0kBzDXyYq3DufaOY1ra",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_slack_message The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.team"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-executionstatus-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "YogervUWZcIjT1z2Hjmig",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "13evr02dBA3hkjCuTyTSWh",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "1jXr2HchIyUB3lfV9HxnKp",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "13evr02dBA3hkjCuTyTSWh"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_slack_message",
+          "body": "The workflow execution 13evr02dBA3hkjCuTyTSWh failed for the flow probe_upstream in the namespace company.team",
+          "execution": "1jXr2HchIyUB3lfV9HxnKp",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_slack_message The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.team"
+      ]
+    }
+  ],
+  "flow_condition_not/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-not-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.analytics.probe.probe_upstream",
+          "phase": "negative",
+          "id": "4F9i9AS69UpC94C5FwEXP8",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "3bOGZ9GjeGXDexxIKG5qzb",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "56JIFWlyOPxwHWS6uwKJZt",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3bOGZ9GjeGXDexxIKG5qzb"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Demo for Not condition",
+          "execution": "56JIFWlyOPxwHWS6uwKJZt",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Demo for Not condition"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-condition-not-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.analytics.probe.probe_upstream",
+          "phase": "negative",
+          "id": "6SHwYhPREepzjx8oZABzys",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "1feyW7ow6uRzkulChQWexO",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6qBVtqzO9NzZK1QgLB5C3A",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "1feyW7ow6uRzkulChQWexO"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Demo for Not condition",
+          "execution": "6qBVtqzO9NzZK1QgLB5C3A",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Demo for Not condition"
+      ]
+    }
+  ],
+  "flow_downstream/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-downstream-v1-0",
+            "outdated": false,
+            "deprecationPaths": [
+              "conditions[1]",
+              "conditions[1].window",
+              "conditions[1].windowAdvance"
+            ],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.flow_a",
+          "phase": "negative",
+          "id": "LbvJcBVYOiYl2fVbtQfsj",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.flow_b",
+          "phase": "positive",
+          "id": "4D9we9pKPpBeIyfCVeIlb2",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3yS18j04JYMcmXLWaLydXP",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "4D9we9pKPpBeIyfCVeIlb2"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "task_c",
+          "body": "task_c",
+          "execution": "3yS18j04JYMcmXLWaLydXP",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "task_c task_c"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-downstream-v1-1",
+            "outdated": false,
+            "deprecationPaths": [
+              "conditions[1]",
+              "conditions[1].window",
+              "conditions[1].windowAdvance"
+            ],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.flow_a",
+          "phase": "negative",
+          "id": "4Pu7at8UNhFIB04JZiaDMT",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.flow_b",
+          "phase": "positive",
+          "id": "6c0EOdcOfXIlQfBftSFcl",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "65gjcC2mPI0ixL70FmDU6T",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6c0EOdcOfXIlQfBftSFcl"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "task_c",
+          "body": "task_c",
+          "execution": "65gjcC2mPI0ixL70FmDU6T",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "task_c task_c"
+      ]
+    }
+  ],
+  "flow_execution_labels/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-execution-labels-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "30TVlUCT5ByxBjMjDlkp59",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "5A4CNAnNJSJfNlJf3RYz0I",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2ptnT84wufP9thuBbozBZ8",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5A4CNAnNJSJfNlJf3RYz0I"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Triggered after a production-labeled execution succeeded!",
+          "execution": "2ptnT84wufP9thuBbozBZ8",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Triggered after a production-labeled execution succeeded!"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-execution-labels-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "1F6LtJOSmnWHYopUgxCslY",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "7i0epqNAqIw6UVaTjmw8Kl",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "4CVsF19f4QQ93vqzY6MdUu",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "7i0epqNAqIw6UVaTjmw8Kl"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Triggered after a production-labeled execution succeeded!",
+          "execution": "4CVsF19f4QQ93vqzY6MdUu",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Triggered after a production-labeled execution succeeded!"
+      ]
+    }
+  ],
+  "flow_mixed_triggers/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-mixed-triggers-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.other.flow_a",
+          "phase": "negative",
+          "id": "3VUn4FUSvCEP18J0cBrJXf",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.flow_a",
+          "phase": "positive",
+          "id": "4V17GYD3QYxVRFbmnBSf2I",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "7DQ0swZ9JaCzaB36SfG7zI",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "4V17GYD3QYxVRFbmnBSf2I"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Triggered by success or failure of flow_a!",
+          "execution": "7DQ0swZ9JaCzaB36SfG7zI",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Triggered by success or failure of flow_a!"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-mixed-triggers-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.other.flow_a",
+          "phase": "negative",
+          "id": "6VK38lW7HGCwLxGT4XLeLj",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.flow_a",
+          "phase": "positive",
+          "id": "1fkNIVXBWySbXWVVxTbVwQ",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "72ZlW5143nzJ0S53oQZPys",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "1fkNIVXBWySbXWVVxTbVwQ"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Triggered by success or failure of flow_a!",
+          "execution": "72ZlW5143nzJ0S53oQZPys",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Triggered by success or failure of flow_a!"
+      ]
+    }
+  ],
+  "flow_namespace_prefix_comparison/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.monitoring",
+            "flow": "k2-flow-namespace-prefix-comparison-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "6aGc1zsJA7oyyk2PyaktuN",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "6CIcs2fQjtMHD7OVgZFjih",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "1klnp0HYswYEw5by41dtQw",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6CIcs2fQjtMHD7OVgZFjih"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=6CIcs2fQjtMHD7OVgZFjih",
+          "execution": "1klnp0HYswYEw5by41dtQw",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.monitoring",
+            "flow": "k2-flow-namespace-prefix-comparison-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "14ccITWJg2fTInR1N88KVP",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "6X3Tfd7omOYP97MeeUsfS1",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3IC8j2Eu1KGY7IH9VEODTO",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6X3Tfd7omOYP97MeeUsfS1"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=6X3Tfd7omOYP97MeeUsfS1",
+          "execution": "3IC8j2Eu1KGY7IH9VEODTO",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    }
+  ],
+  "flow_preconditions_where/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-preconditions-where-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "io.kestra.other.probe_upstream",
+          "phase": "negative",
+          "id": "2PrBIIws3YUQlqr5jTk7Vy",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "io.kestra.tests.probe.probe_upstream",
+          "phase": "positive",
+          "id": "7DqgYgeE9aUSt05Iwh9QbU",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "5BUnRJu3hAv4JjuKh116MC",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "7DqgYgeE9aUSt05Iwh9QbU"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Triggered by matching namespace and label filter!",
+          "execution": "5BUnRJu3hAv4JjuKh116MC",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Triggered by matching namespace and label filter!"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-preconditions-where-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "io.kestra.other.probe_upstream",
+          "phase": "negative",
+          "id": "3f5B05OCS1syzT1g9LoDtY",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "io.kestra.tests.probe.probe_upstream",
+          "phase": "positive",
+          "id": "33vKlflt3zvG2KVBGgArVy",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6Jc1uxQfc4rKIE4jyGaAI0",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "33vKlflt3zvG2KVBGgArVy"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Triggered by matching namespace and label filter!",
+          "execution": "6Jc1uxQfc4rKIE4jyGaAI0",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Triggered by matching namespace and label filter!"
+      ]
+    }
+  ],
+  "flow_scoped_outputs_before/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-scoped-outputs-before-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.other.extract",
+          "phase": "negative",
+          "id": "4PmcVqmCFzlIuXKAaK0ldI",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.extract",
+          "phase": "positive",
+          "id": "6mFuksmyvlAnAHou51xajr",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "7K6bbfAqVw4KKCpx8Zs2YO",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6mFuksmyvlAnAHou51xajr"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Processing date: 2026-01-15",
+          "execution": "7K6bbfAqVw4KKCpx8Zs2YO",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Processing date: 2026-01-15"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-scoped-outputs-before-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.other.extract",
+          "phase": "negative",
+          "id": "PDJcv21FHyAxgJDEmh6Oc",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.extract",
+          "phase": "positive",
+          "id": "5t9DZfUMCRL3ytCDAUasOy",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "31iNFnB3NCOFqrt7iscbh3",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5t9DZfUMCRL3ytCDAUasOy"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Processing date: 2026-01-15",
+          "execution": "31iNFnB3NCOFqrt7iscbh3",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Processing date: 2026-01-15"
+      ]
+    }
+  ],
+  "flow_single_precondition/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-single-precondition-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.other.extract",
+          "phase": "negative",
+          "id": "3sZc7KfhiB9dlhu9tOksnj",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.extract",
+          "phase": "positive",
+          "id": "5CbyqsCiSt2nEk9niwbWgV",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2zmY8dtFsd5tjAq0SFaqn7",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5CbyqsCiSt2nEk9niwbWgV"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Triggered after extract completed successfully!",
+          "execution": "2zmY8dtFsd5tjAq0SFaqn7",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Triggered after extract completed successfully!"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-flow-single-precondition-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.other.extract",
+          "phase": "negative",
+          "id": "2gsrJsY94WFS72rz81rLVS",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.extract",
+          "phase": "positive",
+          "id": "6lP7sEXejmcp1ewA5AXMFI",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "7Ll1tFB40zOjubyN76clVp",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6lP7sEXejmcp1ewA5AXMFI"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "Triggered after extract completed successfully!",
+          "execution": "7Ll1tFB40zOjubyN76clVp",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello Triggered after extract completed successfully!"
+      ]
+    }
+  ],
+  "multiplecondition_listener/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-multiplecondition-listener-v1-0",
+            "outdated": false,
+            "deprecationPaths": [
+              "conditions[1]",
+              "conditions[1].window",
+              "conditions[1].windowAdvance"
+            ],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.multiplecondition_flow_a",
+          "phase": "negative",
+          "id": "1mUMIAGQhrvcuqWWEtnXv8",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.multiplecondition_flow_b",
+          "phase": "positive",
+          "id": "5eUvzU1hYu0C6WNWHWrlMq",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "4wwlENketfN3rIE0hd5PfD",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5eUvzU1hYu0C6WNWHWrlMq"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "only_listener",
+          "body": "children",
+          "execution": "4wwlENketfN3rIE0hd5PfD",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "only_listener children"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-multiplecondition-listener-v1-1",
+            "outdated": false,
+            "deprecationPaths": [
+              "conditions[1]",
+              "conditions[1].window",
+              "conditions[1].windowAdvance"
+            ],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.multiplecondition_flow_a",
+          "phase": "negative",
+          "id": "oNfvtSw2QN4JYFyJRSau",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.multiplecondition_flow_b",
+          "phase": "positive",
+          "id": "60okFQizGVCDepUFAbJLVc",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "4JKeF5ezLpPywqUMZv6qsm",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "60okFQizGVCDepUFAbJLVc"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "only_listener",
+          "body": "children",
+          "execution": "4JKeF5ezLpPywqUMZv6qsm",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "only_listener children"
+      ]
+    }
+  ],
+  "opsgenie_notify_on_failure/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-opsgenie-notify-on-failure-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "2My2VXC7snu4uMkRfVdu26",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "1VY0qy80yPCci0PQfXPac",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "7as5A9aKzOMRsjbhAtoBLl",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "1VY0qy80yPCci0PQfXPac"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_notification",
+          "body": "Kestra Workflow Failure: 1VY0qy80yPCci0PQfXPac has failed on 2026-12-22T09:54:56.864976Z",
+          "execution": "7as5A9aKzOMRsjbhAtoBLl",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-opsgenie-notify-on-failure-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "46vLJw4f8Guy27sBHAqqfz",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "5xfEfp3LHa033uhrPIIIRb",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "4LdPYr60iZvab7eMFiP7b0",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5xfEfp3LHa033uhrPIIIRb"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_notification",
+          "body": "Kestra Workflow Failure: 5xfEfp3LHa033uhrPIIIRb has failed on 2026-12-22T09:55:13.951070Z",
+          "execution": "4LdPYr60iZvab7eMFiP7b0",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    }
+  ],
+  "original_failure_alert_slack/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-original-failure-alert-slack-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "4YMFRq28iDhUTES9MDYJxX",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "6q2DwNZKbCSKiqpD2PmuQL",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "7hdPMhvWKW36VFrGV99QuJ",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "6q2DwNZKbCSKiqpD2PmuQL"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=6q2DwNZKbCSKiqpD2PmuQL",
+          "execution": "7hdPMhvWKW36VFrGV99QuJ",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-original-failure-alert-slack-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "negative",
+          "id": "7bSMcI7v7IphtZCJHlDebM",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "company.team.probe_upstream",
+          "phase": "positive",
+          "id": "5Lpy3YRwjlMhT2yrXtFKIZ",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "4ANofzvXSZnNntI1IqoJQG",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5Lpy3YRwjlMhT2yrXtFKIZ"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "executionId=5Lpy3YRwjlMhT2yrXtFKIZ",
+          "execution": "4ANofzvXSZnNntI1IqoJQG",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert executionId=<upstream>"
+      ]
+    }
+  ],
+  "sanity_flow_condition_executionflow/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "sanitychecks",
+            "flow": "k2-sanity-flow-condition-executionflow-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "7RGgReDL5uMkP1GU0ZUIAt",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "clVBvrOzwxjIBxOTWlFIT",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "YWS4kwAdB3o1IIqrffs1q",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "clVBvrOzwxjIBxOTWlFIT"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "task of the triggered flow",
+          "execution": "YWS4kwAdB3o1IIqrffs1q",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello task of the triggered flow"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "sanitychecks",
+            "flow": "k2-sanity-flow-condition-executionflow-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "system.test.system_flow",
+          "phase": "negative",
+          "id": "1tFe9CmcJojjP8oQM7DFsK",
+          "state": "SUCCESS"
+        },
+        {
+          "flow": "system.prod.system_flow",
+          "phase": "positive",
+          "id": "3lelzbh52fZ7QUJQznEiCi",
+          "state": "SUCCESS"
+        }
+      ],
+      "executions": [
+        {
+          "id": "1GX0rJ8pPe160Fiih7txuX",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "3lelzbh52fZ7QUJQznEiCi"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "hello",
+          "body": "task of the triggered flow",
+          "execution": "1GX0rJ8pPe160Fiih7txuX",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "hello task of the triggered flow"
+      ]
+    }
+  ],
+  "sendgrid_notify_on_failure/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-sendgrid-notify-on-failure-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "2kABVG4UF75sEEiW2cuc34",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "1XShcabH4vQMTJWPs5GdrS",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "30qhHIooduP3E9ReLPB6RP",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "1XShcabH4vQMTJWPs5GdrS"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_email_notification",
+          "body": "subject=Kestra Workflow Failure: 1XShcabH4vQMTJWPs5GdrS has failed on 2026-12-22T09:54:19.515734Z\nexecutionId=1XShcabH4vQMTJWPs5GdrS",
+          "execution": "30qhHIooduP3E9ReLPB6RP",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_email_notification subject=Kestra Workflow Failure: <upstream> has failed on <time>Z\nexecutionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-sendgrid-notify-on-failure-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "5lqKu2Ck3wobvShUUjFfxz",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "zmxnAsLxZuXyNB66RVqdj",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2dnySUmIYg4gbgqPvRt6YT",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "zmxnAsLxZuXyNB66RVqdj"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_email_notification",
+          "body": "subject=Kestra Workflow Failure: zmxnAsLxZuXyNB66RVqdj has failed on 2026-12-22T09:54:36.672336Z\nexecutionId=zmxnAsLxZuXyNB66RVqdj",
+          "execution": "2dnySUmIYg4gbgqPvRt6YT",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_email_notification subject=Kestra Workflow Failure: <upstream> has failed on <time>Z\nexecutionId=<upstream>"
+      ]
+    }
+  ],
+  "slack_failure_alert/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.monitoring",
+            "flow": "k2-slack-failure-alert-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "7NFCxIPr8MTifoweWVc5VU",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.analytics.probe.probe_upstream",
+          "phase": "positive",
+          "id": "5FS20AWZov631w3q7skHaU",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "1cqMlYlwXYULNuRgHFJpY",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "5FS20AWZov631w3q7skHaU"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send",
+          "body": "executionId=5FS20AWZov631w3q7skHaU",
+          "execution": "1cqMlYlwXYULNuRgHFJpY",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send executionId=<upstream>"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.monitoring",
+            "flow": "k2-slack-failure-alert-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "company.marketing.probe_upstream",
+          "phase": "negative",
+          "id": "6JNs257Mq3UuyEG5Yurq7e",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.analytics.probe.probe_upstream",
+          "phase": "positive",
+          "id": "7GVLwgwNroZoeMlN6aMIBY",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "6QHURLMQSF9mbhJ89DB8kN",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "7GVLwgwNroZoeMlN6aMIBY"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send",
+          "body": "executionId=7GVLwgwNroZoeMlN6aMIBY",
+          "execution": "6QHURLMQSF9mbhJ89DB8kN",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send executionId=<upstream>"
+      ]
+    }
+  ],
+  "telegram_notify_on_failure/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-telegram-notify-on-failure-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "5UaVzivbFfvql4VclmAD45",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "2WTrq7HvhIDhrFb8cglsWw",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2Jw9SEDPM5ayG2VzwfGLCa",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "2WTrq7HvhIDhrFb8cglsWw"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_notification",
+          "body": "Kestra Workflow Failure: 2WTrq7HvhIDhrFb8cglsWw has failed on 2026-12-22T09:55:28.049241Z",
+          "execution": "2Jw9SEDPM5ayG2VzwfGLCa",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-telegram-notify-on-failure-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "1UUMyV87vdJgFtQF1Ru5Tl",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "32mlgju7fZfgnkA2lHrXUA",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2JcNHPYGIIeCM3tWt8BMwK",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "32mlgju7fZfgnkA2lHrXUA"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_notification",
+          "body": "Kestra Workflow Failure: 32mlgju7fZfgnkA2lHrXUA has failed on 2026-12-22T09:55:45.165622Z",
+          "execution": "2JcNHPYGIIeCM3tWt8BMwK",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    }
+  ],
+  "whatsapp_notify_on_failure/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-whatsapp-notify-on-failure-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "34yH5jpyAd1ZUyvcJKhe4m",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "9M5gRVhXjGTwbcnRsj96b",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3hBhITVkC4IcRYVbraFPIH",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "9M5gRVhXjGTwbcnRsj96b"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_notification",
+          "body": "Kestra Workflow Failure: 9M5gRVhXjGTwbcnRsj96b has failed on 2026-12-22T09:55:48.314713Z",
+          "execution": "3hBhITVkC4IcRYVbraFPIH",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k2-whatsapp-notify-on-failure-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "4CeXMqTwEGeGCDDp4z6nJ9",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "1BzJPAcxkZQIRryRZrVKxv",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "3JVLpoD013gsvI7GZHLOG1",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "1BzJPAcxkZQIRryRZrVKxv"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_notification",
+          "body": "Kestra Workflow Failure: 1BzJPAcxkZQIRryRZrVKxv has failed on 2026-12-22T09:56:05.291411Z",
+          "execution": "3JVLpoD013gsvI7GZHLOG1",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_notification Kestra Workflow Failure: <upstream> has failed on <time>Z"
+      ]
+    }
+  ],
+  "zenduty_failure_alert/v1": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-zenduty-failure-alert-v1-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "32uFhnvSFLpOJqIpWXcyzy",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "suf8rs0ysUAOYpholPjug",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "2iL5TEIBQqvCaVU0sAnaPX",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "suf8rs0ysUAOYpholPjug"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "Kestra workflow execution suf8rs0ysUAOYpholPjug of a flow probe_upstream in the namespace company.probe changed status to FAILED",
+          "execution": "2iL5TEIBQqvCaVU0sAnaPX",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert Kestra workflow execution <upstream> of a flow probe_upstream in the namespace company.probe changed status to FAILED"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "system",
+            "flow": "k2-zenduty-failure-alert-v1-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": []
+          }
+        ]
+      ],
+      "save_status": 200,
+      "upstreams": [
+        {
+          "flow": "other.probe.probe_upstream",
+          "phase": "negative",
+          "id": "5nQPBHLdut87tjEzt0Ni4c",
+          "state": "FAILED"
+        },
+        {
+          "flow": "company.probe.probe_upstream",
+          "phase": "positive",
+          "id": "4Jyk08G3a11RqSucJAJ003",
+          "state": "FAILED"
+        }
+      ],
+      "executions": [
+        {
+          "id": "68pCp2ssqX9VlUjNbMSi9q",
+          "state": "SUCCESS",
+          "phase": "positive",
+          "upstream": "4Jyk08G3a11RqSucJAJ003"
+        }
+      ],
+      "raw_effects": [
+        {
+          "m": "send_alert",
+          "body": "Kestra workflow execution 4Jyk08G3a11RqSucJAJ003 of a flow probe_upstream in the namespace company.probe changed status to FAILED",
+          "execution": "68pCp2ssqX9VlUjNbMSi9q",
+          "phase": "positive"
+        }
+      ],
+      "negative": {
+        "outcome": "NOT_TRIGGERED",
+        "effects": []
+      },
+      "outcome": "SUCCESS",
+      "effects": [
+        "send_alert Kestra workflow execution <upstream> of a flow probe_upstream in the namespace company.probe changed status to FAILED"
+      ]
+    }
+  ]
+}
