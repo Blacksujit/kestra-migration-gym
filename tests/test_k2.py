@@ -274,7 +274,8 @@ def test_plan_uses_one_shard_per_version_for_a_pilot(tmp_path):
     assert [(e["major"], e["shard"]) for e in k2.plan(corpus)] == [("v1", "1/1"), ("v2", "1/1")]
 
 
-CORPUS = pathlib.Path(__file__).resolve().parent.parent / "corpus" / "k2"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CORPUS = ROOT / "corpus" / "k2"
 
 
 def test_every_committed_case_has_its_files_and_commented_upstreams():
@@ -307,3 +308,29 @@ def test_committed_upstreams_that_share_an_id_with_their_negative_differ_in_more
     for case in (p for p in CORPUS.iterdir() if p.is_dir()):
         negatives, positives = probe.k2_upstreams(case)
         assert yaml.safe_load(negatives[0]) != yaml.safe_load(positives[0]), case.name
+
+
+def test_the_committed_evidence_run_supports_the_k2_claim():
+    # Counted from the raw records, not through compare.py, so the claim does not rest on the grader alone.
+    run = ROOT / "results" / "2026-12-22_run51038192972" / "k2"
+    v1, v2 = (json.loads((run / f"{major}.json").read_text(encoding="utf-8")) for major in ("v1", "v2"))
+
+    def seen(records):
+        assert len(records) == 2
+        first, second = ((r["outcome"], r["effects"], r["negative"]["outcome"]) for r in records)
+        assert first == second
+        assert first[2] == "NOT_TRIGGERED"
+        return first
+
+    reference = {key.split("/")[0]: seen(runs) for key, runs in v1.items()}
+    assert len(reference) == 36 and all(outcome == "SUCCESS" for outcome, _, _ in reference.values())
+    release, fixed = ({case: seen(v2[f"{case}/{variant}"]) for case in reference if f"{case}/{variant}" in v2}
+                      for variant in ("v2_observed_kestra_migrate", "v2_good_pr15"))
+    silent = {case for case, result in release.items() if result[0] == "NOT_TRIGGERED"}
+    same = {case for case, result in release.items() if result == reference[case]}
+    assert (len(release), len(silent), len(same), len(silent | same)) == (36, 20, 16, 36)
+    assert len(fixed) == 18 and all(result == reference[case] for case, result in fixed.items())
+    running = {"flow_condition_executionflow", "sanity_flow_condition_executionflow"}
+    assert silent - set(fixed) == running
+    control = seen(v2["flow_condition_executionflow/v2_good_trigger_states"])
+    assert control == reference["flow_condition_executionflow"]
