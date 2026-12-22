@@ -110,6 +110,34 @@ def wait_state(execution_id):
     return "TIMEOUT"
 
 
+READY_FLOW = """id: ready
+namespace: kmgym.ready
+tasks:
+  - id: log
+    type: io.kestra.plugin.core.log.Log
+    message: ready
+"""
+
+
+def wait_executor():
+    """Run one flow to its end. The API answers before the executor has started, and a trigger saved in
+    that gap can be lost for good (run 51153312653, Amendment 9)."""
+    status, body = call("POST", "/flows", READY_FLOW.encode(), "application/x-yaml")
+    if status >= 300:
+        raise SystemExit(f"executor check: the flow was not saved: {status} {str(body)[:300]}")
+    try:
+        status, execution = start_execution("kmgym.ready", "ready")
+        if status >= 300 or not isinstance(execution, dict):
+            raise SystemExit(f"executor check: the flow was not started: {status} {str(execution)[:300]}")
+        state = wait_state(execution["id"])
+        if state != "SUCCESS":
+            raise SystemExit(f"executor check: the flow ended as {state}, not SUCCESS")
+    finally:
+        failed = delete_flow("kmgym.ready", "ready")
+    if failed:
+        raise SystemExit(f"executor check: the flow was not deleted: {failed}")
+
+
 def run(source, flow_id):
     source = with_id(source, flow_id)
     namespace = namespace_of(source)
@@ -418,6 +446,7 @@ def main():
     threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 9000), Recorder).serve_forever,
                      daemon=True).start()
     wait_ready()
+    wait_executor()
     if args.k2:
         return main_k2(args)
     results = {}

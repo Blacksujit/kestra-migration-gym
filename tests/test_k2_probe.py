@@ -122,10 +122,33 @@ def test_register_wait_option_reaches_every_k2_run(monkeypatch, tmp_path, extra,
     monkeypatch.setattr(probe, "run_k2", lambda *a, register_wait: seen.append(register_wait) or {})
     monkeypatch.setattr(probe, "ThreadingHTTPServer",
                         lambda *a: types.SimpleNamespace(serve_forever=lambda: None))
-    monkeypatch.setattr(probe, "wait_ready", lambda: None)
+    monkeypatch.setattr(probe, "wait_ready", lambda: seen.append("api"))
+    monkeypatch.setattr(probe, "wait_executor", lambda: seen.append("executor"))
     monkeypatch.setattr("sys.argv", ["probe", "--major", "v1", "--k2", "--out", "o.json", *extra])
     probe.main()
-    assert seen == [wait, wait]
+    assert seen == ["api", "executor", wait, wait]  # no case is saved before the executor works
+
+
+def test_the_executor_check_runs_one_flow_and_deletes_it(kestra):
+    fake = kestra()
+    probe.wait_executor()
+    assert [c for c in fake.calls if c[0] == "POST"] == [("POST", "/flows"), ("POST", "/executions/kmgym.ready/ready")]
+    assert fake.deleted == ["/flows/kmgym.ready/ready"]
+
+
+@pytest.mark.parametrize("state", ["FAILED", "TIMEOUT"])
+def test_an_executor_that_does_not_finish_the_check_stops_the_run(kestra, monkeypatch, state):
+    fake = kestra()
+    monkeypatch.setattr(probe, "wait_state", lambda execution_id: state)
+    with pytest.raises(SystemExit, match=state):
+        probe.wait_executor()
+    assert fake.deleted == ["/flows/kmgym.ready/ready"]
+
+
+def test_an_executor_check_that_cannot_be_saved_stops_the_run(kestra):
+    kestra(rejected_upstream=True)
+    with pytest.raises(SystemExit, match="422"):
+        probe.wait_executor()
 
 
 def test_register_wait_is_refused_outside_k2(monkeypatch):

@@ -136,3 +136,9 @@ Written after reading the 126 pool flows from CI run 50894621701 and `Flow.java`
 - **Why.** In that run, one execution search on 2.1.1 answered `total: 1` with an empty `results` list. The probe read this as "does not fit one page" and recorded a harness error, so the run failed. The execution was most likely still being indexed; this was not reproduced on its own.
 - **Change.** When the total is larger than the returned results and the page is not full, the search is repeated, up to `SEARCH_TRIES = 5` times, one second apart. If it never catches up, the run is still a harness error, never "not triggered". A full page is still an error at once.
 - **Results.** No wait, case or comparison rule changes. The committed K2 results (run 51038192972) stay as they are.
+
+## Amendment 9 (2026-12-23, approved by the user after K2 run 51153312653): wait for the executor
+
+- **Why.** In that run, `create_pagerduty_alert_on_failure/v1` did not fire on 1.3.52 in the first of two repeats, so the reference was not deterministic and the run failed. It was the first flow saved on that server, and the server log shows it was saved just before `Executor started`. `wait_ready` only checks that the API answers. Three of the six 1.3.52 servers in that run saved flows before the executor started, and one of them lost the trigger. In run 51038192972 none did, and none lost it. This fits a startup race; the race was not reproduced on its own.
+- **Change.** After `wait_ready`, the probe saves one plain `Log` flow, runs it to `SUCCESS` and deletes it, before any case is saved. If it does not succeed, the run stops. This applies to both probes and both versions.
+- **Results.** No case, wait or comparison rule changes. The other 35 references and all 55 outputs on 2.1.1 gave the same result as run 51038192972, whose committed results stay as they are.
