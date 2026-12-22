@@ -1,0 +1,22 @@
+id: failureAlertToSlack
+namespace: company.monitoring
+
+tasks:
+  - id: send
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=send&x={{ execution.id }}"
+    contentType: text/plain
+    body: "executionId={{trigger.executionId}}"
+
+triggers:
+  - id: listen
+    type: io.kestra.plugin.core.trigger.Flow
+    conditions:
+      - type: io.kestra.plugin.core.condition.ExecutionStatus
+        in:
+          - FAILED
+          - WARNING
+      - type: io.kestra.plugin.core.condition.ExecutionNamespace
+        namespace: company.analytics
+        prefix: true

@@ -1,0 +1,22 @@
+--- original/example-blueprints/create-pagerduty-alert-on-failure.yaml
++++ adapted/example-blueprints/create-pagerduty-alert-on-failure.yaml
+@@ -3,14 +3,11 @@
+ 
+ tasks:
+   - id: create_pagerduty_alert
+-    type: io.kestra.plugin.pagerduty.PagerDutyExecution
+-    url: "{{ secret('PAGERDUTY_EVENT') }}"
+-    payloadSummary: "Kestra Workflow Failure: {{ trigger.executionId }} has failed
+-      on {{ taskrun.startDate }}"
+-    deduplicationKey: dedupkey
+-    routingKey: routingkey
+-    eventAction: trigger
+-    executionId: "{{ trigger.executionId }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=create_pagerduty_alert&x={{ execution.id }}"
++    contentType: text/plain
++    body: "payloadSummary=Kestra Workflow Failure: {{ trigger.executionId }} has failed on {{ taskrun.startDate }}\nexecutionId={{ trigger.executionId }}"
+ 
+ triggers:
+   - id: on_failure

@@ -1,0 +1,16 @@
+--- original/original-condition-flows/flow_scoped_outputs_before.yaml
++++ adapted/original-condition-flows/flow_scoped_outputs_before.yaml
+@@ -3,8 +3,11 @@
+ 
+ tasks:
+   - id: hello
+-    type: io.kestra.plugin.core.log.Log
+-    message: "Processing date: {{ inputs.date }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=hello&x={{ execution.id }}"
++    contentType: text/plain
++    body: "Processing date: {{ inputs.date }}"
+ 
+ inputs:
+   - id: date

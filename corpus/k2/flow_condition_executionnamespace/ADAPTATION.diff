@@ -1,0 +1,18 @@
+--- original/example-blueprints/flow-condition-executionnamespace.yaml
++++ adapted/example-blueprints/flow-condition-executionnamespace.yaml
+@@ -3,10 +3,11 @@
+ 
+ tasks:
+   - id: send_slack_message
+-    type: io.kestra.plugin.slack.notifications.SlackExecution
+-    url: "{{ secret('SLACK_WEBHOOK') }}"
+-    executionId: "{{ trigger.executionId }}"
+-    payload: "The workflow execution {{ trigger.executionId }} failed for the flow {{ trigger.flowId }} in the namespace {{ trigger.namespace }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=send_slack_message&x={{ execution.id }}"
++    contentType: text/plain
++    body: "The workflow execution {{ trigger.executionId }} failed for the flow {{ trigger.flowId }} in the namespace {{ trigger.namespace }}"
+ 
+ triggers:
+   - id: flow

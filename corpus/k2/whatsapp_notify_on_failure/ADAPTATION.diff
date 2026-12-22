@@ -1,0 +1,24 @@
+--- original/example-blueprints/whatsapp-notify-on-failure.yaml
++++ adapted/example-blueprints/whatsapp-notify-on-failure.yaml
+@@ -3,16 +3,11 @@
+ 
+ tasks:
+   - id: send_notification
+-    type: io.kestra.plugin.meta.whatsapp.WhatsAppExecution
+-    url: "{{ secret('WHATSAPP_WEBHOOK') }}"
+-    profileName: MyProfile
+-    from: "1234567890"
+-    whatsAppIds:
+-      - some waId
+-      - waId No2
+-    payload: "Kestra Workflow Failure: {{ trigger.executionId }} has failed on {{
+-      taskrun.startDate }}"
+-    executionId: "{{ trigger.executionId }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=send_notification&x={{ execution.id }}"
++    contentType: text/plain
++    body: "Kestra Workflow Failure: {{ trigger.executionId }} has failed on {{ taskrun.startDate }}"
+ 
+ triggers:
+   - id: on_failure

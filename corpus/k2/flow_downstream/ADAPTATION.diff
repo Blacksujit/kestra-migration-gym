@@ -1,0 +1,16 @@
+--- original/example-blueprints/flow-downstream.yaml
++++ adapted/example-blueprints/flow-downstream.yaml
+@@ -3,8 +3,11 @@
+ 
+ tasks:
+   - id: task_c
+-    type: io.kestra.plugin.core.debug.Return
+-    format: "{{ task.id }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=task_c&x={{ execution.id }}"
++    contentType: text/plain
++    body: "{{ task.id }}"
+ 
+ triggers:
+   - id: multiple_listen_flow

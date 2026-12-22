@@ -1,0 +1,43 @@
+id: flow-condition-executionlabels
+namespace: company.team
+
+tasks:
+  - id: send_email
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=send_email&x={{ execution.id }}"
+    contentType: text/plain
+    body: "subject=The workflow execution {{ trigger.executionId }} failed for the flow {{ trigger.flowId }} in the namespace {{ trigger.namespace }}\nexecutionId={{ trigger.executionId }}"
+
+triggers:
+  - id: flow_trigger
+    type: io.kestra.plugin.core.trigger.Flow
+    conditions:
+      - type: io.kestra.plugin.core.condition.ExecutionLabels
+        labels:
+          owner: john.doe
+    states:
+      - FAILED
+
+# extend:
+#   shortDescription: "This flow trigger executes the flow based on the ExecutionLabels condition."
+#   title: Executes flow on flow trigger with ExecutionLabels condition
+#   metaTitle: Executes flow on flow trigger with ExecutionLabels
+#   description: |
+#     This flow trigger executes the flow based on the ExecutionLabels condition. 
+#     When any flow with the labels as specified under the `labels` in the ExecutionLabels 
+#     condition enters into the state specified under the `states` attribute, this flow 
+#     will get triggered.
+# 
+#     In this case, when any flow with label `owner: john.doe` enters the `FAILED` state as 
+#     defined in the `states` attribute, this flow will get triggered. This flow will send an 
+#     email about the flow execution that has failed, and in turn resulted in the triggering 
+#     of this flow.
+# 
+#     With ExecutionLabels condition, you can enforce the condition on flow trigger that 
+#     is based on labels of another flow.
+#   tags:
+#     - Core
+#   ee: false
+#   demo: false
+#   metaDescription: Trigger Kestra flows based on execution labels using the ExecutionLabels condition. Route workflow automation based on dynamic label-based classification.

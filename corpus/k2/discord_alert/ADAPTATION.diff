@@ -1,0 +1,24 @@
+--- original/example-blueprints/discord-alert.yaml
++++ adapted/example-blueprints/discord-alert.yaml
+@@ -3,16 +3,11 @@
+ 
+ tasks:
+   - id: send_discord_message
+-    type: io.kestra.plugin.discord.DiscordExecution
+-    url: "{{ secret('DISCORD_WEBHOOK') }}"
+-    username: Rick Astley
+-    embedList:
+-      - title: Kestra Flow Notification
+-        color:
+-          - 255
+-          - 255
+-          - 255
+-    executionId: "{{ trigger.executionId }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=send_discord_message&x={{ execution.id }}"
++    contentType: text/plain
++    body: "executionId={{ trigger.executionId }}"
+ 
+ triggers:
+   - id: failed_prod_workflows

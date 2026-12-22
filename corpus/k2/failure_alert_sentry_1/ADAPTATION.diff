@@ -1,0 +1,19 @@
+--- original/example-blueprints/failure-alert-sentry-1.yaml
++++ adapted/example-blueprints/failure-alert-sentry-1.yaml
+@@ -3,11 +3,11 @@
+ 
+ tasks:
+   - id: send_alert
+-    type: io.kestra.plugin.sentry.SentryExecution
+-    executionId: "{{ trigger.executionId }}"
+-    transaction: /execution/id/{{ trigger.executionId }}
+-    dsn: "{{ secret('SENTRY_DSN') }}"
+-    level: ERROR
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=send_alert&x={{ execution.id }}"
++    contentType: text/plain
++    body: "executionId={{ trigger.executionId }}\ntransaction=/execution/id/{{ trigger.executionId }}"
+ 
+ triggers:
+   - id: on_failure

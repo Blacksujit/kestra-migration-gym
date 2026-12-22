@@ -1,0 +1,19 @@
+--- original/example-blueprints/failure-alert-googlechat.yaml
++++ adapted/example-blueprints/failure-alert-googlechat.yaml
+@@ -3,11 +3,11 @@
+ 
+ tasks:
+   - id: send_notification
+-    type: io.kestra.plugin.googleworkspace.chat.GoogleChatExecution
+-    url: "{{ secret('GOOGLE_WEBHOOK') }}"
+-    text: "Kestra Workflow Failure: {{ trigger.executionId }} has failed on {{
+-      taskrun.startDate }}"
+-    executionId: "{{ trigger.executionId }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=send_notification&x={{ execution.id }}"
++    contentType: text/plain
++    body: "Kestra Workflow Failure: {{ trigger.executionId }} has failed on {{ taskrun.startDate }}"
+ 
+ triggers:
+   - id: on_failure

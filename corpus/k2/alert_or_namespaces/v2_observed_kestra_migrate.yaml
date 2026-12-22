@@ -1,0 +1,19 @@
+id: alert
+namespace: company.system
+
+tasks:
+  - id: send
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=send&x={{ execution.id }}"
+    contentType: text/plain
+    body: "executionId={{trigger.executionId}}"
+
+triggers:
+  - id: listen
+    type: io.kestra.plugin.core.trigger.Flow
+    dependsOn:
+      - when: "{{ (trigger.namespace startsWith 'company.product') or (trigger.flowId == 'cleanup' and trigger.namespace == 'company.system') }}"
+        states:
+          - FAILED
+          - WARNING

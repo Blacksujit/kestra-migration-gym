@@ -1,0 +1,23 @@
+--- original/example-blueprints/failure-alert-email.yaml
++++ adapted/example-blueprints/failure-alert-email.yaml
+@@ -3,15 +3,11 @@
+ 
+ tasks:
+   - id: notify
+-    type: io.kestra.plugin.email.MailSend
+-    from: alerts@example.com
+-    to: team@company.com
+-    username: username@example.com
+-    password: "{{ secret('EMAIL_PASSWORD') }}"
+-    host: smtp.com
+-    port: 465
+-    subject: Failed Execution - {{ trigger.executionId }}
+-    htmlTextContent: "{{ trigger.executionId }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=notify&x={{ execution.id }}"
++    contentType: text/plain
++    body: "subject=Failed Execution - {{ trigger.executionId }}\nhtmlTextContent={{ trigger.executionId }}"
+ 
+ triggers:
+   - id: on_failure

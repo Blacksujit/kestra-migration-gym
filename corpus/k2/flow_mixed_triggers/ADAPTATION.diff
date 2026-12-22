@@ -1,0 +1,16 @@
+--- original/original-condition-flows/flow_mixed_triggers.yaml
++++ adapted/original-condition-flows/flow_mixed_triggers.yaml
+@@ -3,8 +3,11 @@
+ 
+ tasks:
+   - id: hello
+-    type: io.kestra.plugin.core.log.Log
+-    message: Triggered by success or failure of flow_a!
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=hello&x={{ execution.id }}"
++    contentType: text/plain
++    body: "Triggered by success or failure of flow_a!"
+ 
+ triggers:
+   - id: on_completion

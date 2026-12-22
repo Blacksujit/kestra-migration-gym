@@ -1,0 +1,16 @@
+--- original/original-condition-flows/multiplecondition_listener.yaml
++++ adapted/original-condition-flows/multiplecondition_listener.yaml
+@@ -6,8 +6,11 @@
+ 
+ tasks:
+   - id: only_listener
+-    type: io.kestra.plugin.core.debug.Return
+-    format: "children"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=only_listener&x={{ execution.id }}"
++    contentType: text/plain
++    body: "children"
+ 
+ triggers:
+   - id: multiple_listen_flow

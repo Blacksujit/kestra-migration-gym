@@ -1,0 +1,23 @@
+--- original/example-blueprints/flow-condition-executionlabels.yaml
++++ adapted/example-blueprints/flow-condition-executionlabels.yaml
+@@ -3,15 +3,11 @@
+ 
+ tasks:
+   - id: send_email
+-    type: io.kestra.plugin.email.MailExecution
+-    to: john.doe@kestra.io
+-    from: hello@kestra.io
+-    subject: "The workflow execution {{ trigger.executionId }} failed for the flow {{ trigger.flowId }} in the namespace {{ trigger.namespace }}"
+-    host: mail.privateemail.com
+-    port: 465
+-    username: "{{ secret('EMAIL_USERNAME') }}"
+-    password: "{{ secret('EMAIL_PASSWORD') }}"
+-    executionId: "{{ trigger.executionId }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=send_email&x={{ execution.id }}"
++    contentType: text/plain
++    body: "subject=The workflow execution {{ trigger.executionId }} failed for the flow {{ trigger.flowId }} in the namespace {{ trigger.namespace }}\nexecutionId={{ trigger.executionId }}"
+ 
+ triggers:
+   - id: flow_trigger

@@ -1,0 +1,16 @@
+--- original/sanitychecks/blueprints/flow-condition-executionflow.yaml
++++ adapted/sanitychecks/blueprints/flow-condition-executionflow.yaml
+@@ -2,8 +2,11 @@
+ namespace: sanitychecks
+ tasks:
+   - id: hello
+-    type: io.kestra.plugin.core.log.Log
+-    message: task of the triggered flow
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=hello&x={{ execution.id }}"
++    contentType: text/plain
++    body: "task of the triggered flow"
+ triggers:
+   - id: flow_trigger
+     type: io.kestra.plugin.core.trigger.Flow

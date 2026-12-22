@@ -1,10 +1,11 @@
 import json
+import pathlib
 
 import pytest
 
 yaml = pytest.importorskip("yaml")
 
-from kmgym import k2  # noqa: E402
+from kmgym import k2, probe  # noqa: E402
 
 FLOW = """\
 id: alert
@@ -239,3 +240,25 @@ def test_plan_uses_one_shard_per_version_for_a_pilot(tmp_path):
     )
     (corpus / "PILOT").write_text("one\n")
     assert [(e["major"], e["shard"]) for e in k2.plan(corpus)] == [("v1", "1/1"), ("v2", "1/1")]
+
+
+CORPUS = pathlib.Path(__file__).resolve().parent.parent / "corpus" / "k2"
+
+
+def test_every_committed_case_has_its_files_and_commented_upstreams():
+    cases = [p for p in CORPUS.iterdir() if p.is_dir()]
+    assert len(cases) == 37 - len(k2.GATE1_DROPPED)
+    for case in cases:
+        for name in ("v1.yaml", "v2_observed_kestra_migrate.yaml", "ADAPTATION.diff", "kestra_migrate.log", "source.txt"):
+            assert (case / name).is_file(), (case.name, name)
+        negatives, positives = probe.k2_upstreams(case)
+        for upstream in negatives + positives:
+            assert upstream.startswith("# "), case.name
+            yaml.safe_load(upstream)
+        assert negatives != positives, case.name
+
+
+def test_committed_upstreams_that_share_an_id_with_their_negative_differ_in_more_than_the_comment():
+    for case in (p for p in CORPUS.iterdir() if p.is_dir()):
+        negatives, positives = probe.k2_upstreams(case)
+        assert yaml.safe_load(negatives[0]) != yaml.safe_load(positives[0]), case.name

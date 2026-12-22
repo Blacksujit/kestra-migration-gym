@@ -1,0 +1,16 @@
+--- original/original-condition-flows/flow_execution_labels.yaml
++++ adapted/original-condition-flows/flow_execution_labels.yaml
+@@ -3,8 +3,11 @@
+ 
+ tasks:
+   - id: hello
+-    type: io.kestra.plugin.core.log.Log
+-    message: Triggered after a production-labeled execution succeeded!
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=hello&x={{ execution.id }}"
++    contentType: text/plain
++    body: "Triggered after a production-labeled execution succeeded!"
+ 
+ triggers:
+   - id: after_prod

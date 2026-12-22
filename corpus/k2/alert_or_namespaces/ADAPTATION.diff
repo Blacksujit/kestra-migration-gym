@@ -1,0 +1,18 @@
+--- original/original-condition-flows/alert_or_namespaces.yaml
++++ adapted/original-condition-flows/alert_or_namespaces.yaml
+@@ -3,10 +3,11 @@
+ 
+ tasks:
+   - id: send
+-    type: io.kestra.plugin.slack.notifications.SlackExecution
+-    url: "{{ secret('SLACK_WEBHOOK') }}"
+-    channel: "#general"
+-    executionId: "{{trigger.executionId}}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=send&x={{ execution.id }}"
++    contentType: text/plain
++    body: "executionId={{trigger.executionId}}"
+ 
+ triggers:
+   - id: listen

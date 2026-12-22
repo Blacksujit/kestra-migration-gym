@@ -1,0 +1,18 @@
+id: flow_single_precondition
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=hello&x={{ execution.id }}"
+    contentType: text/plain
+    body: "Triggered after extract completed successfully!"
+
+triggers:
+  - id: after_extract
+    type: io.kestra.plugin.core.trigger.Flow
+    dependsOn:
+      - flowId: extract
+        namespace: company.team
+        states: [SUCCESS]

@@ -1,0 +1,16 @@
+--- original/example-blueprints/flow-condition-not.yaml
++++ adapted/example-blueprints/flow-condition-not.yaml
+@@ -3,8 +3,11 @@
+ 
+ tasks:
+   - id: hello
+-    type: io.kestra.plugin.core.log.Log
+-    message: Demo for Not condition 
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=hello&x={{ execution.id }}"
++    contentType: text/plain
++    body: "Demo for Not condition"
+ 
+ triggers:
+   - id: flow_condition

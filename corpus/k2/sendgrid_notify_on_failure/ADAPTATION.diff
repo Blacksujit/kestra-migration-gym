@@ -1,0 +1,22 @@
+--- original/example-blueprints/sendgrid-notify-on-failure.yaml
++++ adapted/example-blueprints/sendgrid-notify-on-failure.yaml
+@@ -3,14 +3,11 @@
+ 
+ tasks:
+   - id: send_email_notification
+-    type: io.kestra.plugin.twilio.sendgrid.SendGridMailExecution
+-    to:
+-      - hello@kestra.io
+-    from: hello@kestra.io
+-    subject: "Kestra Workflow Failure: {{ trigger.executionId }} has failed on {{
+-      taskrun.startDate }}"
+-    sendgridApiKey: "{{ secret('SENDGRID_API_KEY') }}"
+-    executionId: "{{ trigger.executionId }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=send_email_notification&x={{ execution.id }}"
++    contentType: text/plain
++    body: "subject=Kestra Workflow Failure: {{ trigger.executionId }} has failed on {{ taskrun.startDate }}\nexecutionId={{ trigger.executionId }}"
+ 
+ triggers:
+   - id: on_failure
