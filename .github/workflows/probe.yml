@@ -239,3 +239,7 @@ jobs:
           python -m kmgym.c11 count c11a-v1.json c11a-v2.json pool/pool.json | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: { name: c11a-count, path: c11a-count.json }
+      - name: The counts must still match the committed ones
+        run: |
+          latest=$(ls -d results/*/c11a | sort | tail -1)
+          diff -u "$latest/c11a-count.json" c11a-count.json
