@@ -19,10 +19,24 @@ BASE = "http://localhost:8080/api/v1/main"
 AUTH = "Basic " + base64.b64encode(b"admin@kestra.io:Admin1234!").decode()
 TERMINAL = {"SUCCESS", "WARNING", "FAILED", "KILLED", "CANCELLED", "RETRIED", "SKIPPED"}
 TRIGGER_WAIT_S = 60
+NEGATIVE_WAIT_S = 10
+SETTLE_S = 5
 EFFECTS, LOCK = [], threading.Lock()
+RAW = []  # K2 effects: what was sent and by which execution
+TIMESTAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(Z|[+-]\d\d:\d\d)")
 
 
 class Recorder(BaseHTTPRequestHandler):
+    def do_POST(self):
+        query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query, keep_blank_values=True)
+        body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
+        with LOCK:
+            RAW.append({"m": query.get("m", [self.path])[0], "body": body, "execution": query.get("x", [""])[0]})
+        self.send_response(200)
+        self.send_header("Content-Length", "2")
+        self.end_headers()
+        self.wfile.write(b"ok")
+
     def do_GET(self):
         query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query, keep_blank_values=True)
         with LOCK:
@@ -186,15 +200,207 @@ def _trigger_steps(source, upstream_source, flow_id, saved):
     return {**result, "outcome": outcome, "effects": effects}
 
 
+class HarnessError(Exception):
+    """The run says nothing about the flow. Never to be read as an outcome."""
+
+
+def _execution(execution_id):
+    status, found = call("GET", f"/executions/{execution_id}")
+    if status != 200 or not isinstance(found, dict):
+        raise HarnessError(f"cannot read execution {execution_id}: {status} {str(found)[:300]}")
+    return found
+
+
+def _downstream(namespace, flow_id):
+    query = urllib.parse.urlencode({"namespace": namespace, "flowId": flow_id, "size": 100})
+    status, found = call("GET", f"/executions?{query}")
+    if status != 200 or not isinstance(found, dict) or not isinstance(found.get("results"), list):
+        raise HarnessError(f"execution search failed: {status} {str(found)[:300]}")
+    results = found["results"]
+    if found.get("total", len(results)) > len(results):
+        raise HarnessError(f"execution search failed: {found['total']} executions do not fit one page")
+    if any(r.get("flowId") != flow_id or r.get("namespace") != namespace for r in results):
+        raise HarnessError("execution search failed: it returned executions of other flows")
+    return [r["id"] for r in results]
+
+
+def _upstream_of(execution_id):
+    variables = (_execution(execution_id).get("trigger") or {}).get("variables") or {}
+    return variables.get("executionId")
+
+
+def _mark(text, markers):
+    for value, marker in markers:
+        text = text.replace(value, marker)
+    # taskrun.startDate and the like differ on every run; the zone suffix is kept so a format change still shows.
+    return TIMESTAMP.sub(r"<time>\1", text)
+
+
+def _flow_key(source):
+    return namespace_of(source), re.search(r"^id: *(\S+)", source, re.M).group(1)
+
+
+def _save_upstream(source, saved):
+    """A negative that differs in state, label or output keeps the positive's id, so it is updated in place."""
+    ns, fid = _flow_key(source)
+    method, path = ("PUT", f"/flows/{ns}/{fid}") if (ns, fid) in saved else ("POST", "/flows")
+    status, body = call(method, path, source.encode(), "application/x-yaml")
+    if status >= 300:
+        raise HarnessError(f"upstream was rejected: {status} {str(body)[:500]}")
+    if method == "POST":
+        saved.append((ns, fid))
+
+
+def _k2_steps(namespace, flow_id, negatives, positives, saved, result):
+    current = {}
+    for source in [*negatives, *positives]:
+        if _flow_key(source) not in current:
+            _save_upstream(source, saved)
+            current[_flow_key(source)] = source
+    with LOCK:
+        RAW.clear()
+    phases, upstreams = {}, result["upstreams"]
+    for phase, sources in (("negative", negatives), ("positive", positives)):
+        for source in sources:
+            ns, fid = _flow_key(source)
+            if current[ns, fid] != source:
+                _save_upstream(source, saved)
+                current[ns, fid] = source
+            status, execution = start_execution(ns, fid)
+            if status >= 300 or not isinstance(execution, dict):
+                raise HarnessError(f"upstream was not started: {status} {str(execution)[:500]}")
+            phases[execution["id"]] = phase
+            state = wait_state(execution["id"])
+            upstreams.append({"flow": f"{ns}.{fid}", "phase": phase, "id": execution["id"], "state": state})
+            if state == "TIMEOUT":
+                raise HarnessError(f"upstream {ns}.{fid} did not end")
+        if phase == "negative":
+            time.sleep(NEGATIVE_WAIT_S)
+    deadline, triggered_by = time.time() + TRIGGER_WAIT_S, {}
+    while True:
+        for execution_id in _downstream(namespace, flow_id):
+            if execution_id not in triggered_by:
+                triggered_by[execution_id] = _upstream_of(execution_id)
+        if any(phases.get(u) == "positive" for u in triggered_by.values()) or time.time() >= deadline:
+            break
+        time.sleep(1)
+    time.sleep(SETTLE_S)
+    for execution_id in _downstream(namespace, flow_id):
+        upstream = triggered_by.get(execution_id) or _upstream_of(execution_id)
+        if upstream not in phases:
+            raise HarnessError(f"downstream {execution_id} was triggered by {upstream}, which matches neither phase")
+        result["executions"].append({"id": execution_id, "state": wait_state(execution_id),
+                                     "phase": phases[upstream], "upstream": upstream})
+    time.sleep(1)  # late effects would mean work outlives the execution
+    with LOCK:
+        raw = list(RAW)
+    by_execution = {e["id"]: e for e in result["executions"]}
+    markers = [(u["id"], "<upstream_neg>" if u["phase"] == "negative" else "<upstream>") for u in upstreams]
+    markers += [(e, "<execution>") for e in by_execution] + [(flow_id, "<flow>")]
+    sent = {"negative": [], "positive": []}
+    for effect in raw:
+        execution = by_execution.get(effect["execution"])
+        result["raw_effects"].append({**effect, "phase": execution and execution["phase"]})
+        if not execution:
+            raise HarnessError(f"effect from an unknown execution: {effect}")
+        sent[execution["phase"]].append(_mark(f"{effect['m']} {effect['body']}", markers))
+    for phase, effects in sent.items():
+        states = sorted(e["state"] for e in result["executions"] if e["phase"] == phase)
+        record = {"outcome": "+".join(states) or "NOT_TRIGGERED", "effects": effects}
+        result.update(record if phase == "positive" else {"negative": record})
+
+
+def run_k2(source, negatives, positives, flow_id):
+    """Save the downstream and its upstreams, run the negative upstreams, then the positive ones, and
+    attribute every downstream execution and effect to a phase through the upstream execution id."""
+    source = with_id(source, flow_id)
+    namespace = namespace_of(source)
+    body = source.encode()
+    result = {"validate": call("POST", "/flows/validate", body, "application/x-yaml")}
+    status, created = call("POST", "/flows", body, "application/x-yaml")
+    result["save_status"] = status
+    if status >= 300:
+        return {**result, "outcome": "REJECTED", "detail": created, "negative": {"outcome": "REJECTED"}}
+    saved = [(namespace, flow_id)]
+    result.update(upstreams=[], executions=[], raw_effects=[])
+    try:
+        _k2_steps(namespace, flow_id, negatives, positives, saved, result)
+    except (HarnessError, OSError) as error:
+        result.update(outcome="ERROR", effects=[], negative={"outcome": "ERROR", "effects": []}, error=str(error))
+    finally:
+        failed = [f for f in (delete_flow(ns, fid) for ns, fid in saved) if f]
+        if failed:
+            result["delete_failed"] = failed
+            result.setdefault("error", f"flows were not deleted: {failed}")
+    return result
+
+
+def k2_upstreams(folder):
+    """(negative upstreams, positive upstreams). With two upstreams, the first alone is the negative."""
+    def read(name):
+        return (folder / name).read_text(encoding="utf-8")
+
+    if (folder / "upstream_neg.yaml").exists():
+        return [read("upstream_neg.yaml")], [read("upstream.yaml")]
+    if (folder / "upstream_2.yaml").exists():
+        return [read("upstream.yaml")], [read("upstream_2.yaml")]
+    raise SystemExit(f"{folder}: no negative upstream (upstream_neg.yaml or upstream_2.yaml)")
+
+
+def k2_units(root, major):
+    """(case, variant) pairs, variant first so round-robin shards spread the slow tool outputs evenly."""
+    root = pathlib.Path(root)
+    cases = sorted(p.name for p in root.iterdir() if p.is_dir())
+    pilot = root / "PILOT"
+    if pilot.exists():
+        wanted = pilot.read_text(encoding="utf-8").split()
+        unknown = sorted(set(wanted) - set(cases))
+        if unknown:
+            raise SystemExit(f"{pilot}: unknown cases {unknown}")
+        cases = sorted(wanted)
+    units = [(case, path.stem) for case in cases for path in (root / case).glob(f"{major}*.yaml")]
+    return sorted(units, key=lambda unit: (unit[1], unit[0]))
+
+
+def shard(units, spec):
+    match = re.fullmatch(r"(\d+)/(\d+)", spec)
+    if not match or not 1 <= int(match[1]) <= int(match[2]):
+        raise SystemExit(f"--shard must be i/n with 1 <= i <= n, got {spec!r}")
+    return units[int(match[1]) - 1::int(match[2])]
+
+
+def main_k2(args):
+    root = pathlib.Path("corpus/k2")
+    results = {}
+    out = pathlib.Path(args.out)
+    for case, variant in shard(k2_units(root, args.major), args.shard):
+        name = f"{case}/{variant}"
+        negatives, positives = k2_upstreams(root / case)
+        source = (root / case / f"{variant}.yaml").read_text(encoding="utf-8")
+        flow_id = "k2-" + name.replace("/", "-").replace("_", "-")
+        results[name] = []
+        for n in range(args.repeats):
+            started = time.time()
+            item = run_k2(source, negatives, positives, f"{flow_id}-{n}")
+            results[name].append(item)
+            shown = {k: item.get(k) for k in ("save_status", "outcome", "effects", "negative", "error")}
+            print(name, f"{time.time() - started:.0f}s", json.dumps(shown)[:1500], flush=True)
+        out.write_text(json.dumps(results, indent=2))  # kept if the job is cut off
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--major", choices=["v1", "v2"], required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--repeats", type=int, default=2)
+    parser.add_argument("--k2", action="store_true")
+    parser.add_argument("--shard", default="1/1")
     args = parser.parse_args()
     threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 9000), Recorder).serve_forever,
                      daemon=True).start()
     wait_ready()
+    if args.k2:
+        return main_k2(args)
     results = {}
     for path in sorted(pathlib.Path("cases").glob(f"*/{args.major}*.yaml")):
         name = f"{path.parent.name}/{path.stem}"
