@@ -25,7 +25,9 @@ EXCLUDED = {
         "its conditions contradict each other, so no upstream satisfies it",
 }
 # Case name -> raw v1 outcome, for cases whose v1 did not behave on 1.3.52 (gate 1).
-GATE1_DROPPED = {}
+GATE1_DROPPED = {
+    "flow_execution_outputs": "v1 NOT_TRIGGERED on 1.3.52 in both repeats, its negative NOT_TRIGGERED (CI run 51023405281)",
+}
 SHARDS = {"v1": 4, "v2": 10}
 
 _CORE_SINKS = {"io.kestra.plugin.core.log.Log", "io.kestra.plugin.core.debug.Echo", "io.kestra.plugin.core.debug.Return"}
