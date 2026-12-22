@@ -141,6 +141,34 @@ def test_one_record_holds_every_run_with_ids_and_uris_masked(kestra):
     assert raw["task_runs"] == [{"taskId": "echo", "outputs": {"n": 2}}]
 
 
+def test_task_outputs_come_from_the_task_runs_or_from_the_server(monkeypatch):
+    asked = []
+
+    def call(method, path, body=None, content_type=None):
+        asked.append((method, path, body, content_type))
+        return replies.pop(0)
+
+    monkeypatch.setattr(probe, "call", call)
+    assert k1.task_outputs("e", [{"taskId": "a", "outputs": {"size": 2}}]) == {"a": {"size": 2}}
+    assert asked == []
+    replies = [(200, {"result": '{"a": {"size": 3}}'}), (404, "gone")]
+    assert k1.task_outputs("e", [{"taskId": "a"}]) == {"a": {"size": 3}}
+    assert asked == [("POST", "/executions/e/actions/eval", b"{{ outputs | toJson }}", "text/plain")]
+    assert k1.task_outputs("e", [{"taskId": "a"}]) == {"unreadable": [404, "gone"]}
+
+
+def test_only_runs_the_named_case_and_refuses_an_unknown_one(tmp_path, monkeypatch):
+    for case in ("a", "b"):
+        (tmp_path / case).mkdir()
+        (tmp_path / case / "v1.yaml").write_text(V1, encoding="utf-8")
+        (tmp_path / case / "runs.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(k1, "run_case", lambda *_: {"outcome": "SUCCESS"})
+    k1.run_all(tmp_path, "v1", 3, tmp_path / "out.json", "b")
+    assert {k: len(v) for k, v in json.loads((tmp_path / "out.json").read_text()).items()} == {"b/v1": 3}
+    with pytest.raises(SystemExit, match="no case"):
+        k1.run_all(tmp_path, "v1", 3, tmp_path / "out.json", "c")
+
+
 def _verdict(old, new):
     rows, broken = compare.compare_runs({"a/v1": [old] * 2}, {"a/v2_observed_kestra_migrate": [new] * 2})
     assert not broken

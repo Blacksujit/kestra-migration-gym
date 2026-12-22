@@ -81,6 +81,8 @@ jobs:
           ' ${{ matrix.image }} server local
       - run: pip install -e .
       - run: python -m kmgym.k1 run --major ${{ matrix.major }} --out k1-${{ matrix.major }}.json --repeats 10
+      # fetch fails only sometimes on 2.x, so its rate needs more runs. Evidence only, not merged or graded.
+      - run: python -m kmgym.k1 run --major ${{ matrix.major }} --out fetch-${{ matrix.major }}.json --repeats 50 --only fetch
       - if: always()
         run: |
           docker logs kestra > "kestra-k1-${{ matrix.major }}.log" 2>&1
@@ -88,6 +90,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "k1-result-${{ matrix.major }}", path: "k1-${{ matrix.major }}.json" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "k1-fetch-${{ matrix.major }}", path: "fetch-${{ matrix.major }}.json" }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "kestra-log-k1-${{ matrix.major }}", path: "kestra-k1-${{ matrix.major }}.log" }

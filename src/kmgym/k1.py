@@ -52,7 +52,8 @@ class Case(NamedTuple):
 
 # Every flow Amendment 10 selects. `build` fails if the corpus gives another set.
 CASES = {
-    "additional-test-cases/canceled-state.yaml": Case("canceled_state"),
+    "additional-test-cases/canceled-state.yaml": Case("canceled_state", dropped="v1 fails on 1.3.52, the purge task cannot read "
+                                                                        "`CANCELED`: Unrecognized token 'CANCELED'"),
     "additional-test-cases/echo-to-log.yaml": Case("echo_to_log"),
     "additional-test-cases/myflow.yaml":
         Case("myflow", end="beverage={{ inputs.beverage }} quantity={{ inputs.quantity }}"),
@@ -240,6 +241,18 @@ def read_logs(execution_id, task_ids):
     return sorted(previous, key=lambda e: e["timestamp"])
 
 
+def task_outputs(execution_id, task_runs):
+    """Task outputs as evidence. 1.3 returns them with the task runs; 2.x does not, so ask it to render them."""
+    found = {t["taskId"]: t["outputs"] for t in task_runs or [] if t.get("outputs")}
+    if found or not task_runs:
+        return found
+    status, reply = probe.call("POST", f"/executions/{execution_id}/actions/eval", b"{{ outputs | toJson }}", "text/plain")
+    try:
+        return json.loads(reply["result"])
+    except (KeyError, TypeError, ValueError):
+        return {"unreadable": [status, reply]}
+
+
 def pauses(source):
     """Pause task id -> its duration in seconds, under the 1.3 or the 2.x property name."""
     found = {}
@@ -295,6 +308,7 @@ def _one_run(name, inputs, namespace, flow_id, task_ids, expected_pauses):
     markers = [(execution_id, "<execution>"), (flow_id, "<flow>")]
     outputs = json.dumps(reply.get("outputs") or {}, sort_keys=True, ensure_ascii=False)
     lines = [" ".join(filter(None, ("sent", e["method"], e["m"], e["authorization"], e["body"]))) for e in sent]
+    task_runs = probe._execution(execution_id).get("taskRunList")
     paused, waited = pause_lines(execution_id, expected_pauses, sent)
     lines += paused
     lines += [f"log {e['taskId']} {e.get('level')} {e.get('message')}" for e in logs]
@@ -304,7 +318,7 @@ def _one_run(name, inputs, namespace, flow_id, task_ids, expected_pauses):
                             "outputs": reply.get("outputs"), "pause_seconds": waited,
                             # Never compared. Kept to explain a result: errors, task states and task outputs.
                             "all_logs": _all_logs(execution_id),
-                            "task_runs": probe._execution(execution_id).get("taskRunList")}
+                            "task_runs": task_runs, "task_outputs": task_outputs(execution_id, task_runs)}
 
 
 def run_case(source, runs, flow_id):
@@ -337,9 +351,12 @@ def run_case(source, runs, flow_id):
     return result
 
 
-def run_all(root, major, repeats, out):
+def run_all(root, major, repeats, out, only=None):
     results = {}
-    for case, variant in probe.k2_units(root, major):
+    units = [unit for unit in probe.k2_units(root, major) if only in (None, unit[0])]
+    if not units:
+        raise SystemExit(f"no case {only!r} for {major}")
+    for case, variant in units:
         folder = pathlib.Path(root) / case
         source = (folder / f"{variant}.yaml").read_text(encoding="utf-8")
         runs = json.loads((folder / "runs.json").read_text(encoding="utf-8"))
@@ -364,6 +381,7 @@ def main(argv=None):
     r.add_argument("--major", choices=["v1", "v2"], required=True)
     r.add_argument("--out", required=True)
     r.add_argument("--repeats", type=int, default=2)
+    r.add_argument("--only", help="run this case only")
     m = commands.add_parser("merge")
     m.add_argument("files", nargs="+")
     m.add_argument("--repeats", type=int, default=2)
@@ -375,7 +393,7 @@ def main(argv=None):
                          daemon=True).start()
         probe.wait_ready()
         probe.wait_executor()
-        run_all(ROOT, args.major, args.repeats, args.out)
+        run_all(ROOT, args.major, args.repeats, args.out, args.only)
     else:
         v1, v2, problems = k2.merge(args.files, ROOT, args.repeats)
         for name, data in (("v1.json", v1), ("v2.json", v2)):

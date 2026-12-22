@@ -197,3 +197,9 @@ Written after reading the 15 flows and their tool output from CI run 50894621701
 - **New control.** `v2_good_tasks_id.yaml` replaces `v2_good_auth.yaml`: the tool's output plus `tasksId: [log_info, log_warn]` on both `Fetch` tasks, which leaves out Fetch's own line. Prediction: it always succeeds, and every failed run of the tool's output has `fetch_info.size` = 3. A count below 2 would mean the two log lines were not stored yet, which is another cause.
 - **More evidence and repeats.** The raw record now keeps all log lines and all task runs with state and outputs. They are not compared. Every case runs 10 times instead of 2.
 - **canceled_state** failed on 1.3.52 in both repeats, as predicted. It stays in for this run only, to record the error, and is then dropped at gate 1.
+
+**After the second run (51166284665, 10 repeats), written before the third.**
+
+- **fetch is still open.** Tool output: 9 SUCCESS, 1 FAILED, on `fetch_info.size == 2`. Control: 10 SUCCESS. 2.1.1 does not return task outputs with the execution, so the counted size was not recorded. 10 out of 10 is weak evidence: at a failure rate of 1 in 10 it happens by luck about 35% of the time.
+- **Third run.** The task outputs are read with `POST /executions/{id}/actions/eval`, and `fetch` alone runs 50 more times per variant. The hypothesis holds only if every failed run of the tool's output has size 3, every passed run has size 2, and the control never has size 3. Any other count is reported as a different cause.
+- **canceled_state is dropped at gate 1.** v1 failed on 1.3.52 in 10 of 10 repeats: `Unrecognized token 'CANCELED'` in the purge task. The tool's output succeeded in 10 of 10 on 2.1.1, but there is no working original to compare it with.
