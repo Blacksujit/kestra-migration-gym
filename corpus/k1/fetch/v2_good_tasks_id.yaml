@@ -15,17 +15,13 @@ tasks:
     type: io.kestra.plugin.kestra.logs.Fetch
     level: INFO
     executionId: "{{ execution.id }}"
-    auth:
-      username: admin@kestra.io
-      password: Admin1234!
+    tasksId: [log_info, log_warn]
 
   - id: fetch_warning
     type: "io.kestra.plugin.kestra.logs.Fetch"
     level: WARN
     executionId: "{{ execution.id }}"
-    auth:
-      username: admin@kestra.io
-      password: Admin1234!
+    tasksId: [log_info, log_warn]
 
   - id: assert
     type: io.kestra.plugin.core.execution.Assert

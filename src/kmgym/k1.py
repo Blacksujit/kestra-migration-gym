@@ -75,7 +75,7 @@ CASES = {
     "sanitychecks/plugins/plugin-fs/request.yaml": Case("request_plugin_fs"),
 }
 # Variants written by hand, by case. Any other file that build did not write is an error.
-CONTROLS = {"fetch": {"v2_good_auth.yaml"}}
+CONTROLS = {"fetch": {"v2_good_tasks_id.yaml"}}
 
 
 class Recorder(probe.Recorder):
@@ -218,6 +218,13 @@ def start_and_wait(namespace, flow_id, inputs):
                       f"multipart/form-data; boundary={boundary}")
 
 
+def _all_logs(execution_id):
+    status, entries = probe.call("GET", f"/logs/{execution_id}")
+    if status != 200 or not isinstance(entries, list):
+        raise probe.HarnessError(f"cannot read logs of {execution_id}: {status} {str(entries)[:300]}")
+    return entries
+
+
 def read_logs(execution_id, task_ids):
     """Log lines of the given tasks, in time order. Logs are stored after the execution ends, so read until
     two reads agree."""
@@ -225,10 +232,7 @@ def read_logs(execution_id, task_ids):
         return []
     previous = None
     for _ in range(LOG_TRIES):
-        status, entries = probe.call("GET", f"/logs/{execution_id}")
-        if status != 200 or not isinstance(entries, list):
-            raise probe.HarnessError(f"cannot read logs of {execution_id}: {status} {str(entries)[:300]}")
-        lines = [e for e in entries if e.get("taskId") in task_ids]
+        lines = [e for e in _all_logs(execution_id) if e.get("taskId") in task_ids]
         if lines and lines == previous:
             break
         previous = lines
@@ -297,7 +301,10 @@ def _one_run(name, inputs, namespace, flow_id, task_ids, expected_pauses):
     lines.append(f"outputs {outputs}")
     effects = [f"{name}: {_STORAGE_URI.sub('<storage uri>', probe._mark(line, markers))}" for line in lines]
     return state, effects, {"status": status, "execution": execution_id, "logs": logs, "sent": sent,
-                            "outputs": reply.get("outputs"), "pause_seconds": waited}
+                            "outputs": reply.get("outputs"), "pause_seconds": waited,
+                            # Never compared. Kept to explain a result: errors, task states and task outputs.
+                            "all_logs": _all_logs(execution_id),
+                            "task_runs": probe._execution(execution_id).get("taskRunList")}
 
 
 def run_case(source, runs, flow_id):

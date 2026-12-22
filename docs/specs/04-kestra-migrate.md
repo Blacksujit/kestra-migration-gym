@@ -189,3 +189,11 @@ Written after reading the 15 flows and their tool output from CI run 50894621701
 - **Pause.** The table says "at least 1 s after the start". That time also holds the server's own delays, so a skipped pause could pass. Instead we take the time from the moment the task entered `PAUSED` to the next request, and record "never paused" if it never did. `business_processes` gets the same check with 5 s.
 - **Requests of the flow itself** carry no execution id. K1 runs one execution at a time, so they are counted for that one.
 - **Fetch control.** On 2.x each `logs.Fetch` also writes its own INFO line ("Kestra URL: ...") to the execution it reads. The flow asserts exactly 2 INFO lines, so `v2_good_auth` may find 3 and fail, or change from run to run. If so, credentials alone do not repair the flow, and the control's failure is a finding about `fetch`, to be read in the logs before it is claimed.
+
+**After the first full run (51164269824, 2 repeats), written before the second run.**
+
+- **The `fetch` prediction was wrong.** Every `Fetch` task succeeded on 2.1.1 without credentials; only `assert` failed. Tool output: SUCCESS, FAILED. The control with credentials: FAILED, SUCCESS. Missing credentials are not the cause on this server setup. We did not check why none are needed.
+- **New hypothesis.** On 2.x each `Fetch` writes an INFO line ("Kestra URL: ...") to the execution it reads. If that line is stored before the read, `fetch_info` counts 3 lines instead of 2.
+- **New control.** `v2_good_tasks_id.yaml` replaces `v2_good_auth.yaml`: the tool's output plus `tasksId: [log_info, log_warn]` on both `Fetch` tasks, which leaves out Fetch's own line. Prediction: it always succeeds, and every failed run of the tool's output has `fetch_info.size` = 3. A count below 2 would mean the two log lines were not stored yet, which is another cause.
+- **More evidence and repeats.** The raw record now keeps all log lines and all task runs with state and outputs. They are not compared. Every case runs 10 times instead of 2.
+- **canceled_state** failed on 1.3.52 in both repeats, as predicted. It stays in for this run only, to record the error, and is then dropped at gate 1.

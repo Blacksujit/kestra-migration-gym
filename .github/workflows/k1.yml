@@ -61,7 +61,7 @@ jobs:
   run:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -80,7 +80,7 @@ jobs:
                 password: Admin1234!
           ' ${{ matrix.image }} server local
       - run: pip install -e .
-      - run: python -m kmgym.k1 run --major ${{ matrix.major }} --out k1-${{ matrix.major }}.json
+      - run: python -m kmgym.k1 run --major ${{ matrix.major }} --out k1-${{ matrix.major }}.json --repeats 10
       - if: always()
         run: |
           docker logs kestra > "kestra-k1-${{ matrix.major }}.log" 2>&1
@@ -102,7 +102,7 @@ jobs:
         with: { pattern: "k1-result-*", merge-multiple: true }
       - run: pip install -e .
       - name: Merge the results and fail if a case, variant or repeat is missing
-        run: python -m kmgym.k1 merge k1-v*.json
+        run: python -m kmgym.k1 merge k1-v*.json --repeats 10
       - if: always()
         run: |
           set -o pipefail

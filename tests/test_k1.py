@@ -110,7 +110,7 @@ class FakeKestra:
             return 200, lines if self.log_reads > self.logs_after else []
         if method == "DELETE":
             return self.delete, {}
-        return 200, {"id": "x", "state": {"current": "SUCCESS"}}
+        return 200, {"id": "x", "state": {"current": "SUCCESS"}, "taskRunList": [{"taskId": "echo", "outputs": {"n": 2}}]}
 
 
 @pytest.fixture
@@ -136,6 +136,9 @@ def test_one_record_holds_every_run_with_ids_and_uris_masked(kestra):
         "bad: not started",
     ]
     assert record["runs"]["bad"]["reply"] == {"message": "Flow execution blocked"}
+    raw = record["runs"]["ok"]
+    assert [e["taskId"] for e in raw["all_logs"]] == ["echo", "kmgym_end"]
+    assert raw["task_runs"] == [{"taskId": "echo", "outputs": {"n": 2}}]
 
 
 def _verdict(old, new):
@@ -191,12 +194,12 @@ def test_a_dropped_case_is_listed_with_its_reason_and_not_built(tmp_path):
     assert "dropped at gate 1: v1 was refused" in (out / "SAMPLE.md").read_text(encoding="utf-8")
 
 
-def test_the_fetch_control_is_the_tool_output_plus_credentials():
+def test_the_fetch_control_is_the_tool_output_plus_a_task_filter():
     folder = pathlib.Path(__file__).parents[1] / k1.ROOT / "fetch"
     tool, control = (yaml.safe_load((folder / f).read_text(encoding="utf-8"))
-                     for f in ("v2_observed_kestra_migrate.yaml", "v2_good_auth.yaml"))
-    removed = [t.pop("auth") for t in control["tasks"] if t["type"].endswith("logs.Fetch")]
-    assert removed == [{"username": "admin@kestra.io", "password": "Admin1234!"}] * 2
+                     for f in ("v2_observed_kestra_migrate.yaml", "v2_good_tasks_id.yaml"))
+    removed = [t.pop("tasksId") for t in control["tasks"] if t["type"].endswith("logs.Fetch")]
+    assert removed == [["log_info", "log_warn"]] * 2
     assert control == tool
 
 
