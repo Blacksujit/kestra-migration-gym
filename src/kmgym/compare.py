@@ -44,6 +44,30 @@ def _check_records(name, runs):
             raise GradingError(f"{where}: 'effects' must be a list of strings, got {effects!r}")
 
 
+def _check_negative(name, runs, expected):
+    """`negative` is the sub-run whose upstream must not fire: present on every record of a case, or on none."""
+    for i, r in enumerate(runs):
+        where = f"{name} run {i}"
+        if ("negative" in r) != expected:
+            raise GradingError(f"{where}: 'negative' must be on every record of the case or on none")
+        if not expected:
+            continue
+        negative = r["negative"]
+        if not isinstance(negative, dict):
+            raise GradingError(f"{where}: 'negative' must be an object, got {type(negative).__name__}")
+        if not isinstance(negative.get("outcome"), str) or not negative["outcome"]:
+            raise GradingError(f"{where}: negative 'outcome' must be a non-empty string, got {negative.get('outcome')!r}")
+        if "effects" not in negative and negative["outcome"] in NEVER_RAN:
+            continue
+        effects = negative.get("effects")
+        if not isinstance(effects, list) or not all(isinstance(e, str) for e in effects):
+            raise GradingError(f"{where}: negative 'effects' must be a list of strings, got {effects!r}")
+
+
+def _fired(negative):
+    return bool(negative.get("effects")) or negative["outcome"] not in NEVER_RAN | {"NOT_TRIGGERED"}
+
+
 def _validate(old, new):
     if not isinstance(old, dict) or not isinstance(new, dict):
         raise GradingError("old and new must each be a JSON object of case/variant -> runs")
@@ -59,6 +83,9 @@ def _validate(old, new):
         if f"{case}/v1" not in old:
             raise GradingError(f"{name}: no reference '{case}/v1' in old")
         _check_records(name, runs)
+    with_negative = {name.split("/")[0]: any("negative" in r for r in runs) for name, runs in old.items()}
+    for name, runs in [*old.items(), *new.items()]:
+        _check_negative(name, runs, with_negative[name.split("/")[0]])
 
 
 def compare_runs(old, new):
@@ -87,6 +114,10 @@ def compare_runs(old, new):
             rows.append(f"| {case} | {variant} | reference had no effects: {want['outcome']} | | | |")
             broken = broken or not observed
             continue
+        if any(r["negative"]["outcome"] != "NOT_TRIGGERED" or r["negative"].get("effects") for r in reference if "negative" in r):
+            rows.append(f"| {case} | {variant} | negative upstream fired on the reference | | | |")
+            broken = True
+            continue
         saved = all(r["save_status"] < 300 for r in runs)
         same_set = all(sorted(r.get("effects", [])) == sorted(want["effects"]) for r in runs)
         same_order = all(r.get("effects") == want["effects"] for r in runs)
@@ -94,15 +125,21 @@ def compare_runs(old, new):
         rows.append(
             f"| {case} | {variant} | {saved} | {want['outcome']} / {states} | {same_set} | {same_order} |"
         )
+        fired = any(_fired(r["negative"]) for r in runs if "negative" in r)
+        if fired:
+            verdicts.append(f"negative fired: {case}/{variant}")
         if observed:
-            same = saved and same_order and states == want["outcome"]
+            same = saved and same_order and states == want["outcome"] and not fired
             verdicts.append(f"observed: {case}/{variant}: {'same' if same else 'different'}")
             continue
         good = variant.startswith("v2_good")
         if good and not (saved and same_order and states == KNOWN_STATE_CHANGES.get(case, want["outcome"])):
             broken = True
-        if not good and same_order and states == want["outcome"]:
-            broken = True  # the harness failed to notice a wrong migration
+        if good and fired:
+            broken = True
+        if not fired:  # a bad variant that differs only in the negative was noticed
+            if not good and same_order and states == want["outcome"]:
+                broken = True  # the harness failed to notice a wrong migration
     return rows + verdicts, broken
 
 

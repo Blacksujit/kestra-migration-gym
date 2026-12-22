@@ -39,6 +39,13 @@ MUTANTS = [
      "    for name, runs in ((n, r[:1]) for n, r in new.items()):\n        case, variant = name.split(\"/\")"),
     ("M8", "bad variants never flagged", 'if not good and same_order and states == want["outcome"]:', "if False:"),
     ("M9", "no input validation", "    _validate(old, new)\n    rows = []", "    rows = []"),
+    ("M10", "no negative check on the variant", 'fired = any(_fired(r["negative"]) for r in runs if "negative" in r)', "fired = False"),
+    (
+        "M11",
+        "no negative check on the reference",
+        'if any(r["negative"]["outcome"] != "NOT_TRIGGERED" or r["negative"].get("effects") for r in reference if "negative" in r):',
+        "if False:",
+    ),
 ]
 
 

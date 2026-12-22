@@ -9,6 +9,7 @@ Known limits (effect-only grading cannot detect these, so they are not tests):
 - A run record copied from 1.3 on a case without a pinned state looks like a real 2.x run that
   behaves the same. Only pinned cases (KNOWN_STATE_CHANGES) expose a copy.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -330,6 +331,110 @@ def test_main_exit_2_on_unreadable_input(tmp_path, args):
     assert r.returncode == 2
     assert r.stderr.startswith("error: ")
     assert "Traceback" not in r.stderr
+
+
+def _k2(negative=("NOT_TRIGGERED", []), effects=None):
+    run = _run(effects=effects)
+    run["negative"] = {"outcome": negative[0], "effects": list(negative[1])}
+    return run
+
+
+FIRED = ("SUCCESS", ["m x"])
+
+
+def test_negative_that_stays_quiet_passes_and_adds_no_line():
+    rows, broken = _grade([_k2(), _k2()], ref=[_k2(), _k2()])
+    assert not broken
+    assert rows == [rows[0], rows[1], GOOD_ROW]
+
+
+@pytest.mark.parametrize("negative", [FIRED, ("SUCCESS", []), ("NOT_TRIGGERED", ["m x"]), ("FAILED", [])])
+def test_good_variant_whose_negative_fires_in_any_repeat_is_broken(negative):
+    rows, broken = _grade([_k2(), _k2(negative)], ref=[_k2()])
+    assert broken
+    assert rows[2:] == [GOOD_ROW, "negative fired: sequential_order/v2_good"]
+
+
+@pytest.mark.parametrize("negative", [FIRED, ("SUCCESS", []), ("NOT_TRIGGERED", ["m x"])])
+def test_reference_whose_negative_fires_breaks_the_case_even_for_observed_variants(negative):
+    rows, broken = _grade([_k2()], variant="v2_observed_tool", ref=[_k2(), _k2(negative)])
+    assert broken
+    assert rows[2:] == ["| sequential_order | v2_observed_tool | negative upstream fired on the reference | | | |"]
+
+
+def test_reference_negative_that_never_ran_is_not_accepted_as_quiet():
+    rows, broken = _grade([_k2()], ref=[_k2(("REJECTED", []))])
+    assert broken
+    assert "negative upstream fired on the reference" in rows[2]
+
+
+def test_bad_variant_that_differs_only_in_the_negative_is_noticed():
+    _, broken = _grade([_k2(FIRED)], variant="v2_bad_x", ref=[_k2()])
+    assert not broken
+    _, broken = _grade([_k2()], variant="v2_bad_x", ref=[_k2()])
+    assert broken
+
+
+def test_observed_variant_whose_negative_fires_is_different():
+    rows, broken = _grade([_k2(FIRED)], variant="v2_observed_tool", ref=[_k2()])
+    assert not broken
+    assert rows[3:] == ["negative fired: sequential_order/v2_observed_tool", "observed: sequential_order/v2_observed_tool: different"]
+
+
+def test_rejected_variant_is_not_reported_as_a_fired_negative():
+    run = {"outcome": "REJECTED", "save_status": 422, "negative": {"outcome": "REJECTED"}}
+    rows, broken = _grade([run], variant="v2_observed_tool", ref=[_k2()])
+    assert not broken
+    assert rows[3:] == ["observed: sequential_order/v2_observed_tool: different"]
+
+
+@pytest.mark.parametrize(
+    "ref, runs",
+    [
+        ([_k2()], [_run()]),
+        ([_k2()], [_k2(), _run()]),
+        ([_k2(), _run()], [_k2()]),
+        ([_run()], [_k2()]),
+    ],
+    ids=["variant_without", "one_repeat_without", "one_reference_without", "reference_without"],
+)
+def test_negative_on_only_some_records_of_a_case_is_rejected(ref, runs):
+    with pytest.raises(GradingError, match="'negative' must be on every record"):
+        _grade(runs, ref=ref)
+
+
+@pytest.mark.parametrize(
+    "negative, message",
+    [
+        (None, "'negative' must be an object"),
+        ("NOT_TRIGGERED", "'negative' must be an object"),
+        ({"effects": []}, "negative 'outcome' must be"),
+        ({"outcome": "", "effects": []}, "negative 'outcome' must be"),
+        ({"outcome": "NOT_TRIGGERED"}, "negative 'effects' must be"),
+        ({"outcome": "NOT_TRIGGERED", "effects": "x"}, "negative 'effects' must be"),
+        ({"outcome": "NOT_TRIGGERED", "effects": [1]}, "negative 'effects' must be"),
+    ],
+)
+def test_malformed_negative_is_rejected(negative, message):
+    with pytest.raises(GradingError, match=message):
+        _grade([{**_run(), "negative": negative}], ref=[_k2()])
+
+
+# Hashes of the report for committed runs, taken from compare.py before it learned about `negative`.
+@pytest.mark.parametrize(
+    "run, broken, digest",
+    [
+        ("2026-12-21_run50784414100", False, "af68241077897c99c82147fd3e5cd43649876f61cd47491266c15d96ea0f5767"),
+        ("2026-12-21_run50848516171", True, "138249846f5f925903cd2b348cded61f69d79c0fb0289536ff1657254092a562"),
+        ("2026-12-21_run50855266042", False, "b0b2a6bb19dbcaa172fbed22751ed26ff70d993312c2d9226f10ef19b2a4dc01"),
+    ],
+)
+def test_report_for_data_without_negative_is_unchanged(run, broken, digest):
+    folder = CASES.parent / "results" / run
+    old, new = (json.loads((folder / f"{v}.json").read_text(encoding="utf-8")) for v in ("v1", "v2"))
+    rows, got = compare_runs(old, new)
+    assert got == broken
+    assert hashlib.sha256("\n".join(rows).encode()).hexdigest() == digest
 
 
 def test_observed_variant_that_differs_is_reported_and_does_not_fail_the_run():
