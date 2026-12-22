@@ -46,6 +46,7 @@ MUTANTS = [
         'if any(r["negative"]["outcome"] != "NOT_TRIGGERED" or r["negative"].get("effects") for r in reference if "negative" in r):',
         "if False:",
     ),
+    ("M12", "no harness-error check", 'if r["outcome"] == "ERROR" or "error" in r:', "if False:"),
 ]
 
 

@@ -460,3 +460,14 @@ def test_observed_variant_with_other_end_state_or_unsaved_is_different():
 def test_near_miss_of_observed_is_still_a_grading_error(variant):
     with pytest.raises(GradingError, match="must match"):
         _grade([_run()], variant=variant)
+
+
+@pytest.mark.parametrize("broken", [
+    {"outcome": "ERROR"},
+    {"error": "execution search failed"},
+    {"negative": {"outcome": "ERROR", "effects": []}},
+])
+def test_a_harness_error_is_never_graded_as_different(broken):
+    good = _k2()
+    with pytest.raises(GradingError, match="harness error"):
+        compare_runs({"c/v1": [good, good]}, {"c/v2_observed": [good, {**good, **broken}]})

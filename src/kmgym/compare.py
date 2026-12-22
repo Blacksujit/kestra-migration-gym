@@ -34,6 +34,8 @@ def _check_records(name, runs):
             raise GradingError(f"{where}: record must be an object, got {type(r).__name__}")
         if not isinstance(r.get("outcome"), str) or not r["outcome"]:
             raise GradingError(f"{where}: 'outcome' must be a non-empty string, got {r.get('outcome')!r}")
+        if r["outcome"] == "ERROR" or "error" in r:
+            raise GradingError(f"{where}: harness error, not a result: {r.get('error', r['outcome'])}")
         status = r.get("save_status")
         if not isinstance(status, int) or isinstance(status, bool):
             raise GradingError(f"{where}: 'save_status' must be an int, got {status!r}")
@@ -57,6 +59,8 @@ def _check_negative(name, runs, expected):
             raise GradingError(f"{where}: 'negative' must be an object, got {type(negative).__name__}")
         if not isinstance(negative.get("outcome"), str) or not negative["outcome"]:
             raise GradingError(f"{where}: negative 'outcome' must be a non-empty string, got {negative.get('outcome')!r}")
+        if negative["outcome"] == "ERROR":
+            raise GradingError(f"{where}: negative: harness error, not a result")
         if "effects" not in negative and negative["outcome"] in NEVER_RAN:
             continue
         effects = negative.get("effects")
