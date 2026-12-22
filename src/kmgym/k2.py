@@ -28,7 +28,7 @@ EXCLUDED = {
 GATE1_DROPPED = {
     "flow_execution_outputs": "v1 NOT_TRIGGERED on 1.3.52 in both repeats, its negative NOT_TRIGGERED (CI run 51023405281)",
 }
-SHARDS = {"v1": 4, "v2": 10}
+SHARDS = {"v1": 5, "v2": 14}
 
 _CORE_SINKS = {"io.kestra.plugin.core.log.Log", "io.kestra.plugin.core.debug.Echo", "io.kestra.plugin.core.debug.Return"}
 _NOTIFICATION = re.compile(r"(Execution|IncomingWebhook|MailSend|notify|Notification)$|notifications?\.", re.I)
@@ -37,6 +37,9 @@ MESSAGE_KEYS = ("message", "messageText", "payload", "text", "body", "format")
 _CONTROL_KEYS = {"runIf", "disabled", "retry", "timeout", "allowFailure", "allowWarning", "tasks"}
 _GENERATED = ("v1.yaml", "v2_observed_kestra_migrate.yaml", "v2_good_pr15.yaml", "kestra_migrate.log",
               "kestra_migrate_pr15.log", "ADAPTATION.diff", "source.txt")
+_UPSTREAMS = ("upstream.yaml", "upstream_neg.yaml", "upstream_2.yaml")
+# Variants written by hand, by case (Amendment 7). Any other file that build did not write is an error.
+CONTROLS = {"flow_condition_executionflow": ("v2_good_trigger_states.yaml",)}
 
 
 class BuildError(ValueError):
@@ -171,7 +174,16 @@ def _write_case(folder, path, source, release, release_log, fixed, fixed_log):
         _write(folder / "kestra_migrate_pr15.log", fixed_log)
 
 
-def build(pool_dir, pr15_dir, out_dir, expected=EXPECTED_SELECTED, excluded=EXCLUDED, dropped=GATE1_DROPPED):
+def _unnamed_files(out_dir, cases, controls):
+    found = [p.name for p in out_dir.iterdir() if p.is_file() and p.name not in ("SAMPLE.md", "PILOT")]
+    for case in cases:
+        allowed = {*_GENERATED, *_UPSTREAMS, *controls.get(case, ())}
+        found += [f"{case}/{p.name}" for p in (out_dir / case).iterdir() if p.name not in allowed]
+    return sorted(found)
+
+
+def build(pool_dir, pr15_dir, out_dir, expected=EXPECTED_SELECTED, excluded=EXCLUDED, dropped=GATE1_DROPPED,
+          controls=CONTROLS):
     pool_dir, pr15_dir, out_dir = map(pathlib.Path, (pool_dir, pr15_dir, out_dir))
     rows = json.loads((pool_dir / "pool.json").read_text(encoding="utf-8"))
     flows = {}
@@ -213,6 +225,9 @@ def build(pool_dir, pr15_dir, out_dir, expected=EXPECTED_SELECTED, excluded=EXCL
     stale = sorted(p.name for p in out_dir.iterdir() if p.is_dir() and p.name not in {names[i] for i in included})
     if stale:
         raise BuildError(f"case folders that are no longer included, remove them by hand: {stale}")
+    unnamed = _unnamed_files(out_dir, [names[i] for i in included], controls)
+    if unnamed:
+        raise BuildError(f"files that build did not write and nobody named, remove them: {unnamed}")
     table = [
         "# K2 sample",
         "",
@@ -256,7 +271,11 @@ def merge(shards, corpus, repeats):
     for key in sorted(expected & set(results)):
         if len(results[key]) != repeats:
             problems.append(f"{key}: {len(results[key])} records, expected {repeats}")
-        problems += [f"{key} run {i}: {r['error']}" for i, r in enumerate(results[key]) if "error" in r]
+        for i, record in enumerate(results[key]):
+            if "error" in record:
+                problems.append(f"{key} run {i}: {record['error']}")
+            elif "ERROR" in (record["outcome"], record.get("negative", {}).get("outcome")):
+                problems.append(f"{key} run {i}: harness error, not a result")
     v1 = {k: results[k] for k in sorted(results) if k.endswith("/v1")}
     v2 = {k: results[k] for k in sorted(results) if not k.endswith("/v1")}
     return v1, v2, problems

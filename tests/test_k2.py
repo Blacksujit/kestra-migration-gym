@@ -231,6 +231,38 @@ def test_merge_reports_a_record_with_a_probe_error(tmp_path):
     assert k2.merge([shard], corpus, repeats=2)[2] == ["one/v1 run 1: execution search failed"]
 
 
+@pytest.mark.parametrize("record", [
+    {**_record(), "outcome": "ERROR"},
+    {**_record(), "negative": {"outcome": "ERROR", "effects": []}},
+])
+def test_merge_reports_an_error_outcome_without_an_error_key(tmp_path, record):
+    corpus = _corpus(tmp_path)
+    shard = _shard(tmp_path, "a.json", {"one/v1": [_record(), record], "one/v2_observed_kestra_migrate": [_record(), _record()]})
+    assert k2.merge([shard], corpus, repeats=2)[2] == ["one/v1 run 1: harness error, not a result"]
+
+
+def _built(tmp_path, controls, files):
+    pool, pr15 = _pool(tmp_path, {"x/one.yaml": (FLOW, FLOW + "#\n", FLOW + "#\n")})
+    out = tmp_path / "k2"
+    (out / "one").mkdir(parents=True)
+    for name in files:
+        (out / name).write_text("by hand\n")
+    k2.build(pool, pr15, out, expected=1, excluded={}, dropped={}, controls=controls)
+    return out
+
+
+def test_build_accepts_the_named_hand_written_control_and_upstreams(tmp_path):
+    files = ["one/v2_good_states.yaml", "one/upstream.yaml", "one/upstream_neg.yaml", "one/upstream_2.yaml", "PILOT"]
+    out = _built(tmp_path, {"one": ("v2_good_states.yaml",)}, files)
+    assert (out / "one" / "v2_good_states.yaml").read_text() == "by hand\n"
+
+
+@pytest.mark.parametrize("stray", ["one/v2_good_states.yaml", "one/notes.txt", "stray.yaml"])
+def test_build_refuses_a_file_nobody_named(tmp_path, stray):
+    with pytest.raises(k2.BuildError, match=stray.split("/")[-1]):
+        _built(tmp_path, {}, [stray])
+
+
 def test_plan_uses_one_shard_per_version_for_a_pilot(tmp_path):
     corpus = _corpus(tmp_path)
     full = k2.plan(corpus)
@@ -256,6 +288,19 @@ def test_every_committed_case_has_its_files_and_commented_upstreams():
             assert upstream.startswith("# "), case.name
             yaml.safe_load(upstream)
         assert negatives != positives, case.name
+
+
+def test_the_running_control_is_the_tool_output_plus_one_trigger_level_line():
+    case = CORPUS / "flow_condition_executionflow"
+    tool = (case / "v2_observed_kestra_migrate.yaml").read_bytes()
+    control = (case / "v2_good_trigger_states.yaml").read_bytes()
+    line = b"    states: [RUNNING]\n"
+    assert control.count(line) == 1
+    assert control.replace(line, b"") == tool
+    [trigger] = yaml.safe_load(control)["triggers"]
+    assert trigger["states"] == ["RUNNING"]
+    assert trigger["dependsOn"][0]["states"] == ["RUNNING"]
+    assert k2.CONTROLS == {case.name: ("v2_good_trigger_states.yaml",)}
 
 
 def test_committed_upstreams_that_share_an_id_with_their_negative_differ_in_more_than_the_comment():
