@@ -22,6 +22,8 @@ TRIGGER_WAIT_S = 60
 REGISTER_WAIT_S = 10  # a trigger the server has not registered yet cannot fire (Amendment 7)
 NEGATIVE_WAIT_S = 10
 SETTLE_S = 5
+SEARCH_PAGE = 100
+SEARCH_TRIES = 5  # one second apart
 EFFECTS, LOCK = [], threading.Lock()
 RAW = []  # K2 effects: what was sent and by which execution
 TIMESTAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(Z|[+-]\d\d:\d\d)")
@@ -213,13 +215,23 @@ def _execution(execution_id):
 
 
 def _downstream(namespace, flow_id):
-    query = urllib.parse.urlencode({"namespace": namespace, "flowId": flow_id, "size": 100})
-    status, found = call("GET", f"/executions?{query}")
-    if status != 200 or not isinstance(found, dict) or not isinstance(found.get("results"), list):
-        raise HarnessError(f"execution search failed: {status} {str(found)[:300]}")
-    results = found["results"]
-    if found.get("total", len(results)) > len(results):
-        raise HarnessError(f"execution search failed: {found['total']} executions do not fit one page")
+    query = urllib.parse.urlencode({"namespace": namespace, "flowId": flow_id, "size": SEARCH_PAGE})
+    for attempt in range(SEARCH_TRIES):
+        if attempt:
+            time.sleep(1)
+        status, found = call("GET", f"/executions?{query}")
+        if status != 200 or not isinstance(found, dict) or not isinstance(found.get("results"), list):
+            raise HarnessError(f"execution search failed: {status} {str(found)[:300]}")
+        results = found["results"]
+        total = found.get("total", len(results))
+        if total <= len(results):
+            break
+        if len(results) >= SEARCH_PAGE:
+            raise HarnessError(f"execution search failed: {total} executions do not fit one page")
+        # The total can be ahead of the results for a moment (run 51049072620), so read it again.
+    else:
+        raise HarnessError(f"execution search failed: it returned {len(results)} of {total} executions, "
+                           f"{SEARCH_TRIES} times in a row")
     if any(r.get("flowId") != flow_id or r.get("namespace") != namespace for r in results):
         raise HarnessError("execution search failed: it returned executions of other flows")
     return [r["id"] for r in results]

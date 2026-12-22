@@ -130,3 +130,9 @@ Written after reading the 126 pool flows from CI run 50894621701 and `Flow.java`
 - **Pilot first.** `multiplecondition_listener` on 2.1.1, six repeats with a wait of 0 and six with 10. This tests the registration explanation. If it still misses with 10, the full run waits until the cause is known.
 - **RUNNING control.** `flow_condition_executionflow` gets a hand-written `v2_good_trigger_states.yaml`: the tool's output plus `states: [RUNNING]` on the trigger itself. If the default trigger-level `states` is the cause, it fires on 2.1.1. If it does not fire, the explanation is wrong.
 - **Then one full rerun**, which replaces run 51026053560 as the evidence for K2. The old results stay committed.
+
+## Amendment 8 (2026-12-23, after K2 run 51049072620): search lag
+
+- **Why.** In that run, one execution search on 2.1.1 answered `total: 1` with an empty `results` list. The probe read this as "does not fit one page" and recorded a harness error, so the run failed. The execution was most likely still being indexed; this was not reproduced on its own.
+- **Change.** When the total is larger than the returned results and the page is not full, the search is repeated, up to `SEARCH_TRIES = 5` times, one second apart. If it never catches up, the run is still a harness error, never "not triggered". A full page is still an error at once.
+- **Results.** No wait, case or comparison rule changes. The committed K2 results (run 51038192972) stay as they are.

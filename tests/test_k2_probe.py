@@ -206,6 +206,43 @@ def test_harness_failure_is_an_error_and_never_not_triggered(kestra, kwargs, err
     assert "/flows/company.team/k2-a" in fake.deleted
 
 
+def _search_replies(monkeypatch, *replies):
+    """The search returns each reply in turn, then repeats the last one. Gives back the calls and the sleeps."""
+    calls, sleeps = [], []
+
+    def call(method, path, *args):
+        calls.append(path)
+        return 200, replies[min(len(calls), len(replies)) - 1]
+    monkeypatch.setattr(probe, "call", call)
+    monkeypatch.setattr(probe, "time", types.SimpleNamespace(sleep=sleeps.append))
+    return calls, sleeps
+
+
+def _page(count, total):
+    return {"results": [{"id": f"e{i}", "namespace": "ns", "flowId": "f"} for i in range(count)], "total": total}
+
+
+def test_a_search_whose_total_is_ahead_of_its_results_is_read_again(monkeypatch):
+    # Run 51049072620: 2.x answered total 1 with no results while the execution was being indexed.
+    calls, sleeps = _search_replies(monkeypatch, _page(0, 1), _page(0, 1), _page(1, 1))
+    assert probe._downstream("ns", "f") == ["e0"]
+    assert (len(calls), len(sleeps)) == (3, 2)
+
+
+def test_a_search_that_never_catches_up_is_an_error(monkeypatch):
+    calls, _ = _search_replies(monkeypatch, _page(0, 1))
+    with pytest.raises(probe.HarnessError, match="0 of 1 executions"):
+        probe._downstream("ns", "f")
+    assert len(calls) == probe.SEARCH_TRIES
+
+
+def test_a_full_page_is_an_error_at_once(monkeypatch):
+    calls, _ = _search_replies(monkeypatch, _page(100, 101))
+    with pytest.raises(probe.HarnessError, match="do not fit one page"):
+        probe._downstream("ns", "f")
+    assert len(calls) == 1
+
+
 def test_rejected_variant_runs_nothing(kestra):
     fake = kestra(save_status=422)
     result = probe.run_k2(DOWN, [NEG], [POS], "k2-a")
