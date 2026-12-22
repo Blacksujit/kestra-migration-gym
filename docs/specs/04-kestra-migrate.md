@@ -210,3 +210,49 @@ Written after reading the 15 flows and their tool output from CI run 50894621701
 - **The `fetch` hypothesis holds.** All 4 failed runs of the tool's output counted 3 lines, all 56 passed runs counted 2, and the control never counted 3 (60 runs).
 - **Not predicted:** the original failed once in 60 runs on 1.3.52, with a count of 1. The flow was already fragile there, for another reason. We therefore claim a new cause, not a higher failure rate.
 - **Later plugin versions may differ.** plugin-kestra#254 (merged 2026-12-17) makes these tasks fail when no credentials resolve. We did not test a version that has it.
+
+## Amendment 11 (2026-12-23, approved by the user before building K3): K3 mechanics
+
+Written after reading the 31 Schedule flows with only core or sink tasks and their tool output from CI run 50894621701, and `Schedule.java` / `TriggerScheduler.java` at v1.3.52 and v2.1.1. (P) marks what is assumed and is checked by the run, not by this text.
+
+- **Count.** 31 flows, sorted as follows:
+
+| group | n | flows |
+|---|---|---|
+| K3, trigger with conditions | 25 | see the predictions below |
+| K3, no condition, but the tool changed the trigger | 1 | taxi-trip-data (the deprecated `backfill` property is removed) |
+| moved to K1, only a task or an input changed | 3 | kv-store-purge, runif-task-attribute, microservices-and-apis |
+| excluded, uses `secret()` | 1 | copy-flows-to-new-tenant |
+| excluded, 2.1.1 refuses the output, with a warning; already counted in C11(a) | 1 | calendar-custom-date |
+
+- **Near copies.** 9 of the 25 are in both example-blueprints and sanitychecks, so 16 distinct flows. Both counts are given.
+- **Tasks.** All 26 have only `Log` tasks, replaced by the K2 recorder. The effect is one line per execution with the trigger date.
+- **Change to Amendment 5: three windows instead of one.** The 200-tick limit would exclude the four frequent flows, among them both `TimeBetween` flows, where we expect a difference. Windows are fixed here, before any run, by cron only, except the last, which is placed on the condition's own `after` date:
+  - daily or slower: 2025-12-01T00:00Z to 2026-02-01T00:00Z, as before (62 daily ticks);
+  - `@hourly`: 2025-12-29T00:30Z to 2026-01-05T00:30Z (168 ticks, none on an edge);
+  - `*/5` (one flow): 2025-12-31T20:02Z to 2026-01-01T04:02Z (96 ticks). The `before` date of this flow, 2026-06-30, is not tested.
+- **Gate.** A control flow without a condition runs in each window and must give exactly 62, 168 and 96 on both versions, or K3 stops.
+- **kestra#22366.** On 2.1.1 a backfill with `when` runs on past its end. Dates after the window are counted apart and named as this known bug, not as a fault of the tool. A flow is finished when its backfill is gone or a date past the end arrives, and no new date came for 20 s. It is then deleted, otherwise the `*/5` flow would run about 52,000 times.
+- **Flows that never fire.** The two `DateTimeBetween` blueprints have `after` later than `before`, so no date can match. Each record carries the line `backfill finished`, so the comparison still has an effect. 0 against 0 is weak evidence and is listed apart.
+- **Gate 1 and repeats.** Two repeats. A v1 flow whose repeats differ is dropped and recorded.
+
+| cases (near copies in brackets) | 1.3.52 | tool output on 2.1.1 |
+|---|---|---|
+| dayweek MONDAY (x2), schedule_day_week_monday | 9 | 9 |
+| not MONDAY (x2) | 53 | 53 |
+| MONDAY or THURSDAY (x2) | 18 | 18 |
+| last SATURDAY (x2) | 2 | 2 |
+| first MONDAY: every-monday, Berlin time (x2); schedule_day_week_in_month | 2 | 2 |
+| public holiday FR (x2), schedule_public_holiday | 2 | 2 |
+| weekend (x2), schedule_weekend | 17 | 17 |
+| datetimebetween (x2) | 0 | 0 |
+| schedule_day_week, hourly, THURSDAY | 24 | 24 |
+| schedule_date_range, every 5 minutes | 49 | 49 |
+| taxi-trip-data, monthly | 2 | 2 |
+| **schedule_workdays_not** | 43 | **62** (known, issue #75) |
+| **timebetween, hourly (x2)** | 56 | **63** |
+
+- **Why `TimeBetween` should differ.** 1.3.52 uses `isAfter`, so a tick at exactly 08:00 is outside the window. The tool writes `hourOfDay(...) >= 8`, which includes it: one extra run a day, with no warning. The tool's own migration guide gives the same `>=` form. Source reading only, not run yet. No existing issue found on 2026-12-23.
+- **Hand-written controls.** `schedule_workdays_not/v2_good_not` (`not A and not B`) must give 43. `timebetween/v2_good_exclusive` leaves out 08:00 and must give 56 (P: the exact Pebble form).
+- **The 3 flows moved to K1** are started by hand, with the K1 code. runif: `run_everything` true and false. microservices: server answers 200, and server unreachable (the Slack task is the changed part). kv-store-purge: one expired and one live key, compare which keys are left. Prediction: same for all three.
+- **Code.** `src/kmgym/k3.py`, cases in `corpus/k3/`, own workflow `k3.yml`, starting from `drafts/kestra-migrate-not/live.py`. `probe.py` and `compare.py` do not change.
