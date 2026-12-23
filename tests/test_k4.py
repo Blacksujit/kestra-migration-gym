@@ -109,3 +109,22 @@ def test_build_refuses_another_selection(tmp_path):
     with pytest.raises(k2.BuildError, match="selection changed"):
         k4.build(tmp_path, tmp_path / "out")
     assert k1.adapt(k4.CONTROL_FLOW) == (ROOT / "control" / "v1.yaml").read_text(encoding="utf-8")
+
+
+def test_the_committed_evidence_run_supports_the_k4_claim():
+    # Counted from the raw records, not through compare.py, so the claim does not rest on the grader alone.
+    run = pathlib.Path(__file__).parents[1] / "results" / "2026-12-23_run51359736616" / "k4"
+    case = "webhook_expression_condition"
+    for version, variant, control, miss in (("v1", "v1", "v1", 409), ("v2", k4.OBSERVED, "v2_good", 204)):
+        data = json.loads((run / f"{version}.json").read_text(encoding="utf-8"))
+        assert set(data) == {f"{case}/{variant}", f"control/{control}"}
+        for key, started, status in ((f"{case}/{variant}", [1, 0, 0, 0, 0], [200, miss, miss, miss, 404]),
+                                     (f"control/{control}", [1, 1, 1, 1, 0], [200, 200, 200, 200, 404])):
+            assert len(data[key]) == 5 and not any("error" in r for r in data[key])
+            for record in data[key]:
+                calls = record["calls"]
+                assert [c["call"] for c in calls] == ["match", "other value", "key missing", "no body", "wrong key"]
+                assert [len(c["executions"]) for c in calls] == started
+                assert [len(c["sent"]) for c in calls] == started
+                assert [c["status"] for c in calls] == status
+                assert {state for c in calls for state in c["executions"].values()} == {"SUCCESS"}

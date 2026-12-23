@@ -42,7 +42,7 @@ All 9 variants from [CI run 50784414100](https://github.com/Blacksujit/kestra-mi
 
 ## Limits
 
-- Four hand-written cases only.
+- The table above covers four hand-written cases. The other results, listed in [the claims ledger](paper/CLAIMS.md), use the test flows of the `kestra-migrate` maintainers. Neither is a sample of user flows.
 - One product (Kestra).
 - One version jump (1.3 to 2.x).
 - No model baselines yet.

@@ -278,9 +278,13 @@ def test_a_pause_that_was_skipped_or_cut_short_is_seen(monkeypatch, state, at, l
     assert k1.pause_lines("e", {"p": 1}, sent)[0] == [f"pause p: {line}"]
 
 
-def test_the_committed_evidence_run_supports_the_k1_claim():
+@pytest.mark.parametrize("folder, flows, original, tool", [
+    ("2026-12-23_run51168718138", 14, {("SUCCESS", 2): 59, ("FAILED", 1): 1}, {("SUCCESS", 2): 56, ("FAILED", 3): 4}),
+    ("2026-12-23_run51359309258", 17, {("SUCCESS", 2): 60}, {("SUCCESS", 2): 56, ("FAILED", 3): 4}),
+])
+def test_the_committed_evidence_runs_support_the_k1_claim(folder, flows, original, tool):
     # Counted from the raw records, not through compare.py, so the claim does not rest on the grader alone.
-    run = pathlib.Path(__file__).parents[1] / "results" / "2026-12-23_run51168718138" / "k1"
+    run = pathlib.Path(__file__).parents[1] / "results" / folder / "k1"
     v1, v2, fetch_v1, fetch_v2 = (json.loads((run / f"{name}.json").read_text(encoding="utf-8"))
                                   for name in ("v1", "v2", "fetch-v1", "fetch-v2"))
     assert all(len(records) == 10 for records in [*v1.values(), *v2.values()])
@@ -290,9 +294,11 @@ def test_the_committed_evidence_run_supports_the_k1_claim():
         return {json.dumps([r["outcome"], r["effects"]]) for r in records}
 
     cases = {key.split("/")[0] for key in v1}
-    assert len(cases) == 14 and all(len(seen(records)) == 1 for records in v1.values())
+    assert len(cases) == flows and all(len(seen(records)) == 1 for records in v1.values())
     same = {c for c in cases if seen(v2[f"{c}/v2_observed_kestra_migrate"]) == seen(v1[f"{c}/v1"])}
-    assert cases - same == {"fetch"}
+    # fetch fails too rarely to show in 10 repeats every time, and the original also failed once, for another
+    # reason. So fetch is judged below by the number of lines it counted: 3 is seen only with the tool's output.
+    assert cases - same <= {"fetch"}
 
     def sizes(key, *sources):
         counts = {}
@@ -302,9 +308,22 @@ def test_the_committed_evidence_run_supports_the_k1_claim():
             counts[pair] = counts.get(pair, 0) + 1
         return counts
 
-    assert sizes("fetch/v1", v1, fetch_v1) == {("SUCCESS", 2): 59, ("FAILED", 1): 1}
-    assert sizes("fetch/v2_observed_kestra_migrate", v2, fetch_v2) == {("SUCCESS", 2): 56, ("FAILED", 3): 4}
+    assert sizes("fetch/v1", v1, fetch_v1) == original
+    assert sizes("fetch/v2_observed_kestra_migrate", v2, fetch_v2) == tool
     assert sizes("fetch/v2_good_tasks_id", v2, fetch_v2) == {("SUCCESS", 2): 60}
+
+
+def test_the_three_moved_flows_did_what_was_predicted_and_not_only_the_same():
+    run = pathlib.Path(__file__).parents[1] / "results" / "2026-12-23_run51359309258" / "k1"
+    for version, variant in (("v1", "v1"), ("v2", "v2_observed_kestra_migrate")):
+        data = json.loads((run / f"{version}.json").read_text(encoding="utf-8"))
+        for record in data[f"kv_store_purge/{variant}"]:
+            assert [s["body"] for s in record["runs"]["default"]["sent"]] == ["purged=1 live=yes"]
+        for record in data[f"microservices_and_apis/{variant}"]:
+            sent = {name: [s["m"] for s in raw["sent"]] for name, raw in record["runs"].items()}
+            assert sent == {"up": ["/health", "kmgym_end"], "unreachable": ["/api/slack", "kmgym_end"]}
+        for record in data[f"runif_task_attribute/{variant}"]:
+            assert [e.split(":")[0] for e in record["effects"] if " log step2 " in e] == ["true"]
 
 
 def test_a_moved_flow_needs_a_trigger_and_the_others_must_not_have_one():
