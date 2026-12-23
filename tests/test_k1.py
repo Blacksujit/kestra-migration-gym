@@ -305,3 +305,10 @@ def test_the_committed_evidence_run_supports_the_k1_claim():
     assert sizes("fetch/v1", v1, fetch_v1) == {("SUCCESS", 2): 59, ("FAILED", 1): 1}
     assert sizes("fetch/v2_observed_kestra_migrate", v2, fetch_v2) == {("SUCCESS", 2): 56, ("FAILED", 3): 4}
     assert sizes("fetch/v2_good_tasks_id", v2, fetch_v2) == {("SUCCESS", 2): 60}
+
+
+def test_a_moved_flow_needs_a_trigger_and_the_others_must_not_have_one():
+    plain = "id: a\nnamespace: b\ntasks:\n  - id: t\n    type: io.kestra.plugin.core.log.Log\n    message: hi\n"
+    scheduled = plain + "triggers:\n  - id: s\n    type: io.kestra.plugin.core.trigger.Schedule\n    cron: '0 0 * * *'\n"
+    assert k1.selected(plain) and not k1.selected(scheduled)
+    assert k1.selected(scheduled, moved=True) and not k1.selected(plain, moved=True)
