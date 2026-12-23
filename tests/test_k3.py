@@ -354,3 +354,52 @@ def test_no_hand_written_control_reads_a_leading_zero_as_octal():
         for name in files:
             when = yaml.safe_load((ROOT / case / name).read_text(encoding="utf-8"))["triggers"][0]["when"]
             assert "number('INT')" not in when or "date('1HHmmss'" in when, f"{case}/{name}"
+
+
+def test_the_committed_evidence_run_supports_the_k3_claim():
+    # Counted from the raw records, not through report() or compare.py, so the claim does not rest on them alone.
+    run = pathlib.Path(__file__).parents[1] / "results" / "2026-12-23_run51326006321" / "k3"
+    v1, v2 = (json.loads((run / f"{name}.json").read_text(encoding="utf-8")) for name in ("v1", "v2"))
+    assert all(len(records) == 2 for records in [*v1.values(), *v2.values()])
+    assert not any("error" in r for data in (v1, v2) for records in data.values() for r in records)
+
+    def dates(data, key):
+        first, second = (r["dates"] for r in data[key])
+        assert first == second and len(first) == len(set(first))
+        return set(first)
+
+    for name, n in (("daily", 62), ("hourly", 168), ("every_5_minutes", 96)):
+        assert len(dates(v1, f"control_{name}/v1")) == n and len(dates(v2, f"control_{name}/v2_good")) == n
+
+    cases = {key.split("/")[0] for key in v1 if not key.startswith("control_")}
+    old = {case: dates(v1, f"{case}/v1") for case in cases}
+    new = {case: dates(v2, f"{case}/v2_observed_kestra_migrate") for case in cases}
+    between = {"schedule_condition_timebetween", "sanity_schedule_condition_timebetween"}
+    assert len(cases) == 26 and {c for c in cases if old[c] != new[c]} == between | {"schedule_workdays_not"}
+    assert len({c.removeprefix("sanity_") for c in cases}) == 17
+    assert {c for c in cases if not old[c]} == {"schedule_condition_datetimebetween",
+                                                "sanity_schedule_condition_datetimebetween"}
+
+    for case in between:
+        assert (len(old[case]), len(new[case])) == (56, 63) and old[case] < new[case]
+        assert {d[11:] for d in new[case] - old[case]} == {"06:00"}  # 08:00 at +02:00
+    assert dates(v2, "schedule_condition_timebetween/v2_good_exclusive") == old["schedule_condition_timebetween"]
+    workdays = "schedule_workdays_not"
+    assert (len(old[workdays]), len(new[workdays])) == (43, 62) and old[workdays] < new[workdays]
+    assert dates(v2, f"{workdays}/v2_good_not") == old[workdays]
+
+    # Same dates is not the same effect: three more flows render `trigger.date` differently.
+    def effects(data, key):
+        first, second = (r["effects"] for r in data[key])
+        assert first == second
+        return first
+
+    changed = {c for c in cases if effects(v1, f"{c}/v1") != effects(v2, f"{c}/v2_observed_kestra_migrate")}
+    monday = {"every_monday", "sanity_every_monday"}
+    assert changed == between | monday | {workdays, "taxi_trip_data"}
+    for case in monday:
+        assert [e.replace(".000000+", "+") for e in effects(v2, f"{case}/v2_observed_kestra_migrate")] == effects(
+            v1, f"{case}/v1")
+    assert "yellow_tripdata_2025-12.parquet" in effects(v1, "taxi_trip_data/v1")[0]
+    assert "yellow_tripdata_2025-12-01T08:00:00.000000-05:00.parquet" in effects(
+        v2, "taxi_trip_data/v2_observed_kestra_migrate")[0]
