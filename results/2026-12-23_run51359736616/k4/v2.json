@@ -1,0 +1,2416 @@
+{
+  "control/v2_good": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-control-v2-good-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "4AG3azRnkNN7zPRIfrfVr4",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-0",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "4AG3azRnkNN7zPRIfrfVr4"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:48:32.718180178Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:48:32.718180178Z"
+            }
+          },
+          "executions": {
+            "4AG3azRnkNN7zPRIfrfVr4": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "4AG3azRnkNN7zPRIfrfVr4",
+              "authorization": "",
+              "at": 1798037313.1650321
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "5YjTDZtu2LBdM8NNm50LWy",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-0",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "other"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "5YjTDZtu2LBdM8NNm50LWy"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:48:34.481378206Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:48:34.481378206Z"
+            }
+          },
+          "executions": {
+            "5YjTDZtu2LBdM8NNm50LWy": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "5YjTDZtu2LBdM8NNm50LWy",
+              "authorization": "",
+              "at": 1798037314.619712
+            }
+          ]
+        },
+        {
+          "call": "key missing",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "5yNMe3EhQc6rgwtR01yyHL",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-0",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {},
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "2"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "5yNMe3EhQc6rgwtR01yyHL"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:48:36.084637383Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:48:36.084637383Z"
+            }
+          },
+          "executions": {
+            "5yNMe3EhQc6rgwtR01yyHL": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "5yNMe3EhQc6rgwtR01yyHL",
+              "authorization": "",
+              "at": 1798037316.1947045
+            }
+          ]
+        },
+        {
+          "call": "no body",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "J2z3gX6q1Vw7iQ9MF6gST",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-0",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "0"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "J2z3gX6q1Vw7iQ9MF6gST"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:48:37.694597068Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:48:37.694597068Z"
+            }
+          },
+          "executions": {
+            "J2z3gX6q1Vw7iQ9MF6gST": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "J2z3gX6q1Vw7iQ9MF6gST",
+              "authorization": "",
+              "at": 1798037317.8556874
+            }
+          ]
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-control-v2-good-0/wrongkmgymcontrol"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 1 started SUCCESS sent kmgym_end reached",
+        "key missing: 1 started SUCCESS sent kmgym_end reached",
+        "no body: 1 started SUCCESS sent kmgym_end reached",
+        "wrong key: 0 started"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-control-v2-good-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "6yaUy0ooWu7JcmdvTFjtRz",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-1",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "6yaUy0ooWu7JcmdvTFjtRz"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:48:50.624187416Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:48:50.624187416Z"
+            }
+          },
+          "executions": {
+            "6yaUy0ooWu7JcmdvTFjtRz": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "6yaUy0ooWu7JcmdvTFjtRz",
+              "authorization": "",
+              "at": 1798037330.834799
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "nO4teByIDAgs4tbBjqh7W",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-1",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "other"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "nO4teByIDAgs4tbBjqh7W"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:48:52.268775684Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:48:52.268775684Z"
+            }
+          },
+          "executions": {
+            "nO4teByIDAgs4tbBjqh7W": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "nO4teByIDAgs4tbBjqh7W",
+              "authorization": "",
+              "at": 1798037332.3905244
+            }
+          ]
+        },
+        {
+          "call": "key missing",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "IKYi07Y1StoMwdInPiHpw",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-1",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {},
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "2"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "IKYi07Y1StoMwdInPiHpw"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:48:53.835196830Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:48:53.835196830Z"
+            }
+          },
+          "executions": {
+            "IKYi07Y1StoMwdInPiHpw": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "IKYi07Y1StoMwdInPiHpw",
+              "authorization": "",
+              "at": 1798037333.951783
+            }
+          ]
+        },
+        {
+          "call": "no body",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "79ttNwRAylVHojGWIxVtoF",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-1",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "0"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "79ttNwRAylVHojGWIxVtoF"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:48:55.425836313Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:48:55.425836313Z"
+            }
+          },
+          "executions": {
+            "79ttNwRAylVHojGWIxVtoF": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "79ttNwRAylVHojGWIxVtoF",
+              "authorization": "",
+              "at": 1798037335.5460434
+            }
+          ]
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-control-v2-good-1/wrongkmgymcontrol"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 1 started SUCCESS sent kmgym_end reached",
+        "key missing: 1 started SUCCESS sent kmgym_end reached",
+        "no body: 1 started SUCCESS sent kmgym_end reached",
+        "wrong key: 0 started"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-control-v2-good-2",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "7lSoDJPckfAQYkG7gmu6qk",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-2",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "7lSoDJPckfAQYkG7gmu6qk"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:08.254389007Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:08.254389007Z"
+            }
+          },
+          "executions": {
+            "7lSoDJPckfAQYkG7gmu6qk": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "7lSoDJPckfAQYkG7gmu6qk",
+              "authorization": "",
+              "at": 1798037348.4508517
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "58AeJfSOri9u8hdLgSi9R4",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-2",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "other"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "58AeJfSOri9u8hdLgSi9R4"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:09.918262012Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:09.918262012Z"
+            }
+          },
+          "executions": {
+            "58AeJfSOri9u8hdLgSi9R4": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "58AeJfSOri9u8hdLgSi9R4",
+              "authorization": "",
+              "at": 1798037350.0126019
+            }
+          ]
+        },
+        {
+          "call": "key missing",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "4Uf4XFKpq4u3Mx2vFHNoHj",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-2",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {},
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "2"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "4Uf4XFKpq4u3Mx2vFHNoHj"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:11.474741864Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:11.474741864Z"
+            }
+          },
+          "executions": {
+            "4Uf4XFKpq4u3Mx2vFHNoHj": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "4Uf4XFKpq4u3Mx2vFHNoHj",
+              "authorization": "",
+              "at": 1798037351.5510628
+            }
+          ]
+        },
+        {
+          "call": "no body",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "ukBzUFDrQD2pVYlBuk6aq",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-2",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "0"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "ukBzUFDrQD2pVYlBuk6aq"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:13.037549622Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:13.037549622Z"
+            }
+          },
+          "executions": {
+            "ukBzUFDrQD2pVYlBuk6aq": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "ukBzUFDrQD2pVYlBuk6aq",
+              "authorization": "",
+              "at": 1798037353.1411266
+            }
+          ]
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-control-v2-good-2/wrongkmgymcontrol"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 1 started SUCCESS sent kmgym_end reached",
+        "key missing: 1 started SUCCESS sent kmgym_end reached",
+        "no body: 1 started SUCCESS sent kmgym_end reached",
+        "wrong key: 0 started"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-control-v2-good-3",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "1qcqZ6qHum9o7TTNZpIs6v",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-3",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "1qcqZ6qHum9o7TTNZpIs6v"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:25.787407208Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:25.787407208Z"
+            }
+          },
+          "executions": {
+            "1qcqZ6qHum9o7TTNZpIs6v": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "1qcqZ6qHum9o7TTNZpIs6v",
+              "authorization": "",
+              "at": 1798037365.9337864
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "2QCnUorMrdxsdww8voOBtL",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-3",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "other"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "2QCnUorMrdxsdww8voOBtL"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:27.381956405Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:27.381956405Z"
+            }
+          },
+          "executions": {
+            "2QCnUorMrdxsdww8voOBtL": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "2QCnUorMrdxsdww8voOBtL",
+              "authorization": "",
+              "at": 1798037367.5010142
+            }
+          ]
+        },
+        {
+          "call": "key missing",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "271F0tNpF6fD60tvLjTEbI",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-3",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {},
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "2"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "271F0tNpF6fD60tvLjTEbI"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:28.951146483Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:28.951146483Z"
+            }
+          },
+          "executions": {
+            "271F0tNpF6fD60tvLjTEbI": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "271F0tNpF6fD60tvLjTEbI",
+              "authorization": "",
+              "at": 1798037369.0393872
+            }
+          ]
+        },
+        {
+          "call": "no body",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "3fxUgWgnpYw4l3gsWCmLPM",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-3",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "0"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "3fxUgWgnpYw4l3gsWCmLPM"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:30.511296641Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:30.511296641Z"
+            }
+          },
+          "executions": {
+            "3fxUgWgnpYw4l3gsWCmLPM": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "3fxUgWgnpYw4l3gsWCmLPM",
+              "authorization": "",
+              "at": 1798037370.6068525
+            }
+          ]
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-control-v2-good-3/wrongkmgymcontrol"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 1 started SUCCESS sent kmgym_end reached",
+        "key missing: 1 started SUCCESS sent kmgym_end reached",
+        "no body: 1 started SUCCESS sent kmgym_end reached",
+        "wrong key: 0 started"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-control-v2-good-4",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "5QFuVUU91BBtBcEgPTUW2k",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-4",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "5QFuVUU91BBtBcEgPTUW2k"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:43.269762388Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:43.269762388Z"
+            }
+          },
+          "executions": {
+            "5QFuVUU91BBtBcEgPTUW2k": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "5QFuVUU91BBtBcEgPTUW2k",
+              "authorization": "",
+              "at": 1798037383.4092615
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "7Q5676W5vFg70WfGPBqvrx",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-4",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "other"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "7Q5676W5vFg70WfGPBqvrx"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:44.920643065Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:44.920643065Z"
+            }
+          },
+          "executions": {
+            "7Q5676W5vFg70WfGPBqvrx": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "7Q5676W5vFg70WfGPBqvrx",
+              "authorization": "",
+              "at": 1798037385.0382218
+            }
+          ]
+        },
+        {
+          "call": "key missing",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "ZRrZvTEQwoVRhW5XQvIg8",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-4",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {},
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "2"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "ZRrZvTEQwoVRhW5XQvIg8"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:46.506495132Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:46.506495132Z"
+            }
+          },
+          "executions": {
+            "ZRrZvTEQwoVRhW5XQvIg8": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "ZRrZvTEQwoVRhW5XQvIg8",
+              "authorization": "",
+              "at": 1798037386.6286066
+            }
+          ]
+        },
+        {
+          "call": "no body",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "61UxYuNK3pBWuNNQVMtZXw",
+            "namespace": "company.team",
+            "flowId": "k4-control-v2-good-4",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "0"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "61UxYuNK3pBWuNNQVMtZXw"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:49:48.081241350Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:49:48.081241350Z"
+            }
+          },
+          "executions": {
+            "61UxYuNK3pBWuNNQVMtZXw": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "61UxYuNK3pBWuNNQVMtZXw",
+              "authorization": "",
+              "at": 1798037388.162764
+            }
+          ]
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-control-v2-good-4/wrongkmgymcontrol"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 1 started SUCCESS sent kmgym_end reached",
+        "key missing: 1 started SUCCESS sent kmgym_end reached",
+        "no body: 1 started SUCCESS sent kmgym_end reached",
+        "wrong key: 0 started"
+      ]
+    }
+  ],
+  "webhook_expression_condition/v2_observed_kestra_migrate": [
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-webhook-expression-condition-v2-observed-kestra-migrate-0",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "3t0KiIGaS8EpaLjKEothsI",
+            "namespace": "company.team",
+            "flowId": "k4-webhook-expression-condition-v2-observed-kestra-migrate-0",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "3t0KiIGaS8EpaLjKEothsI"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:50:00.809168709Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:50:00.809168709Z"
+            }
+          },
+          "executions": {
+            "3t0KiIGaS8EpaLjKEothsI": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "3t0KiIGaS8EpaLjKEothsI",
+              "authorization": "",
+              "at": 1798037401.0163174
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "key missing",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "no body",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-webhook-expression-condition-v2-observed-kestra-migrate-0/wrong4wjtkzwVGBM9yKnjm3yv8r"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 0 started",
+        "key missing: 0 started",
+        "no body: 0 started",
+        "wrong key: 0 started"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-webhook-expression-condition-v2-observed-kestra-migrate-1",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "4IVR0wCbkxRoWpGbioI0Si",
+            "namespace": "company.team",
+            "flowId": "k4-webhook-expression-condition-v2-observed-kestra-migrate-1",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "4IVR0wCbkxRoWpGbioI0Si"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:50:46.927534086Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:50:46.927534086Z"
+            }
+          },
+          "executions": {
+            "4IVR0wCbkxRoWpGbioI0Si": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "4IVR0wCbkxRoWpGbioI0Si",
+              "authorization": "",
+              "at": 1798037447.3788748
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "key missing",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "no body",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-webhook-expression-condition-v2-observed-kestra-migrate-1/wrong4wjtkzwVGBM9yKnjm3yv8r"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 0 started",
+        "key missing: 0 started",
+        "no body: 0 started",
+        "wrong key: 0 started"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-webhook-expression-condition-v2-observed-kestra-migrate-2",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "1rZ6geQqTYqEmCIkmB8j3m",
+            "namespace": "company.team",
+            "flowId": "k4-webhook-expression-condition-v2-observed-kestra-migrate-2",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "1rZ6geQqTYqEmCIkmB8j3m"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:51:32.870208951Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:51:32.870208951Z"
+            }
+          },
+          "executions": {
+            "1rZ6geQqTYqEmCIkmB8j3m": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "1rZ6geQqTYqEmCIkmB8j3m",
+              "authorization": "",
+              "at": 1798037493.2642615
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "key missing",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "no body",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-webhook-expression-condition-v2-observed-kestra-migrate-2/wrong4wjtkzwVGBM9yKnjm3yv8r"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 0 started",
+        "key missing: 0 started",
+        "no body: 0 started",
+        "wrong key: 0 started"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-webhook-expression-condition-v2-observed-kestra-migrate-3",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "4cgYqjwzzynzlOr55iI9OJ",
+            "namespace": "company.team",
+            "flowId": "k4-webhook-expression-condition-v2-observed-kestra-migrate-3",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "4cgYqjwzzynzlOr55iI9OJ"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:52:19.201069086Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:52:19.201069086Z"
+            }
+          },
+          "executions": {
+            "4cgYqjwzzynzlOr55iI9OJ": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "4cgYqjwzzynzlOr55iI9OJ",
+              "authorization": "",
+              "at": 1798037539.661803
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "key missing",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "no body",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-webhook-expression-condition-v2-observed-kestra-migrate-3/wrong4wjtkzwVGBM9yKnjm3yv8r"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 0 started",
+        "key missing: 0 started",
+        "no body: 0 started",
+        "wrong key: 0 started"
+      ]
+    },
+    {
+      "validate": [
+        200,
+        [
+          {
+            "index": 0,
+            "namespace": "company.team",
+            "flow": "k4-webhook-expression-condition-v2-observed-kestra-migrate-4",
+            "outdated": false,
+            "deprecationPaths": [],
+            "warnings": [],
+            "infos": [],
+            "errors": [],
+            "constraints": ""
+          }
+        ]
+      ],
+      "save_status": 200,
+      "calls": [
+        {
+          "call": "match",
+          "status": 200,
+          "reply": {
+            "tenantId": "main",
+            "id": "4KlDZkX6d6rqRwjmlelAjR",
+            "namespace": "company.team",
+            "flowId": "k4-webhook-expression-condition-v2-observed-kestra-migrate-4",
+            "flowRevision": 1,
+            "trigger": {
+              "id": "webhook",
+              "type": "io.kestra.plugin.core.trigger.Webhook",
+              "variables": {
+                "body": {
+                  "hello": "world"
+                },
+                "headers": {
+                  "Accept-Encoding": [
+                    "identity"
+                  ],
+                  "Authorization": [
+                    "Basic YWRtaW5Aa2VzdHJhLmlvOkFkbWluMTIzNCE="
+                  ],
+                  "Connection": [
+                    "close"
+                  ],
+                  "Content-Length": [
+                    "17"
+                  ],
+                  "Content-Type": [
+                    "application/json"
+                  ],
+                  "Host": [
+                    "localhost:8080"
+                  ],
+                  "User-Agent": [
+                    "Python-urllib/3.14"
+                  ]
+                },
+                "parameters": {}
+              }
+            },
+            "labels": [
+              {
+                "key": "system.from",
+                "value": "trigger"
+              },
+              {
+                "key": "system.correlationId",
+                "value": "4KlDZkX6d6rqRwjmlelAjR"
+              }
+            ],
+            "state": {
+              "current": "CREATED",
+              "histories": [
+                {
+                  "state": "CREATED",
+                  "date": "2026-12-23T14:53:05.475386382Z"
+                }
+              ],
+              "startDate": "2026-12-23T14:53:05.475386382Z"
+            }
+          },
+          "executions": {
+            "4KlDZkX6d6rqRwjmlelAjR": "SUCCESS"
+          },
+          "sent": [
+            {
+              "method": "POST",
+              "m": "kmgym_end",
+              "body": "reached",
+              "execution": "4KlDZkX6d6rqRwjmlelAjR",
+              "authorization": "",
+              "at": 1798037585.8183522
+            }
+          ]
+        },
+        {
+          "call": "other value",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "key missing",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "no body",
+          "status": 204,
+          "reply": "",
+          "executions": {},
+          "sent": []
+        },
+        {
+          "call": "wrong key",
+          "status": 404,
+          "reply": {
+            "type": "https://kestra.io/docs/api-reference/problems/not-found",
+            "title": "Resource not found",
+            "status": 404,
+            "detail": "Webhook not found",
+            "instance": "/api/v1/main/executions/webhook/company.team/k4-webhook-expression-condition-v2-observed-kestra-migrate-4/wrong4wjtkzwVGBM9yKnjm3yv8r"
+          },
+          "executions": {},
+          "sent": []
+        }
+      ],
+      "outcome": "SUCCESS",
+      "effects": [
+        "match: 1 started SUCCESS sent kmgym_end reached",
+        "other value: 0 started",
+        "key missing: 0 started",
+        "no body: 0 started",
+        "wrong key: 0 started"
+      ]
+    }
+  ]
+}
