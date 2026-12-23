@@ -265,31 +265,63 @@ def test_a_harness_fault_is_an_error_and_never_a_result(run, fault, message):
         compare.compare_runs({"a/v1": [record]}, {"a/v2_good": [record]})
 
 
-def test_every_flow_runs_even_when_there_are_more_than_fit_at_once(monkeypatch):
-    active, most = set(), []
+class Steps:
+    """Stands in for Backfill and writes down the order of the calls."""
 
-    class Fake:
-        def __init__(self, source, flow_id, major):
-            self.flow_id, self.polls, self.record = flow_id, 0, None
+    def __init__(self, source, flow_id, major):
+        self.flow_id, self.polls, self.record, self.looks = flow_id, 0, {"id": flow_id}, 0
 
-        def start(self):
-            active.add(self.flow_id)
-            most.append(len(active))
+    def start(self):
+        self.log.append(("save", self.flow_id))
 
-        def poll(self):
-            self.polls += 1
-            if self.polls == 3:
-                active.discard(self.flow_id)
-                self.record = {"id": self.flow_id}
-                return True
-            return False
+    def registered(self):
+        self.looks += 1
+        return self.looks > int(self.flow_id[1:])  # f0 is registered at once, f3 on the fourth look
 
-    monkeypatch.setattr(k3, "Backfill", Fake)
-    monkeypatch.setattr(k3, "time", types.SimpleNamespace(sleep=lambda s: None))
-    units = [(f"c{n // 2}/v1", V1, f"f{n}") for n in range(40)]
-    results = k3.run_flows(units, "v1")
-    assert {r["id"] for records in results.values() for r in records} == {f"f{n}" for n in range(40)}
-    assert max(most) == k3.AT_ONCE
+    def poll(self):
+        self.log.append(("poll", self.flow_id))
+        self.polls += 1
+        return self.polls > int(self.flow_id[1:])
+
+    def finish(self):
+        self.log.append(("delete", self.flow_id))
+
+
+@pytest.mark.parametrize("major", ["v1", "v2"])
+def test_all_flows_are_registered_before_the_first_backfill_and_1_3_deletes_last(monkeypatch, major):
+    Steps.log, clock = [], FakeKestra(dates=[])
+    monkeypatch.setattr(k3, "Backfill", Steps)
+    monkeypatch.setattr(k3, "time", types.SimpleNamespace(time=clock.time, sleep=lambda s: setattr(clock, "now", clock.now + s)))
+    results = k3.run_flows([(f"c{n // 2}/x", V1, f"f{n}") for n in range(4)], major)
+    assert results == {"c0/x": [{"id": "f0"}, {"id": "f1"}], "c1/x": [{"id": "f2"}, {"id": "f3"}]}
+    steps = [step for step, _ in Steps.log]
+    assert steps[:5] == ["save"] * 4 + ["poll"] and clock.now >= NOW + 3
+    assert [f for step, f in Steps.log if step == "delete"] == ["f0", "f1", "f2", "f3"]
+    # A flow deleted while others run took the 1.3.52 server down. On 2.1.1 it must go at once (kestra#22366).
+    assert (steps[-4:] == ["delete"] * 4) == (major == "v1")
+
+
+def test_more_flows_than_one_server_can_take_are_refused():
+    with pytest.raises(ValueError, match="more shards"):
+        k3.run_flows([(f"c{n}/v1", V1, f"f{n}") for n in range(k3.AT_ONCE + 1)], "v1")
+
+
+def test_the_ci_shards_cover_every_variant_once_and_fit_on_a_server():
+    jobs = yaml.safe_load((ROOT.parents[1] / ".github/workflows/k3.yml").read_text(encoding="utf-8"))["jobs"]
+    indexes = jobs["run"]["strategy"]["matrix"]["index"]
+    for major in ("v1", "v2"):
+        parts = [k3.units(ROOT, major, 2, f"{i}/{len(indexes)}") for i in indexes]
+        assert all(0 < len(part) <= k3.AT_ONCE for part in parts)
+        ids = [flow_id for part in parts for _, _, flow_id in part]
+        assert len(ids) == len(set(ids)) == 2 * len(probe.k2_units(ROOT, major))
+        # `merge` wants both repeats of a variant in one file.
+        assert sum(len({name for name, _, _ in part}) for part in parts) == len(probe.k2_units(ROOT, major))
+
+
+def test_the_report_survives_a_case_without_records():
+    rows = k3.report({"a/v1": [], "a/v2_observed_kestra_migrate": [_record(["2025-12-01 08:00"])]},
+                     {"a.yaml": k3.Case("a", 1, 1)})
+    assert "| a | v1 | 1 |  | **no** |" in rows[2]
 
 
 def _record(dates, **kw):

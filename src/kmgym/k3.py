@@ -25,7 +25,7 @@ ROOT = "corpus/k3"
 SCHEDULE = "io.kestra.plugin.core.trigger.Schedule"
 OBSERVED = "v2_observed_kestra_migrate"
 MINUTE = "%Y-%m-%d %H:%M"
-AT_ONCE = 12  # backfills running side by side
+AT_ONCE = 8  # flows on one server; with 12, 1.3.52 needed 8 s per tick instead of 1 (Amendment 11)
 QUIET_S = 20  # no new date for this long after the backfill ended
 BEGIN_S = 90
 DEADLINE_S = 900  # the longest window takes about 170 s at one tick per second
@@ -242,7 +242,7 @@ def _executions(namespace, flow_id):
 
 
 class Backfill:
-    """One saved flow and its backfill. `poll` returns True once `record` is final."""
+    """One saved flow and its backfill. `poll` returns True once it is over, `finish` then completes `record`."""
 
     def __init__(self, source, flow_id, major):
         self.source, self.flow_id, self.major = probe.with_id(source, flow_id), flow_id, major
@@ -250,7 +250,7 @@ class Backfill:
         self.trigger = _trigger_of(self.source)
         self.window = WINDOWS[window_of(self.trigger["cron"])]
         self.record = {}
-        self.saved = self.requested = self.seen = False
+        self.saved = self.requested = self.seen = self.over = False
         self.count, self.ended = 0, None
         self.saved_at = self.quiet_since = time.time()
 
@@ -264,20 +264,36 @@ class Backfill:
         else:
             self.saved, self.saved_at = True, time.time()
 
-    def poll(self):
-        if not self.saved:
-            return True
+    def registered(self):
         try:
-            if not self._finished():
-                return False
-            self._delete()
+            return not self.saved or self._state() is not None
+        except (probe.HarnessError, OSError):
+            return False  # `poll` reports it if it lasts
+
+    def poll(self):
+        if self.saved and not self.over:
+            try:
+                self.over = self._finished()
+            except (probe.HarnessError, OSError) as error:
+                self._failed(error)
+                self.over = True
+        return self.over or not self.saved
+
+    def finish(self):
+        if not self.saved:
+            return
+        self._delete()
+        if "error" in self.record:
+            return
+        try:
             if "delete_failed" in self.record:
                 raise probe.HarnessError(f"flow was not deleted: {self.record['delete_failed']}")
             self._collect()
         except (probe.HarnessError, OSError) as error:
-            self.record.update(outcome="ERROR", effects=[], error=str(error) or repr(error))
-            self._delete()
-        return True
+            self._failed(error)
+
+    def _failed(self, error):
+        self.record.update(outcome="ERROR", effects=[], error=str(error) or repr(error))
 
     def _delete(self):
         if self.saved:
@@ -385,35 +401,54 @@ class Backfill:
 
 
 def run_flows(units, major, save=lambda results: None):
-    """units: (case/variant, source, flow id). Runs AT_ONCE backfills side by side."""
-    waiting, active = collections.deque(units), []
+    """units: (case/variant, source, flow id). All flows are saved and registered before the first backfill starts."""
+    if len(units) > AT_ONCE:
+        raise ValueError(f"{len(units)} flows on one server, at most {AT_ONCE}: use more shards")
     results = {name: [] for name, _, _ in units}
-    while waiting or active:
-        while waiting and len(active) < AT_ONCE:
-            name, source, flow_id = waiting.popleft()
-            backfill = Backfill(source, flow_id, major)
-            backfill.start()
-            active.append((name, backfill))
-        for name, backfill in list(active):
-            if backfill.poll():
-                active.remove((name, backfill))
-                results[name].append(backfill.record)
-                shown = {k: backfill.record.get(k) for k in ("save_status", "outcome", "executions", "error")}
-                print(name, len(backfill.record.get("dates", [])), json.dumps(shown)[:1000], flush=True)
-                save(results)
+    active = [(name, Backfill(source, flow_id, major)) for name, source, flow_id in units]
+    for _, backfill in active:
+        backfill.start()
+    deadline = time.time() + BEGIN_S
+    while not all([b.registered() for _, b in active]) and time.time() < deadline:
         time.sleep(1)
+
+    def finish(name, backfill):
+        backfill.finish()
+        results[name].append(backfill.record)
+        shown = {k: backfill.record.get(k) for k in ("save_status", "outcome", "executions", "error")}
+        print(name, len(backfill.record.get("dates", [])), json.dumps(shown)[:1000], flush=True)
+        save(results)
+
+    # 1.3.52 can shut down when a flow is deleted while others run, so there it waits until all are over.
+    # 2.1.1 deletes at once: a backfill with a `when` runs on past its end (kestra#22366).
+    over = []
+    while active:
+        for item in list(active):
+            if item[1].poll():
+                active.remove(item)
+                if major == "v1":
+                    over.append(item)
+                else:
+                    finish(*item)
+        time.sleep(1)
+    for item in over:
+        finish(*item)
     return results
 
 
-def run_all(root, major, repeats, out):
-    units = []
+def units(root, major, repeats, spec="1/1"):
+    """The flows of one shard. Both repeats of a variant stay together; the long windows are spread out."""
+    found = []
     for case, variant in probe.k2_units(root, major):
         source = (pathlib.Path(root) / case / f"{variant}.yaml").read_text(encoding="utf-8")
-        flow_id = f"k3-{case}-{variant}".replace("_", "-")
-        units += [(f"{case}/{variant}", source, f"{flow_id}-{n}") for n in range(repeats)]
-    # The long windows first, so they do not run alone at the end.
-    units.sort(key=lambda unit: -len(ticks(window_of(_trigger_of(unit[1])["cron"]))))
-    run_flows(units, major, lambda results: pathlib.Path(out).write_text(json.dumps(results, indent=1), encoding="utf-8"))
+        found.append((f"{case}/{variant}", source, f"k3-{case}-{variant}".replace("_", "-")))
+    found.sort(key=lambda unit: -len(ticks(window_of(_trigger_of(unit[1])["cron"]))))
+    return [(name, source, f"{flow_id}-{n}") for name, source, flow_id in probe.shard(found, spec) for n in range(repeats)]
+
+
+def run_all(root, major, repeats, out, spec="1/1"):
+    run_flows(units(root, major, repeats, spec), major,
+              lambda results: pathlib.Path(out).write_text(json.dumps(results, indent=1), encoding="utf-8"))
 
 
 def gate(results):
@@ -438,7 +473,7 @@ def report(results, cases=CASES, controls=CONTROLS):
         return f" {len(dates)}: {', '.join(sorted(dates)[:3])}{', ...' if len(dates) > 3 else ''} |" if dates else " |"
 
     for case in sorted(cases.values()):
-        reference = set(results.get(f"{case.name}/v1", [{}])[0].get("dates", []))
+        reference = set((results.get(f"{case.name}/v1") or [{}])[0].get("dates", []))
         predicted = {"v1": case.v1, OBSERVED: case.v2}
         predicted.update({f.removesuffix(".yaml"): n for f, n in controls.get(case.name, {}).items()})
         for variant, expected in predicted.items():
@@ -462,6 +497,7 @@ def main(argv=None):
     r.add_argument("--major", choices=["v1", "v2"], required=True)
     r.add_argument("--out", required=True)
     r.add_argument("--repeats", type=int, default=2)
+    r.add_argument("--shard", default="1/1")
     m = commands.add_parser("merge")
     m.add_argument("files", nargs="+")
     m.add_argument("--repeats", type=int, default=2)
@@ -473,7 +509,7 @@ def main(argv=None):
                          daemon=True).start()
         probe.wait_ready()
         probe.wait_executor()
-        run_all(ROOT, args.major, args.repeats, args.out)
+        run_all(ROOT, args.major, args.repeats, args.out, args.shard)
     else:
         v1, v2, problems = k2.merge(args.files, ROOT, args.repeats)
         for name, data in (("v1.json", v1), ("v2.json", v2)):

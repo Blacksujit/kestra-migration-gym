@@ -66,9 +66,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { major: v1, image: "kestra/kestra:v1.3.52" }
-          - { major: v2, image: "kestra/kestra:v2.1.1" }
+        # One server per shard, at most k3.AT_ONCE flows on each. A test checks that the shards cover every case.
+        major: [v1, v2]
+        index: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - name: Start Kestra
@@ -79,19 +79,19 @@ jobs:
               basic-auth:
                 username: admin@kestra.io
                 password: Admin1234!
-          ' ${{ matrix.image }} server local
+          ' ${{ matrix.major == 'v1' && 'kestra/kestra:v1.3.52' || 'kestra/kestra:v2.1.1' }} server local
       - run: pip install -e .
-      - run: python -m kmgym.k3 run --major ${{ matrix.major }} --out k3-${{ matrix.major }}.json --repeats 2
+      - run: python -m kmgym.k3 run --major ${{ matrix.major }} --shard ${{ matrix.index }}/8 --out k3-${{ matrix.major }}-${{ matrix.index }}.json --repeats 2
       - if: always()
         run: |
-          docker logs kestra > "kestra-k3-${{ matrix.major }}.log" 2>&1
-          tail -50 "kestra-k3-${{ matrix.major }}.log"
+          docker logs kestra > "kestra-k3-${{ matrix.major }}-${{ matrix.index }}.log" 2>&1
+          tail -50 "kestra-k3-${{ matrix.major }}-${{ matrix.index }}.log"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "k3-result-${{ matrix.major }}", path: "k3-${{ matrix.major }}.json" }
+        with: { name: "k3-result-${{ matrix.major }}-${{ matrix.index }}", path: "k3-${{ matrix.major }}-${{ matrix.index }}.json" }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "kestra-log-k3-${{ matrix.major }}", path: "kestra-k3-${{ matrix.major }}.log" }
+        with: { name: "kestra-log-k3-${{ matrix.major }}-${{ matrix.index }}", path: "kestra-k3-${{ matrix.major }}-${{ matrix.index }}.log" }
   compare:
     needs: [build, run]
     if: ${{ !cancelled() && needs.build.result == 'success' }}
