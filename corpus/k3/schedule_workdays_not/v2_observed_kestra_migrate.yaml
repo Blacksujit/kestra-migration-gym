@@ -1,0 +1,16 @@
+id: schedule_workdays_not
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=hello&f={{ flow.id }}&x={{ execution.id }}"
+    contentType: text/plain
+    body: "{{ trigger.date | date('yyyy-MM-dd HH:mm', timeZone='UTC') }} This will execute only on workdays (not weekend, not public holiday)!"
+
+triggers:
+  - id: schedule
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 11 * * *"
+    when: "{{ not ((isPublicHoliday(trigger.date, 'FR')) and (isWeekend(trigger.date))) }}"

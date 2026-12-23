@@ -1,0 +1,14 @@
+id: schedule-condition-timebetween
+namespace: sanitychecks
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=hello&f={{ flow.id }}&x={{ execution.id }}"
+    contentType: text/plain
+    body: "{{ trigger.date | date('yyyy-MM-dd HH:mm', timeZone='UTC') }} Demo for TimeBetween condition"
+triggers:
+  - id: schedule
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "@hourly"
+    when: "{{ hourOfDay(trigger.date | date(timeZone='+02:00')) >= 8 and hourOfDay(trigger.date | date(timeZone='+02:00')) < 17 }}"

@@ -1,0 +1,16 @@
+--- original/sanitychecks/blueprints/every-monday.yaml
++++ adapted/sanitychecks/blueprints/every-monday.yaml
+@@ -2,8 +2,11 @@
+ namespace: sanitychecks
+ tasks:
+   - id: log_trigger_or_execution_date
+-    type: io.kestra.plugin.core.log.Log
+-    message: "{{ trigger.date ?? execution.startDate }}"
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=log_trigger_or_execution_date&f={{ flow.id }}&x={{ execution.id }}"
++    contentType: text/plain
++    body: "{{ trigger.date | date('yyyy-MM-dd HH:mm', timeZone='UTC') }} {{ trigger.date ?? execution.startDate }}"
+ triggers:
+   - id: first_monday_of_the_month
+     type: io.kestra.plugin.core.trigger.Schedule

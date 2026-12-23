@@ -1,0 +1,18 @@
+id: schedule-condition-datetimebetween
+namespace: sanitychecks
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=hello&f={{ flow.id }}&x={{ execution.id }}"
+    contentType: text/plain
+    body: "{{ trigger.date | date('yyyy-MM-dd HH:mm', timeZone='UTC') }} Demo for DateTimeBetween condition"
+triggers:
+  - id: schedule
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 11 * * *"
+    conditions:
+      - type: io.kestra.plugin.core.condition.DateTimeBetween
+        date: "{{ trigger.date }}"
+        before: "2025-01-01T00:00:00Z"
+        after: "2025-12-31T23:59:59Z"

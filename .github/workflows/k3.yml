@@ -1,0 +1,120 @@
+name: k3
+# K3 of spec 04 (Amendment 11): the corpus flows with a Schedule trigger, backfilled on both versions. Runs only when K3 changes.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "corpus/k3/**"
+      - "src/kmgym/k1.py"
+      - "src/kmgym/k3.py"
+      - "src/kmgym/k2.py"
+      - "src/kmgym/probe.py"
+      - ".github/workflows/k3.yml"
+permissions:
+  contents: read
+concurrency:
+  group: k3-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    # Regenerates the cases from the tools and fails if they differ from the committed ones.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: kestra-io/kestra2-flow-migration
+          ref: afd42ea9e61aa228c7523e8e01ff6facade3b221
+          path: corpus-src
+      - name: Download kestra-migrate 2.6.14 and check its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download 2.6.14 -R kestra-io/kestra2-flow-migration -p kestra-migrate_2.6.14_linux_amd64 -O kestra-migrate
+          echo "d1799b94c3e849173661858c828b58b5b6b3a5895a8f5cfc5441bd67ea0e5783  kestra-migrate" | sha256sum -c -
+          chmod +x kestra-migrate
+      - run: pip install -e .
+      - name: Run the release once per input file
+        env:
+          KESTRA_MIGRATE_NO_UPDATE_CHECK: "1"
+        run: |
+          n=0
+          while IFS= read -r file; do
+            mkdir -p "work/$n/out"
+            printf '%s\n' "${file#corpus-src/input-flows/}" > "work/$n/path"
+            rc=0
+            ./kestra-migrate --out "work/$n/out" "$file" 2> "work/$n/stderr.log" > /dev/null || rc=$?
+            echo "exit=$rc" >> "work/$n/stderr.log"
+            ./kestra-migrate --check "$file" > "work/$n/check.log" 2>&1 || true
+            n=$((n + 1))
+          done < <(find corpus-src/input-flows -type f \( -name '*.yaml' -o -name '*.yml' \) | LC_ALL=C sort)
+          echo "ran $n files"
+          python -m kmgym.c11 pool --corpus corpus-src --work work --dest pool
+      - run: python -m kmgym.k3 build --pool pool
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: k3-cases, path: corpus/k3/ }
+      - name: Committed cases must match what the tools produced
+        run: |
+          git status --porcelain corpus/k3
+          test -z "$(git status --porcelain corpus/k3)"
+  run:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { major: v1, image: "kestra/kestra:v1.3.52" }
+          - { major: v2, image: "kestra/kestra:v2.1.1" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Kestra
+        run: |
+          docker run -d --name kestra --network host -e KESTRA_CONFIGURATION='
+          kestra:
+            server:
+              basic-auth:
+                username: admin@kestra.io
+                password: Admin1234!
+          ' ${{ matrix.image }} server local
+      - run: pip install -e .
+      - run: python -m kmgym.k3 run --major ${{ matrix.major }} --out k3-${{ matrix.major }}.json --repeats 2
+      - if: always()
+        run: |
+          docker logs kestra > "kestra-k3-${{ matrix.major }}.log" 2>&1
+          tail -50 "kestra-k3-${{ matrix.major }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "k3-result-${{ matrix.major }}", path: "k3-${{ matrix.major }}.json" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "kestra-log-k3-${{ matrix.major }}", path: "kestra-k3-${{ matrix.major }}.log" }
+  compare:
+    needs: [build, run]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "k3-result-*", merge-multiple: true }
+      - run: pip install -e .
+      - name: Merge the results and fail if one is missing or a control flow missed a tick
+        run: python -m kmgym.k3 merge k3-v*.json --repeats 2
+      - if: always()
+        run: |
+          set -o pipefail
+          python -m kmgym.compare v1.json v2.json | tee compare.md
+          cat report.md compare.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k3-merged
+          path: |
+            v1.json
+            v2.json
+            compare.md
+            report.md

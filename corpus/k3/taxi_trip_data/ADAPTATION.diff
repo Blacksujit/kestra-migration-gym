@@ -1,0 +1,16 @@
+--- original/sanitychecks/blueprints/taxi-trip-data.yaml
++++ adapted/sanitychecks/blueprints/taxi-trip-data.yaml
+@@ -2,8 +2,11 @@
+ namespace: sanitychecks
+ tasks:
+   - id: log
+-    type: io.kestra.plugin.core.log.Log
+-    message: running backfill for file https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{{ trigger.date ?? execution.startDate | date("yyyy-MM") }}.parquet
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=log&f={{ flow.id }}&x={{ execution.id }}"
++    contentType: text/plain
++    body: "{{ trigger.date | date('yyyy-MM-dd HH:mm', timeZone='UTC') }} running backfill for file https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{{ trigger.date ?? execution.startDate | date(\"yyyy-MM\") }}.parquet"
+ triggers:
+   - id: schedule
+     type: io.kestra.plugin.core.trigger.Schedule

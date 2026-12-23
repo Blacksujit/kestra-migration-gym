@@ -1,0 +1,16 @@
+--- original/example-blueprints/schedule-condition-timebetween.yaml
++++ adapted/example-blueprints/schedule-condition-timebetween.yaml
+@@ -3,8 +3,11 @@
+ 
+ tasks:
+   - id: hello
+-    type: io.kestra.plugin.core.log.Log
+-    message: Demo for TimeBetween condition 
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=hello&f={{ flow.id }}&x={{ execution.id }}"
++    contentType: text/plain
++    body: "{{ trigger.date | date('yyyy-MM-dd HH:mm', timeZone='UTC') }} Demo for TimeBetween condition"
+ 
+ triggers:
+   - id: schedule

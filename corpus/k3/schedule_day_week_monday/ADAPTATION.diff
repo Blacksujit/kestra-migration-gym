@@ -1,0 +1,16 @@
+--- original/original-condition-flows/schedule_day_week_monday.yaml
++++ adapted/original-condition-flows/schedule_day_week_monday.yaml
+@@ -3,8 +3,11 @@
+ 
+ tasks:
+   - id: hello
+-    type: io.kestra.plugin.core.log.Log
+-    message: This will execute only on Mondays!
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=hello&f={{ flow.id }}&x={{ execution.id }}"
++    contentType: text/plain
++    body: "{{ trigger.date | date('yyyy-MM-dd HH:mm', timeZone='UTC') }} This will execute only on Mondays!"
+ 
+ triggers:
+   - id: schedule
