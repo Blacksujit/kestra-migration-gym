@@ -28,7 +28,7 @@ MINUTE = "%Y-%m-%d %H:%M"
 AT_ONCE = 8  # flows on one server; with 12, 1.3.52 needed 8 s per tick instead of 1 (Amendment 11)
 QUIET_S = 20  # no new date for this long after the backfill ended
 BEGIN_S = 90
-DEADLINE_S = 900  # the longest window takes about 170 s at one tick per second
+DEADLINE_S = 1500  # 1.3.52 needs about 1150 s for both repeats of schedule_date_range (Amendment 11)
 EXECUTIONS_END_S = 60
 _GENERATED = {"v1.yaml", f"{OBSERVED}.yaml", "kestra_migrate.log", "ADAPTATION.diff", "source.txt"}
 
