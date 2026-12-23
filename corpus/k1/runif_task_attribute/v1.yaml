@@ -1,0 +1,26 @@
+id: runif-task-attribute
+namespace: sanitychecks
+inputs:
+  - id: run_everything
+    type: BOOLEAN
+    defaults: true
+tasks:
+  - id: step1
+    type: io.kestra.plugin.core.log.Log
+    message: "This will always run"
+  - id: step2
+    type: io.kestra.plugin.core.log.Log
+    runIf: "{{ inputs.run_everything }}"
+    message: "This will only run if set to true"
+  - id: kmgym_end
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
+    contentType: text/plain
+    body: reached
+triggers:
+  - id: schedule
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: 0 10 * * *
+    inputs:
+      run_everything: true

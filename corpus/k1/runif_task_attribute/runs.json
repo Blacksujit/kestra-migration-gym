@@ -1,0 +1,8 @@
+{
+  "true": {
+    "run_everything": "true"
+  },
+  "false": {
+    "run_everything": "false"
+  }
+}

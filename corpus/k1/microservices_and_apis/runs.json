@@ -1,0 +1,8 @@
+{
+  "up": {
+    "server_uri": "http://localhost:9000/health"
+  },
+  "unreachable": {
+    "server_uri": "http://localhost:9"
+  }
+}

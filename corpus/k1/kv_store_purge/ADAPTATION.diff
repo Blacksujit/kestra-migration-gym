@@ -1,0 +1,15 @@
+--- original/example-blueprints/kv-store-purge.yaml
++++ adapted/example-blueprints/kv-store-purge.yaml
+@@ -10,6 +10,12 @@
+       - system
+       - company
+     includeChildNamespaces: true # Whether to include sub-namespaces of the matched namespace(s).
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: "purged={{ outputs.purge_kv.size }} live={{ kv('kmgym_live') }}"
+     
+ triggers:
+   - id: daily_midnight_schedule

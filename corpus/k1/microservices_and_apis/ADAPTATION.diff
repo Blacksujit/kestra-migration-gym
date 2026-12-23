@@ -1,0 +1,28 @@
+--- original/sanitychecks/blueprints/microservices-and-apis.yaml
++++ adapted/sanitychecks/blueprints/microservices-and-apis.yaml
+@@ -4,10 +4,10 @@
+ inputs:
+   - id: server_uri
+     type: URI
+-    defaults: https://kestra.io
++    defaults: http://localhost:9000/health
+   - id: slack_webhook_uri
+     type: URI
+-    defaults: https://reqres.in/api/slack
++    defaults: http://localhost:9000/api/slack
+ tasks:
+   - id: http_status_check
+     type: io.kestra.plugin.core.flow.AllowFailure
+@@ -43,6 +43,12 @@
+             "channel": "#alerts",
+             "text": "The server {{ inputs.server_uri }} is unreachable!"
+           }
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached
+ triggers:
+   - id: daily
+     type: io.kestra.plugin.core.trigger.Schedule

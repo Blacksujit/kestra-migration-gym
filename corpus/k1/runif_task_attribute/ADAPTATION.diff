@@ -1,0 +1,15 @@
+--- original/sanitychecks/blueprints/runif-task-attribute.yaml
++++ adapted/sanitychecks/blueprints/runif-task-attribute.yaml
+@@ -12,6 +12,12 @@
+     type: io.kestra.plugin.core.log.Log
+     runIf: "{{ inputs.run_everything }}"
+     message: "This will only run if set to true"
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached
+ triggers:
+   - id: schedule
+     type: io.kestra.plugin.core.trigger.Schedule
