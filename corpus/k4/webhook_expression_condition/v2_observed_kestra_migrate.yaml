@@ -1,0 +1,19 @@
+id: webhook_expression_condition
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.log.Log
+    message: Webhook received with matching body!
+  - id: kmgym_end
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
+    contentType: text/plain
+    body: reached
+
+triggers:
+  - id: webhook
+    type: io.kestra.plugin.core.trigger.Webhook
+    key: 4wjtkzwVGBM9yKnjm3yv8r
+    when: "{{ trigger.body.hello == 'world' }}"

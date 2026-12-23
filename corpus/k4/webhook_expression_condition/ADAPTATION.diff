@@ -1,0 +1,15 @@
+--- original/original-condition-flows/webhook_expression_condition.yaml
++++ adapted/original-condition-flows/webhook_expression_condition.yaml
+@@ -5,6 +5,12 @@
+   - id: hello
+     type: io.kestra.plugin.core.log.Log
+     message: Webhook received with matching body!
++  - id: kmgym_end
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
++    contentType: text/plain
++    body: reached
+ 
+ triggers:
+   - id: webhook

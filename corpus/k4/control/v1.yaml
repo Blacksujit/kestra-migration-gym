@@ -1,0 +1,18 @@
+id: control
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.log.Log
+    message: every call
+  - id: kmgym_end
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=kmgym_end&x={{ execution.id }}"
+    contentType: text/plain
+    body: reached
+
+triggers:
+  - id: webhook
+    type: io.kestra.plugin.core.trigger.Webhook
+    key: kmgymcontrol
