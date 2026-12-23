@@ -25,7 +25,7 @@ ROOT = "corpus/k1"
 LOG_TASKS = {"io.kestra.plugin.core.log.Log", "io.kestra.plugin.core.debug.Echo"}
 LOG_TRIES = 10  # one second apart
 _GENERATED = {"v1.yaml", "v2_observed_kestra_migrate.yaml", "kestra_migrate.log", "ADAPTATION.diff", "source.txt", "keys.json",
-              "runs.json"}
+              "namespaces.json", "runs.json"}
 _STORAGE_URI = re.compile(r"kestra://[^\s\"']+")
 _FOREIGN_URL = re.compile(r"https?://(?!localhost[:/])[^\s\"']+")
 RECORDER = "http://localhost:9000"
@@ -41,6 +41,15 @@ END_TASK = """\
     contentType: text/plain
     body: reached
 """
+# OSS lists only namespaces that hold a flow, so a namespace a flow names must get one first.
+NAMESPACE_FLOW = """\
+id: {id}
+namespace: {namespace}
+tasks:
+  - id: log
+    type: io.kestra.plugin.core.log.Log
+    message: never started
+"""
 
 
 class Case(NamedTuple):
@@ -51,6 +60,7 @@ class Case(NamedTuple):
     dropped: str = ""  # gate 1: why v1 cannot serve as a reference
     moved: bool = False  # Amendment 11: has a Schedule trigger, but only a task or an input changed, so it is started by hand
     keys: dict = {}  # KV key -> time to live, written to the flow's namespace before each run
+    namespaces: tuple = ()  # other namespaces the flow names, which must exist on the server
 
 
 # Every flow Amendment 10 selects. `build` fails if the corpus gives another set.
@@ -79,7 +89,8 @@ CASES = {
     "sanitychecks/plugins/plugin-fs/request.yaml": Case("request_plugin_fs"),
     "example-blueprints/kv-store-purge.yaml":
         Case("kv_store_purge", moved=True, keys={"kmgym_expired": "PT1S", "kmgym_live": "PT1H"},
-             end="purged={{ outputs.purge_kv.size }} live={{ kv('kmgym_live') }}"),
+             end="purged={{ outputs.purge_kv.size }} live={{ kv('kmgym_live') }}",
+             namespaces=("company",)),
     "sanitychecks/blueprints/microservices-and-apis.yaml":
         Case("microservices_and_apis", {"up": {"server_uri": f"{RECORDER}/health"},
                                         "unreachable": {"server_uri": "http://localhost:9"}},
@@ -206,6 +217,8 @@ def build(pool_dir, out_dir, cases=CASES, controls=CONTROLS):
             k2._write(folder / name, text)
         if case.keys:
             k2._write(folder / "keys.json", json.dumps(case.keys, indent=2) + "\n")
+        if case.namespaces:
+            k2._write(folder / "namespaces.json", json.dumps(case.namespaces) + "\n")
     built = {case.name for case in cases.values() if not case.dropped}
     out_dir.mkdir(parents=True, exist_ok=True)
     stray = [p.name for p in out_dir.iterdir() if p.name not in built | {"SAMPLE.md"}]
@@ -237,6 +250,16 @@ def write_keys(namespace, keys):
             pass
     if keys:
         time.sleep(3)
+
+
+def add_namespaces(namespaces, flow_id, saved):
+    """Save a flow that never runs in each namespace. `saved` collects (namespace, flow id) for the clean-up."""
+    for namespace in namespaces:
+        body = NAMESPACE_FLOW.format(id=f"{flow_id}-ns", namespace=namespace).encode()
+        status, reply = probe.call("POST", "/flows", body, "application/x-yaml")
+        if status >= 300:
+            raise probe.HarnessError(f"cannot create namespace {namespace}: {status} {str(reply)[:300]}")
+        saved.append((namespace, f"{flow_id}-ns"))
 
 
 def start_and_wait(namespace, flow_id, inputs):
@@ -351,7 +374,7 @@ def _one_run(name, inputs, namespace, flow_id, task_ids, expected_pauses):
                             "task_runs": task_runs, "task_outputs": task_outputs(execution_id, task_runs)}
 
 
-def run_case(source, runs, flow_id, keys=None):
+def run_case(source, runs, flow_id, keys=None, namespaces=()):
     """Save one flow, run it once per named input set, and return a single record for `compare`."""
     source = probe.with_id(source, flow_id)
     namespace = probe.namespace_of(source)
@@ -363,8 +386,9 @@ def run_case(source, runs, flow_id, keys=None):
     if status >= 300:
         return {**result, "outcome": "REJECTED", "detail": created}
     result["runs"] = {}
-    states, effects = [], []
+    states, effects, saved = [], [], [(namespace, flow_id)]
     try:
+        add_namespaces(namespaces, flow_id, saved)
         for name, inputs in runs.items():
             write_keys(namespace, keys or {})
             state, seen, raw = _one_run(name, inputs, namespace, flow_id, task_ids, pauses(source))
@@ -375,11 +399,25 @@ def run_case(source, runs, flow_id, keys=None):
     except (probe.HarnessError, OSError) as error:
         result.update(outcome="ERROR", effects=[], error=str(error) or repr(error))
     finally:
-        failed = probe.delete_flow(namespace, flow_id)
+        failed = [f for f in (probe.delete_flow(*flow) for flow in saved) if f]
         if failed:
             result["delete_failed"] = failed
             result.setdefault("error", f"flow was not deleted: {failed}")
     return result
+
+
+def unusable_references(v1):
+    """Gate 1: a v1 run that started but never reached the end task shows nothing, even if 2.x fails the same way.
+    One good repeat is enough here, because compare reports repeats that differ."""
+    problems = []
+    for key, records in v1.items():
+        for name in sorted({name for r in records for name in r.get("runs", {})}):
+            seen = [r["runs"][name] for r in records if name in r.get("runs", {})]
+            if not any(run["state"] == "NOT_STARTED" or
+                       run["state"] != "FAILED" and any(e["m"] == "kmgym_end" for e in run["sent"]) for run in seen):
+                problems.append(f"{key} run {name}: no repeat reached the end task on 1.3 "
+                                f"({'/'.join(sorted({run['state'] for run in seen}))}), so it is no reference")
+    return problems
 
 
 def run_all(root, major, repeats, out, only=None):
@@ -391,13 +429,13 @@ def run_all(root, major, repeats, out, only=None):
         folder = pathlib.Path(root) / case
         source = (folder / f"{variant}.yaml").read_text(encoding="utf-8")
         runs = json.loads((folder / "runs.json").read_text(encoding="utf-8"))
-        keys_file = folder / "keys.json"
-        keys = json.loads(keys_file.read_text(encoding="utf-8")) if keys_file.exists() else {}
+        keys, namespaces = (json.loads(f.read_text(encoding="utf-8")) if f.exists() else empty
+                            for f, empty in ((folder / "keys.json", {}), (folder / "namespaces.json", [])))
         name = f"{case}/{variant}"
         flow_id = "k1-" + name.replace("/", "-").replace("_", "-")
         results[name] = []
         for n in range(repeats):
-            item = run_case(source, runs, f"{flow_id}-{n}", keys)
+            item = run_case(source, runs, f"{flow_id}-{n}", keys, namespaces)
             results[name].append(item)
             print(name, json.dumps({k: item.get(k) for k in ("save_status", "outcome", "effects", "error")})[:1500],
                   flush=True)
@@ -429,6 +467,7 @@ def main(argv=None):
         run_all(ROOT, args.major, args.repeats, args.out, args.only)
     else:
         v1, v2, problems = k2.merge(args.files, ROOT, args.repeats)
+        problems += unusable_references(v1)
         for name, data in (("v1.json", v1), ("v2.json", v2)):
             k2._write(name, json.dumps(data, indent=2))
         for problem in problems:

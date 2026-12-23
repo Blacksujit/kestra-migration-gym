@@ -312,3 +312,59 @@ def test_a_moved_flow_needs_a_trigger_and_the_others_must_not_have_one():
     scheduled = plain + "triggers:\n  - id: s\n    type: io.kestra.plugin.core.trigger.Schedule\n    cron: '0 0 * * *'\n"
     assert k1.selected(plain) and not k1.selected(scheduled)
     assert k1.selected(scheduled, moved=True) and not k1.selected(plain, moved=True)
+
+
+def test_a_namespace_the_flow_names_exists_during_the_run_and_is_removed(kestra, monkeypatch):
+    fake, calls = kestra(), []
+
+    def call(method, path, body=None, content_type=None):
+        calls.append((method, path, (body or b"").decode()))
+        return fake.call(method, path, body, content_type)
+
+    monkeypatch.setattr(probe, "call", call)
+    record = k1.run_case(k1.adapt(V1), {"default": {}}, "k1-a", namespaces=["company"])
+    assert record["outcome"] == "SUCCESS" and "error" not in record
+    saved = [i for i, (m, p, b) in enumerate(calls) if (m, p) == ("POST", "/flows") and "namespace: company" in b]
+    started = [i for i, (m, p, _) in enumerate(calls) if m == "POST" and p.startswith("/executions/")]
+    assert len(saved) == 1 and saved[0] < started[0]
+    assert [p for m, p, _ in calls if m == "DELETE"] == ["/flows/n/k1-a", "/flows/company/k1-a-ns"]
+
+
+def test_a_namespace_that_cannot_be_created_is_an_error_and_the_flow_is_still_deleted(kestra, monkeypatch):
+    fake, deleted = kestra(), []
+
+    def call(method, path, body=None, content_type=None):
+        if method == "DELETE":
+            deleted.append(path)
+        if path == "/flows" and b"namespace: company" in body:
+            return 422, "refused"
+        return fake.call(method, path, body, content_type)
+
+    monkeypatch.setattr(probe, "call", call)
+    record = k1.run_case(k1.adapt(V1), {"default": {}}, "k1-a", namespaces=["company"])
+    assert record["outcome"] == "ERROR" and "cannot create namespace company" in record["error"]
+    assert deleted == ["/flows/n/k1-a"]
+
+
+def _run(state, *sent):
+    return {"runs": {"default": {"state": state, "sent": [{"m": m} for m in sent]}}}
+
+
+@pytest.mark.parametrize("records, usable", [
+    ([_run("SUCCESS", "kmgym_end")] * 2, True),
+    ([_run("WARNING", "/x", "kmgym_end")] * 2, True),
+    ([{"runs": {"default": {"state": "NOT_STARTED", "status": 422}}}] * 2, True),
+    ([_run("SUCCESS", "kmgym_end"), _run("FAILED")], True),  # differing repeats are left to compare
+    ([_run("FAILED")] * 2, False),
+    ([_run("FAILED", "kmgym_end")] * 2, False),
+    ([_run("SUCCESS", "/x")] * 2, False),
+])
+def test_a_v1_run_that_never_reached_the_end_is_no_reference(records, usable):
+    assert (k1.unusable_references({"a/v1": records}) == []) is usable
+
+
+def test_merge_fails_when_a_flow_fails_on_both_versions(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(k2, "merge", lambda *_: ({"a/v1": [_run("FAILED")]}, {}, []))
+    assert k1.main(["merge", "x.json"]) == 1
+    assert "a/v1 run default" in capsys.readouterr().err
