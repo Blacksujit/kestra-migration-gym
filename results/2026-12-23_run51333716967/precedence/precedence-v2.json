@@ -1,0 +1,172 @@
+{
+ "date_plain": {
+  "expression": "vars.day ?? vars.other | date('yyyy-MM', timeZone='UTC')",
+  "expected": "2025-12-01T08:00:00Z",
+  "got": "2025-12-01T08:00:00Z",
+  "bodies": [
+   "[2025-12-01T08:00:00Z]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "date_group_left": {
+  "expression": "(vars.day ?? vars.other) | date('yyyy-MM', timeZone='UTC')",
+  "expected": "2025-12",
+  "got": "2025-12",
+  "bodies": [
+   "[2025-12]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "date_group_right": {
+  "expression": "vars.day ?? (vars.other | date('yyyy-MM', timeZone='UTC'))",
+  "expected": "2025-12-01T08:00:00Z",
+  "got": "2025-12-01T08:00:00Z",
+  "bodies": [
+   "[2025-12-01T08:00:00Z]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "date_fallback": {
+  "expression": "vars.missing ?? vars.day | date('yyyy-MM', timeZone='UTC')",
+  "expected": "2025-12",
+  "got": "2025-12",
+  "bodies": [
+   "[2025-12]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "date_undefined_op": {
+  "expression": "vars.day ??? vars.other | date('yyyy-MM', timeZone='UTC')",
+  "expected": "2025-12-01T08:00:00Z",
+  "got": "2025-12-01T08:00:00Z",
+  "bodies": [
+   "[2025-12-01T08:00:00Z]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "upper_plain": {
+  "expression": "vars.name ?? 'none' | upper",
+  "expected": "bob",
+  "got": "bob",
+  "bodies": [
+   "[bob]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "upper_group_left": {
+  "expression": "(vars.name ?? 'none') | upper",
+  "expected": "BOB",
+  "got": "BOB",
+  "bodies": [
+   "[BOB]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "date_add_plain": {
+  "expression": "vars.day ?? vars.other | dateAdd(-1, 'DAYS')",
+  "expected": "2025-12-01T08:00:00Z",
+  "got": "2025-12-01T08:00:00Z",
+  "bodies": [
+   "[2025-12-01T08:00:00Z]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "date_add_group_left": {
+  "expression": "(vars.day ?? vars.other) | dateAdd(-1, 'DAYS')",
+  "expected": null,
+  "got": "2025-11-30T08:00:00.000000Z",
+  "bodies": [
+   "[2025-11-30T08:00:00.000000Z]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "concat_plain": {
+  "expression": "'a-' ~ vars.missing ?? 'x'",
+  "expected": "x",
+  "got": "x",
+  "bodies": [
+   "[x]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "concat_group": {
+  "expression": "'a-' ~ (vars.missing ?? 'x')",
+  "expected": "a-x",
+  "got": "a-x",
+  "bodies": [
+   "[a-x]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "plus_plain": {
+  "expression": "vars.five ?? 1 + 1",
+  "expected": "5",
+  "got": "5",
+  "bodies": [
+   "[5]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "plus_group": {
+  "expression": "(vars.five ?? 1) + 1",
+  "expected": "6",
+  "got": "6",
+  "bodies": [
+   "[6]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "filter_first": {
+  "expression": "vars.items | first ?? 'none'",
+  "expected": "p",
+  "got": "p",
+  "bodies": [
+   "[p]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "filter_first_group": {
+  "expression": "(vars.items | first) ?? 'none'",
+  "expected": "p",
+  "got": "p",
+  "bodies": [
+   "[p]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "is_in_filter": {
+  "expression": "vars.name | upper isIn ['BOB']",
+  "expected": "true",
+  "got": "true",
+  "bodies": [
+   "[true]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ },
+ "control": {
+  "expression": "vars.name | upper",
+  "expected": "BOB",
+  "got": "BOB",
+  "bodies": [
+   "[BOB]"
+  ],
+  "outcome": "SUCCESS",
+  "detail": null
+ }
+}

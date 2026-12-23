@@ -34,3 +34,37 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "precedence-${{ matrix.major }}", path: "precedence-${{ matrix.major }}.json" }
+  tool:
+    # Shows what the released kestra-migrate says about the corpus flows that depend on the old precedence.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: kestra-io/kestra2-flow-migration
+          ref: afd42ea9e61aa228c7523e8e01ff6facade3b221
+          path: corpus-src
+      - name: Download kestra-migrate 2.6.14 and check its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download 2.6.14 -R kestra-io/kestra2-flow-migration -p kestra-migrate_2.6.14_linux_amd64 -O kestra-migrate
+          echo "d1799b94c3e849173661858c828b58b5b6b3a5895a8f5cfc5441bd67ea0e5783  kestra-migrate" | sha256sum -c -
+          chmod +x kestra-migrate
+      - name: Check and migrate each flow
+        env:
+          KESTRA_MIGRATE_NO_UPDATE_CHECK: "1"
+        run: |
+          mkdir out
+          for f in example-blueprints/cloudquery-sync example-blueprints/upload-to-s3 sanitychecks/blueprints/cloudquery-sync sanitychecks/blueprints/taxi-trip-data; do
+            n="${f//\//__}"; rc=0
+            ./kestra-migrate --check "corpus-src/input-flows/$f.yaml" > "out/$n.check.log" 2>&1 || rc=$?
+            echo "exit=$rc" >> "out/$n.check.log"
+            mkdir "out/$n"
+            ./kestra-migrate --out "out/$n" "corpus-src/input-flows/$f.yaml" > "out/$n.migrate.log" 2>&1 || true
+            echo "=== $f"; cat "out/$n.check.log" "out/$n.migrate.log"
+            find "out/$n" -type f -exec grep -Hn '??' {} \; || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: precedence-tool, path: out/ }
