@@ -13,7 +13,7 @@ triggers:
   - id: schedule
     type: io.kestra.plugin.core.trigger.Schedule
     cron: "@hourly"
-    when: "{{ (trigger.date | date('HHmmss', timeZone='+02:00') | number('INT')) > 80000 and (trigger.date | date('HHmmss', timeZone='+02:00') | number('INT')) < 170000 }}"
+    when: "{{ (trigger.date | date('1HHmmss', timeZone='+02:00') | number('INT')) > 1080000 and (trigger.date | date('1HHmmss', timeZone='+02:00') | number('INT')) < 1170000 }}"
 
 # extend:
 #   shortDescription: "This flow gets triggered on an hourly basis with the schedule condition that the time falls between 8am and 5pm of +02:00 timezone using the TimeBetween."

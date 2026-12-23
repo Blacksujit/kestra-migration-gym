@@ -314,3 +314,11 @@ def test_the_report_names_what_differs_and_whether_it_was_predicted():
     assert rows[-1] == "| a | v2_observed_kestra_migrate | 2 | 2/2 | yes | 1: 2025-12-01 08:00 | | 1/1 |"
     rows = k3.report(results, {"a.yaml": k3.Case("a", 1, 1)})
     assert "| **no** |" in rows[-1]
+
+
+def test_no_hand_written_control_reads_a_leading_zero_as_octal():
+    # Kestra's `number('INT')` is Integer.decode: "080000" throws and "070000" is 28672.
+    for case, files in k3.CONTROLS.items():
+        for name in files:
+            when = yaml.safe_load((ROOT / case / name).read_text(encoding="utf-8"))["triggers"][0]["when"]
+            assert "number('INT')" not in when or "date('1HHmmss'" in when, f"{case}/{name}"
