@@ -1,0 +1,13 @@
+[33m✎ taxi-trip-data.yaml[0m
+--- original
++++ migrated
+@@ -9,6 +9,4 @@
+     type: io.kestra.plugin.core.trigger.Schedule
+     cron: 0 8 1 * *
+     timezone: US/Eastern
+-    backfill:
+-      start: 2023-01-01T00:00:00Z
+ 
+
+[1;33m⚠  1/1 flows need migration[0m
+exit=1
