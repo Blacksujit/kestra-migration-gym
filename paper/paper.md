@@ -1,6 +1,6 @@
 # Validated is not equivalent: grading workflow migrations by their recorded effects on real servers
 
-Sujit Nirmal. Draft, December 2026. Code and data: <https://github.com/Blacksujit/kestra-migration-gym>
+Sujit Nirmal. Version 1, December 2026. Code and data: <https://github.com/Blacksujit/kestra-migration-gym>
 
 Marks such as [C1] point to rows of the claims ledger, [`CLAIMS.md`](CLAIMS.md). Each row holds the evidence, the CI run, the sample size and the limits of one claim.
 
