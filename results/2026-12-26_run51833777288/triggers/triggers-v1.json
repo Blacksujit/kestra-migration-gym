@@ -1,0 +1,508 @@
+{
+ "control": {
+  "expected": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "upstream_states": [
+   [
+    "FAILED",
+    "SUCCESS"
+   ],
+   [
+    "FAILED",
+    "SUCCESS"
+   ],
+   [
+    "FAILED",
+    "SUCCESS"
+   ]
+  ],
+  "got": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "states": [
+   "SUCCESS",
+   "SUCCESS",
+   "SUCCESS"
+  ],
+  "started_by": {
+   "7cQZBgHaqbTSwxDkQrCtTR": "lQUw4ZOv8h0IyMHcxs7vk",
+   "6V3831dAlIyVzpkpLjHYQ0": "5OOxGPZ81JxuvrJlBwfwlt",
+   "5SnTXP7FaDHYsfLxpjV5rT": "1GE1Acpnp5lCGogmYvY96q"
+  },
+  "round_ids": [
+   [
+    "7mSDSDl8qbyVaBHw9FCO0k",
+    "lQUw4ZOv8h0IyMHcxs7vk"
+   ],
+   [
+    "6xAL8IPiRNO7XeFdzcuGmO",
+    "5OOxGPZ81JxuvrJlBwfwlt"
+   ],
+   [
+    "26EQ0ICvLjwO7jBsnyFPFM",
+    "1GE1Acpnp5lCGogmYvY96q"
+   ]
+  ]
+ },
+ "window_day": {
+  "expected": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "upstream_states": [
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ]
+  ],
+  "got": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "states": [
+   "SUCCESS",
+   "SUCCESS",
+   "SUCCESS"
+  ],
+  "started_by": {
+   "5sFK2dxGUPmW6O3uFv0pyS": "7DMznPgKIkmVXJNh6L0vPv",
+   "6uDz0CRR59j2HDF0uKxSlP": "6ZKjmHh6gpfMNfeXoBzcY8",
+   "b2dnhZlZF6AbZIDf7Z7Je": "17q8LNAK86zR4JZUG5YhKv"
+  },
+  "round_ids": [
+   [
+    "2v7DtZ7a24ZpQSvSq0Bggd",
+    "7DMznPgKIkmVXJNh6L0vPv"
+   ],
+   [
+    "1bD7gXcOr97mJyfDfARJkC",
+    "6ZKjmHh6gpfMNfeXoBzcY8"
+   ],
+   [
+    "1WDBAVKuTKEa9OFietrsUf",
+    "17q8LNAK86zR4JZUG5YhKv"
+   ]
+  ]
+ },
+ "window_hour": {
+  "expected": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "upstream_states": [
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ]
+  ],
+  "got": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "states": [
+   "SUCCESS",
+   "SUCCESS",
+   "SUCCESS"
+  ],
+  "started_by": {
+   "5xBVdwwBRYG0hyPMAoSZNW": "mpgapNWf8IvbRdGFB3FvK",
+   "3cdzXzhQYBMRr5mk5o0Ub7": "B48pMYlG9IybPKDXmHOPl",
+   "5ZpPKrEKzrwoxvjKGeVfJp": "51AANwn1NsJSYOnYMPqOIm"
+  },
+  "round_ids": [
+   [
+    "102rJBcr99Y7P8vAmIEPjC",
+    "mpgapNWf8IvbRdGFB3FvK"
+   ],
+   [
+    "2H9p5Du0hOFiph5ukdut0i",
+    "B48pMYlG9IybPKDXmHOPl"
+   ],
+   [
+    "rfklMvdgcguglBwcoznR6",
+    "51AANwn1NsJSYOnYMPqOIm"
+   ]
+  ]
+ },
+ "window_short": {
+  "expected": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "upstream_states": [
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ]
+  ],
+  "got": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "states": [
+   "SUCCESS",
+   "SUCCESS",
+   "SUCCESS"
+  ],
+  "started_by": {
+   "3jyVyuZUpBl5lxlMFUunTo": "quOrwqKFJ4WdEXecgifqm",
+   "1KNsXsYLROzqngdxHmPP5v": "4zkr2aSM4fGzi5w9qYwP60",
+   "23FeexQ2BTxkMG87BdnXYC": "7KlFeEcpPpb9rvT3cyMj0s"
+  },
+  "round_ids": [
+   [
+    "4M26TMosw63BrPpPKwIv5M",
+    "quOrwqKFJ4WdEXecgifqm"
+   ],
+   [
+    "49CmReCoEyuExMM3t3o0nH",
+    "4zkr2aSM4fGzi5w9qYwP60"
+   ],
+   [
+    "42PFyQYabt99s7OqjMxRaH",
+    "7KlFeEcpPpb9rvT3cyMj0s"
+   ]
+  ]
+ },
+ "window_short_alone": {
+  "expected": {
+   "rounds": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "upstream_states": [
+   [
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS"
+   ]
+  ],
+  "got": {
+   "rounds": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "states": [
+   "SUCCESS",
+   "SUCCESS",
+   "SUCCESS"
+  ],
+  "started_by": {
+   "k0vN9QVOVA5BZfYrVkqZB": "71VUNWCwQ4ZQPlLEG3OvZA",
+   "7dm5DrmcSkx8bpdb1KchkJ": "6ivrxZRHr6dNHY0l9UYvql",
+   "3JyL7bkuvOWlZF7P2o0EiV": "3axgTB2y2g0a1kfooVAFKj"
+  },
+  "round_ids": [
+   [
+    "71VUNWCwQ4ZQPlLEG3OvZA"
+   ],
+   [
+    "6ivrxZRHr6dNHY0l9UYvql"
+   ],
+   [
+    "3axgTB2y2g0a1kfooVAFKj"
+   ]
+  ]
+ },
+ "window_short_late": {
+  "expected": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "upstream_states": [
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ]
+  ],
+  "got": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "states": [
+   "SUCCESS",
+   "SUCCESS",
+   "SUCCESS"
+  ],
+  "started_by": {
+   "5MBHj5eoisx0Op4Bdz6tPb": "3BzPb5cLPYgI69m3fBoTC2",
+   "6EBPqxfCFxXfRRCudas0rA": "4xhxEnq4C89W2G6znJoxNI",
+   "30iqdxJok0CENGXOmlpWZt": "2aADzwbKBBiCowpxAmQ93E"
+  },
+  "round_ids": [
+   [
+    "9Qis1KxqxuHaApCHOk5bz",
+    "3BzPb5cLPYgI69m3fBoTC2"
+   ],
+   [
+    "6CA7MJzh2XZj1JSjShmOTn",
+    "4xhxEnq4C89W2G6znJoxNI"
+   ],
+   [
+    "37EAQuVkuRFhwEptM7M9sZ",
+    "2aADzwbKBBiCowpxAmQ93E"
+   ]
+  ]
+ },
+ "own_namespace": {
+  "expected": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "upstream_states": [
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ],
+   [
+    "SUCCESS",
+    "SUCCESS"
+   ]
+  ],
+  "got": {
+   "rounds": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "other": 0
+  },
+  "states": [
+   "SUCCESS",
+   "SUCCESS",
+   "SUCCESS"
+  ],
+  "started_by": {
+   "3MqbpxbUX6E6DxSrYH8rIp": "6XTnlfiQKG02SfAF9q4kFm",
+   "4LxsUkaZLbh6JI8uoBRiUK": "3Ue410t1KkfVabBzYduWCs",
+   "4Dmx88zvCUnb46M7KevQnB": "6SBfsuOabyUoKZPGa93Nbw"
+  },
+  "round_ids": [
+   [
+    "1WCPI1ChOE8aJVmIn47w4q",
+    "6XTnlfiQKG02SfAF9q4kFm"
+   ],
+   [
+    "pEVnSyqFSFhXCtn4lwmlf",
+    "3Ue410t1KkfVabBzYduWCs"
+   ],
+   [
+    "2J1moTy5PkyXyPjT75I6LC",
+    "6SBfsuOabyUoKZPGa93Nbw"
+   ]
+  ]
+ }
+}

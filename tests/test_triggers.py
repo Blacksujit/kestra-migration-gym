@@ -7,7 +7,7 @@ import yaml
 
 from kmgym import probe, triggers
 
-RUN = pathlib.Path(__file__).parents[1] / "results/2026-12-26_run51831003296/triggers"
+RESULTS = pathlib.Path(__file__).parents[1] / "results"
 
 
 class Server:
@@ -141,9 +141,22 @@ def test_a_flow_that_stays_on_the_server_gives_no_answer(monkeypatch):
     assert triggers.run_case("control", "v2")["got"] is None
 
 
+def recorded(run):
+    return ({name: record["got"] for name, record in
+             json.loads((RESULTS / run / f"triggers/triggers-{major}.json").read_text(encoding="utf-8")).items()}
+            for major in ("v1", "v2"))
+
+
 def test_the_recorded_run_differs_only_for_the_short_window():
-    v1, v2 = ({name: record["got"] for name, record in
-               json.loads((RUN / f"triggers-{major}.json").read_text(encoding="utf-8")).items()} for major in ("v1", "v2"))
+    v1, v2 = recorded("2026-12-26_run51831003296")
     assert v1 == dict.fromkeys(v1, triggers.AS_WANTED)
     assert v2 == {**v1, "window_short": {"rounds": [[0, 0]] * 3, "other": 0}}
     assert set(v1) == {"control", "window_day", "window_hour", "window_short", "own_namespace"}
+
+
+def test_in_the_second_run_the_short_window_starts_alone_and_after_a_long_wait():
+    v1, v2 = recorded("2026-12-26_run51833777288")
+    assert set(v1) == set(v2) == {"control", "window_day", "window_hour", "window_short", "window_short_alone",
+                                  "window_short_late", "own_namespace"}
+    assert v1 == {**dict.fromkeys(v1, triggers.AS_WANTED), "window_short_alone": triggers.FIRES_ONLY}
+    assert v2 == {**v1, "window_short": {"rounds": [[0, 0]] * 3, "other": 0}}

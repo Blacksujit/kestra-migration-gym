@@ -1,6 +1,6 @@
 # Spec 08: flows with a Flow trigger in `kmgym check`
 
-Status: approved (2026-12-25). The three questions about the servers are answered by run 51831003296. The command is not built yet.
+Status: approved (2026-12-25). The three questions about the servers are answered by runs 51831003296 and 51833777288. The command is not built yet.
 
 ## Question
 
@@ -60,13 +60,21 @@ The fifth row is there because one test flow missed one of two repeats on 2.1.1 
 
 ## Confirmed on real servers
 
-Run 51831003296, Kestra 1.3.52 and 2.1.1, three rounds per case (`src/kmgym/triggers.py`, records in `results/2026-12-26_run51831003296/triggers`). A round runs the silent flow, waits 10 s, then runs the flow that should start ours.
+Runs 51831003296 and 51833777288, Kestra 1.3.52 and 2.1.1, three rounds per case and run (`src/kmgym/triggers.py`, records in `results/2026-12-26_run<id>/triggers`). Both runs gave the same answers. A round runs the silent flow, waits 10 s, then runs the flow that should start ours.
 
 1. A Flow trigger with only `states: [SUCCESS]` is the same text for both versions, and both start it once per round. This is the control flow. It listens to every flow on the server, so it is deleted before the user's flow is saved.
 2. With a window of one day (the default) or one hour, both versions start the flow once in every round and never after the silent flow.
 3. A flow whose trigger matches its own namespace starts once per round and never starts itself.
 
-One answer differs between the versions. With a window of 5 s, 1.3.52 started the flow in 3 of 3 rounds and 2.1.1 in 0 of 3. A likely cause, from reading the source: on 2.1.1 any ended execution opens a window, and a window that has ended is ignored until a loop deletes it, every 60 s. 1.3.52 replaces it at once. This is not proven: we have no run yet that shows a 5 s window starting a flow on 2.1.1 when no older window is in the way.
+One answer differs between the versions: a window of 5 s. Starts after the flow that should start ours, with the same trigger in every row:
+
+| before that flow | 1.3.52 | 2.1.1 |
+|---|---|---|
+| the silent flow, 10 s earlier | 6 of 6 | 0 of 6 |
+| the silent flow, 75 s earlier | 3 of 3 | 3 of 3 |
+| no silent flow | 3 of 3 | 3 of 3 |
+
+The first row is from both runs, the other two are from the second run, with the prediction written before it. So on 2.1.1 the silent flow does prevent the start, and only for a limited time. This fits what we read in the source: any ended execution opens a window, and on 2.1.1 a window that has ended is ignored until a loop deletes it, every 60 s, while 1.3.52 replaces it at once. The runs do not show the loop itself, and we have not tested whether the default window of one day has the same gap when it ends.
 
 For `kmgym check` this means that `--silent` itself can prevent the start after `--fires` on 2.x when the window is short. How to handle that is open.
 
