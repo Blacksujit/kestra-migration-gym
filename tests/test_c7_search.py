@@ -14,8 +14,8 @@ def test_counts_match_the_readme():
     assert DATA["rows"] == sum(c["read"] for c in DATA["counts"].values()) == 961
     assert len(DATA["records"]) == 813
     assert len(set(kept)) == len(kept) == 99
-    assert set(read) <= set(kept) and len(read) == 2
-    for n in (961, 813, 99, 2):
+    assert set(read) <= set(kept) and len(read) == 5
+    for n in (961, 813, 99, 5):
         assert f"| {n} |" in README
 
 
@@ -50,8 +50,10 @@ def test_every_due_text_is_accounted_for_once():
     noted_in_papers = [483, 488]
     groups = [*SCREEN["full_text_read"], *map(int, searched), *map(int, missing), *noted_in_papers]
     assert len(groups) == len(set(groups)) and set(groups) == due_for_full_text()
-    assert len(searched) == 28 and "not read in full | 28 |" in README
+    assert len(searched) == 25 and "not read in full | 25 |" in README
     assert len(missing) == 15 and "not obtained | 15 |" in README
-    for v in searched.values():
+    verdicts = SCREEN["full_text_verdicts"]
+    assert {146, 174} | set(map(int, verdicts)) == set(SCREEN["full_text_read"])
+    for v in [*searched.values(), *verdicts.values()]:
         assert len(v["A-E"]) == 5 and set(v["A-E"]) <= set("ypnu") and v["why"]
         assert v["A-E"] != "yyyyy"

@@ -1,12 +1,15 @@
-{"title_screen_kept": [1, 2, 3, 8, 9, 11, 13, 15, 18, 22, 24, 26, 34, 48, 114, 121, 126, 128, 131, 134, 138, 139, 140, 143, 146, 174, 183, 284, 285, 296, 300, 304, 308, 328, 356, 377, 378, 381, 388, 389, 390, 391, 392, 393, 394, 399, 416, 436, 439, 445, 459, 472, 481, 482, 483, 484, 485, 486, 487, 488, 489, 491, 492, 493, 495, 497, 500, 503, 505, 510, 512, 513, 531, 546, 548, 549, 550, 551, 552, 554, 555, 569, 574, 578, 601, 625, 635, 724, 725, 729, 738, 744, 791, 792, 793, 795, 796, 798, 804], "full_text_read": [146, 174],
+{"title_screen_kept": [1, 2, 3, 8, 9, 11, 13, 15, 18, 22, 24, 26, 34, 48, 114, 121, 126, 128, 131, 134, 138, 139, 140, 143, 146, 174, 183, 284, 285, 296, 300, 304, 308, 328, 356, 377, 378, 381, 388, 389, 390, 391, 392, 393, 394, 399, 416, 436, 439, 445, 459, 472, 481, 482, 483, 484, 485, 486, 487, 488, 489, 491, 492, 493, 495, 497, 500, 503, 505, 510, 512, 513, 531, 546, 548, 549, 550, 551, 552, 554, 555, 569, 574, 578, 601, 625, 635, 724, 725, 729, 738, 744, 791, 792, 793, 795, 796, 798, 804], "full_text_read": [8, 126, 146, 174, 489],
+ "full_text_verdicts": {
+  "8": {"A-E": "ypynn", "why": "replays customer SQL on the old and new Trino version; queries are rewritten to return only an order-insensitive checksum of the result, and update queries write to temporary storage whose content is not said to be compared, so D is no (it was partly after the keyword search); B partly, the queries belong to data pipelines"},
+  "126": {"A-E": "yyypu", "why": "validation module compares the outputs of the original Ab Initio and the Spark pipeline (row counts, types, values); one company case that says only that data validation was performed, no comparison results; order and end state not mentioned"},
+  "489": {"A-E": "ypyyp", "why": "20 repository migrations; 130,118 checks recorded from the original, plus tests that must pass on it and fail on the migration; compares output, exit status, HTTP responses and installation trees; one counterexample compares files left on disk (E partly); B partly, only the 3 build toolchain tasks; no workflow engine"}
+ },
  "full_text_searched": {
   "3": {"A-E": "yynnn", "why": "describes wrapping and replacing stages step by step; no comparison of old and new runs found"},
-  "8": {"A-E": "ypypn", "why": "really runs customer queries on the old and new Trino version and compares order-insensitive checksums; writes go to temporary storage; B partly, the queries belong to data pipelines"},
   "9": {"A-E": "ynypn", "why": "compares results of matching SQL and MongoDB read queries after a database migration"},
   "18": {"A-E": "ynypn", "why": "a per-vulnerability check of an observed effect decides; it does not compare an old and a new run"},
   "22": {"A-E": "ypunn", "why": "end-to-end tests of the migrated system; a run of the original as reference was not established"},
   "24": {"A-E": "ypynn", "why": "runs Airflow and its serverless rewrite, compares performance only"},
-  "126": {"A-E": "yyypu", "why": "validation module compares outputs of the original Ab Initio and the Spark pipeline (row counts, types, values); one company case, no comparison results given"},
   "140": {"A-E": "yyynn", "why": "runs SQL jobs after schema changes and records failure, not effects"},
   "284": {"A-E": "yynnn", "why": "practice guide: recommends parallel runs into a shadow destination, comparing counts, checksums, sums and null rates; reports no run"},
   "285": {"A-E": "yynnn", "why": "moves running instances to a new definition; no comparison of effects found"},
@@ -23,7 +26,6 @@
   "399": {"A-E": "yyypn", "why": "thesis version of record 146: same five projects, logs and commands compared, artifacts in one case (section 5.3.3)"},
   "481": {"A-E": "ynuyn", "why": "asserts on observed messages of the migrated ROS2 nodes; a run of the ROS1 original was not established"},
   "487": {"A-E": "ynunn", "why": "hidden behaviour tests on the rebuilt program; how the original is run was not established"},
-  "489": {"A-E": "ypyyp", "why": "checks recorded from the original system, plus tests that must pass on it and fail on the migration; compares process output, HTTP responses and installation trees, one example compares files left on disk; B partly, only the build toolchain tasks"},
   "550": {"A-E": "ynnnn", "why": "design only, says validation is deferred; the design records the sequence of writes of both builds and compares it"},
   "555": {"A-E": "ynypn", "why": "game port; compares function results, pixels and positions with the original"},
   "569": {"A-E": "yyunn", "why": "differential tests of formula results on a synthetic org; whether both real platforms ran was not established"},
