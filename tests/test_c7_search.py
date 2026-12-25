@@ -14,8 +14,8 @@ def test_counts_match_the_readme():
     assert DATA["rows"] == sum(c["read"] for c in DATA["counts"].values()) == 961
     assert len(DATA["records"]) == 813
     assert len(set(kept)) == len(kept) == 99
-    assert set(read) <= set(kept) and len(read) == 1
-    for n in (961, 813, 99, 1):
+    assert set(read) <= set(kept) and len(read) == 2
+    for n in (961, 813, 99, 2):
         assert f"| {n} |" in README
 
 

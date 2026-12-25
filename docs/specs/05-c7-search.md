@@ -48,3 +48,9 @@ Each candidate is judged on five yes/no points:
 ## Limits known in advance
 
 One screener (a model, with the user able to check every decision in the file). English queries. Two indexes. OpenAlex is cut at 100 per query. Industry tools are often not published as papers, so the web supplement matters for them.
+
+## Amendment 1 (2026-12-25): A, B and C yes, D or E only partly
+
+Written after records 146 and 174 were read, so it is not blind. It is needed for record 146; record 174 fails C and is not affected.
+
+- A paper with A, B and C yes, and D or E partly or not established: C7 is not false, but it must name the paper and say exactly what the paper compares. The claim may then rest only on the parts that differ.
