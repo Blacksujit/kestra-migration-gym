@@ -1,0 +1,101 @@
+"""The flows of the Flow trigger probe (spec 08), and how it counts starts. No server is used here."""
+import pytest
+import yaml
+
+from kmgym import probe, triggers
+
+
+class Server:
+    """Starts the flow once after each run of the flow that should start it, unless told otherwise."""
+
+    def __init__(self, monkeypatch, starts=lambda kind, n: int(kind == "fires"), itself=False):
+        self.flows, self.runs, self.deleted = [], {}, []
+        self.kinds = {"silent": 0, "fires": 0}
+        self.starts, self.itself, self.clock = starts, itself, 0.0
+        monkeypatch.setattr(probe, "call", self.call)
+        monkeypatch.setattr(probe, "start_execution", self.start_execution)
+        monkeypatch.setattr(probe, "wait_state", lambda execution: "SUCCESS")
+        monkeypatch.setattr(probe, "_downstream", lambda namespace, flow_id: list(self.runs))
+        monkeypatch.setattr(probe, "_upstream_of", self.runs.get)
+        monkeypatch.setattr(probe, "delete_flow", lambda *key: self.deleted.append(key))
+        monkeypatch.setattr(triggers.time, "sleep", self.sleep)
+        monkeypatch.setattr(triggers.time, "time", lambda: self.clock)
+
+    def sleep(self, seconds):
+        self.clock += seconds
+
+    def call(self, method, path, body=None, content_type=None):
+        self.flows.append(yaml.safe_load(body))
+        return 200, {}
+
+    def start_execution(self, namespace, flow_id, inputs=()):
+        kind = flow_id.rsplit("-", 1)[1]
+        self.kinds[kind] += 1
+        execution = f"{kind}{self.kinds[kind]}"
+        for n in range(self.starts(kind, self.kinds[kind])):
+            self.runs[f"run-{execution}-{n}"] = execution
+            if self.itself:
+                self.runs[f"again-{execution}-{n}"] = f"run-{execution}-{n}"
+        return 200, {"id": execution}
+
+
+@pytest.mark.parametrize("major", ["v1", "v2"])
+@pytest.mark.parametrize("name", triggers.CASES)
+def test_every_case_is_a_flow_with_one_flow_trigger(name, major):
+    flow = yaml.safe_load(triggers.flow(name, major))
+    (trigger,) = flow["triggers"]
+    assert trigger["type"] == "io.kestra.plugin.core.trigger.Flow"
+    assert "{" not in triggers.flow(name, major)
+    assert ("dependsOn" in trigger or name == "control") if major == "v2" else "dependsOn" not in trigger
+    fires, silent = (yaml.safe_load(triggers.upstream(name, kind)) for kind in ("fires", "silent"))
+    named = str(trigger)
+    assert "-fires" not in named or fires["id"] in named
+    assert (fires["namespace"], fires["tasks"]) != (silent["namespace"], silent["tasks"])
+
+
+def test_the_control_is_the_same_text_for_both_versions():
+    assert triggers.flow("control", "v1") == triggers.flow("control", "v2")
+
+
+def test_a_flow_that_starts_once_per_round_is_as_wanted_and_is_deleted(monkeypatch):
+    server = Server(monkeypatch)
+    record = triggers.run_case("control", "v2")
+    assert record["got"] == triggers.AS_WANTED
+    assert len(server.deleted) == len(server.flows) == 3
+
+
+def test_a_missed_round_is_seen(monkeypatch):
+    Server(monkeypatch, starts=lambda kind, n: int(kind == "fires" and n != 2))
+    assert triggers.run_case("control", "v2")["got"] == {"rounds": [[0, 1], [0, 0], [0, 1]], "other": 0}
+
+
+def test_a_start_after_the_silent_flow_is_seen(monkeypatch):
+    Server(monkeypatch, starts=lambda kind, n: 1)
+    assert triggers.run_case("control", "v2")["got"] == {"rounds": [[1, 1]] * triggers.ROUNDS, "other": 0}
+
+
+def test_two_starts_for_one_run_are_seen(monkeypatch):
+    Server(monkeypatch, starts=lambda kind, n: 2 * (kind == "fires"))
+    assert triggers.run_case("control", "v2")["got"]["rounds"] == [[0, 2]] * triggers.ROUNDS
+
+
+def test_a_flow_that_starts_itself_is_seen(monkeypatch):
+    Server(monkeypatch, itself=True)
+    assert triggers.run_case("own_namespace", "v2")["got"] == {**triggers.AS_WANTED, "other": triggers.ROUNDS}
+
+
+def test_a_search_error_gives_no_answer_and_not_a_missed_start(monkeypatch):
+    server = Server(monkeypatch)
+
+    def broken(namespace, flow_id):
+        raise probe.HarnessError("execution search failed: 500")
+    monkeypatch.setattr(probe, "_downstream", broken)
+    record = triggers.run_case("control", "v2")
+    assert record["got"] is None and "500" in record["error"]
+    assert len(server.deleted) == 3
+
+
+def test_a_flow_that_stays_on_the_server_gives_no_answer(monkeypatch):
+    Server(monkeypatch)
+    monkeypatch.setattr(probe, "delete_flow", lambda *key: {"flow": key[1], "status": 500})
+    assert triggers.run_case("control", "v2")["got"] is None

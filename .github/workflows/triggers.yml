@@ -1,0 +1,36 @@
+name: triggers
+# Spec 08: how both versions start a flow with a Flow trigger, checked before `kmgym check` uses it.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["src/kmgym/triggers.py", ".github/workflows/triggers.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { major: v1, image: "kestra/kestra:v1.3.52" }
+          - { major: v2, image: "kestra/kestra:v2.1.1" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Kestra
+        run: |
+          docker run -d --name kestra --network host -e KESTRA_CONFIGURATION='
+          kestra:
+            server:
+              basic-auth:
+                username: admin@kestra.io
+                password: Admin1234!
+          ' ${{ matrix.image }} server local
+      - run: pip install -e .
+      - run: python -m kmgym.triggers --major ${{ matrix.major }} --out triggers-${{ matrix.major }}.json
+      - if: failure()
+        run: docker logs kestra 2>&1 | tail -80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "triggers-${{ matrix.major }}", path: "triggers-${{ matrix.major }}.json" }
