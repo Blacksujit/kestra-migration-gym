@@ -1,6 +1,6 @@
 # Spec 07: flows with inputs in `kmgym check`
 
-Status: draft (2026-12-25), not approved.
+Status: approved (2026-12-25). The section "To confirm on real servers" comes first; nothing in `kmgym check` is built before it.
 
 ## Question
 

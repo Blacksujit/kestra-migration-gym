@@ -8,6 +8,7 @@ import base64
 import json
 import pathlib
 import re
+import secrets
 import threading
 import time
 import urllib.error
@@ -93,10 +94,21 @@ def namespace_of(source):
     return match.group(1).strip("\"'")
 
 
-def start_execution(namespace, flow_id):
-    boundary = "probe"
-    return call("POST", f"/executions/{namespace}/{flow_id}", f"--{boundary}--\r\n".encode(),
-                f"multipart/form-data; boundary={boundary}")
+def form(fields):
+    """(body, content type) of a multipart form. `fields` is a list of (name, value) pairs of text."""
+    parts = [(name.encode(), value.encode()) for name, value in fields]
+    if any(re.search(rb'[\r\n"]', name) for name, _ in parts):
+        raise ValueError("a form field name cannot contain quotes or line breaks")
+    boundary = b"probe"
+    while any(boundary in value for _, value in parts):  # a value must not be able to end its own field
+        boundary = b"probe" + secrets.token_hex(16).encode()
+    body = b"".join(b'--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n' % (boundary, name, value)
+                    for name, value in parts)
+    return body + b"--%s--\r\n" % boundary, f"multipart/form-data; boundary={boundary.decode()}"
+
+
+def start_execution(namespace, flow_id, inputs=()):
+    return call("POST", f"/executions/{namespace}/{flow_id}", *form(inputs))
 
 
 def wait_state(execution_id):
