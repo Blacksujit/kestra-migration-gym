@@ -1,0 +1,87 @@
+# Spec 08: flows with a Flow trigger in `kmgym check`
+
+Status: draft, not approved. Nothing is built.
+
+## Question
+
+Can someone check that a migrated flow still starts when another flow ends, and only then?
+
+## Why
+
+`kmgym check` refuses every flow with `triggers`. That is where most differences were: of the maintainers' test flows, 20 of 36 with a Flow trigger never started after the migration, against 1 of 17 different among flows started by hand (paper, section 5). Many of them are failure alerts. An alert that never starts looks the same as a week without failures.
+
+Flow triggers come first. Schedules need a backfill over a window that depends on the cron, and one test flow took about 20 minutes on 1.3.52. Webhooks had one test flow and no difference. Each gets its own spec.
+
+## The command
+
+```
+kmgym check original.yaml migrated.yaml --fires failed.yaml --silent other.yaml
+```
+
+- `--fires FILE`: a small flow that should start yours when it ends, for example one that fails in the right namespace.
+- `--silent FILE`: a small flow that should not, for example one that fails in another namespace.
+- The user writes both. The same two files run on both versions.
+- `--fires` is required for a flow with a trigger. Without `--silent` the check still runs, and the output says: "not tested: whether the flow starts when it should not".
+
+## One run
+
+1. Before the flow is saved: a control flow with a Flow trigger must start on this server. Otherwise "it did not start" proves nothing.
+2. Save the flow and the two files, wait 10 s so that the trigger is registered.
+3. Run `--silent` to its end, wait 10 s.
+4. Run `--fires` to its end, wait up to 60 s for the flow to start and end, then 5 s for a second start.
+5. Repeat 3 and 4 (`--repeats`, default 2).
+
+The waits are the ones of the Flow trigger tests (spec 04, amendments 6 to 9). Each start is assigned to `--fires` or `--silent` by the execution id in its trigger data, not by time.
+
+An alert often contains the id of the failed execution, which is new on every run. The ids of the executions in this run, and timestamps, are replaced by `<upstream>`, `<execution>` and `<time>` before comparing, and the output says so.
+
+## Verdicts
+
+| what happens | verdict |
+|---|---|
+| the original does not start after `--fires` | `no verdict`: the file does not match the trigger |
+| the original starts after `--silent` | `no verdict`: the file is not a silent one |
+| the migrated flow never starts after `--fires` | `different` |
+| the migrated flow starts after `--silent` | `different` |
+| the migrated flow starts in some runs and not in others | `no verdict`, with the advice to use more `--repeats` |
+| it starts a different number of times, or its calls or end state differ | `different` |
+| one of the two files is refused by a version, or does not end | `no verdict` |
+| the control flow does not start, or a start cannot be assigned | `no verdict` |
+
+The fifth row is there because one test flow missed one of two repeats on 2.1.1 and then started in 12 of 12 extra runs. We do not know why (paper, section 5.4), so one miss is not enough to blame a migration.
+
+## Not in this version
+
+- Schedules, webhooks and other triggers, and flows with more than one trigger: refused with a clear message. In our corpus 1 of 36 flows has more than one.
+- Triggers that wait for two flows. 2 of 36 need that. They would come out as "the original does not start", so the message mentions it.
+- `--input` for a flow with a trigger: refused, because the trigger supplies the inputs.
+- `--fires` and `--silent` files that have inputs or triggers, or that call the recorder. The rules for allowed tasks apply to them too.
+- Writing the two files for the user.
+
+## To confirm on real servers first
+
+1. One control flow with a Flow trigger that both versions accept and start.
+2. A second and third run on the same server start the flow again, also when the trigger has a time window.
+3. A flow whose trigger matches its own namespace does not start itself without end.
+
+## Code
+
+A new module for the steps above, using `_downstream` and `_upstream_of` from `probe.py`. `compare.py` already grades a `negative` part in a record, so its rules should not change. Records and results of earlier runs stay as they are.
+
+## Tests
+
+- **Without Docker**: each row of the table; a late start after `--silent`; two starts for one run; the id replacement; a search error is never read as "did not start"; every refusal happens before Docker is used; flows without triggers behave as today.
+- **Real servers, in CI**, with `corpus/k2/slack_failure_alert`:
+
+| migrated flow | files | expected exit code |
+|---|---|---|
+| output of the open fix #15 | right | 0 |
+| output of `kestra-migrate` 2.6.14 (never starts) | right | 1 |
+| a version without the namespace filter (starts too often) | right | 1 |
+| output of the open fix #15 | swapped | 2 |
+
+- **Old behaviour**: the 11 commands in `check.yml` keep their exit codes.
+
+## Done when
+
+The CI flows give the expected exit codes, the run time per flow is measured and written in the README, and the README text is shown to the user before merging.
