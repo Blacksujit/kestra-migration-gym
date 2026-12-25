@@ -1,5 +1,6 @@
 Notebooks:
 
+0. `00_how_it_works.ipynb`: start here. Follows one flow through the whole system, from the original file to the verdict. Replay only. Ready.
 1. `01_the_problem.ipynb`: a migrated flow that Kestra 2.x accepts and runs to `SUCCESS`, yet behaves differently. Ready.
 2. `02_the_grader.ipynb`: which grader checks matter. Five graders, each adding one check, scored on the stored run, plus a mutation analysis of the grader. Replay only. Ready.
 3. `03_the_official_tool.ipynb`: how flows rewritten by `kestra-migrate` behave on 2.1.1, recounted from the raw records of seven CI runs. Replay only. Ready.
