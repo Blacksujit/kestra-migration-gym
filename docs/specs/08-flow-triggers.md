@@ -1,6 +1,6 @@
 # Spec 08: flows with a Flow trigger in `kmgym check`
 
-Status: approved (2026-12-25). The three questions about the servers are answered by runs 51831003296 and 51833777288. The command is built (`check.py`) and tested with fakes; its four CI cases have not run yet.
+Status: approved (2026-12-25). The three questions about the servers are answered by runs 51831003296 and 51833777288. The command is built (`check.py`), and its four CI cases gave the expected exit codes in run 51843132497.
 
 ## Question
 
@@ -103,7 +103,9 @@ In `check.py`, because the steps share its errors, recorder and start and wait f
 | a version without the namespace filter (starts too often) | right | 1 |
 | output of the open fix #15 | swapped | 2 |
 
-- **Old behaviour**: the 11 commands in `check.yml` keep their exit codes.
+Run 51843132497, with 1.3.52 and 2.1.1, gave these four exit codes. Without the download of the images, the third took 2 min 25 s and the second 4 min 22 s, because the check waits 60 s in each run for a start that never comes. No case has a short window, so the longer wait of step 3 is tested with fakes only.
+
+- **Old behaviour**: the 11 commands in `check.yml` keep their exit codes. They did in the same run.
 
 ## Done when
 

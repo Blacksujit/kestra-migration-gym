@@ -43,7 +43,26 @@ verdict: different
 
 The exit code is 0 for `same`, 1 for `different` and 2 for `no verdict`. The first run downloads two Kestra images. After that, a short flow takes about half a minute.
 
-If the flow has inputs, give their values with `--input customer=acme`, once per input. Inputs you leave out keep their defaults. Flows with triggers, and inputs of type `FILE` or `SECRET`, are not supported yet. Tasks that could touch a real service are refused unless you allow them; see `kmgym check --help`.
+If the flow has inputs, give their values with `--input customer=acme`, once per input. Inputs you leave out keep their defaults. Inputs of type `FILE` or `SECRET` are not supported yet. Tasks that could touch a real service are refused unless you allow them; see `kmgym check --help`.
+
+If the flow starts when another flow ends (a Flow trigger), write a small flow that should start yours and one that should not, and give both:
+
+```
+kmgym check original.yaml migrated.yaml --fires failed.yaml --silent other.yaml
+```
+
+This is a real result for a failure alert, migrated by `kestra-migrate` 2.6.14:
+
+```
+original                                  migrated
+! POST /e?m=send&x=<execution> ...        -
+! ended SUCCESS                           did not start
+The migrated flow never started after --fires.
+
+verdict: different
+```
+
+This takes about two and a half minutes, or four and a half if the migrated flow never starts. A trigger with a window under 150 seconds takes longer. `--silent` is optional. Other triggers, and flows with more than one trigger, are not supported yet.
 
 **No Docker?** Replay the stored records of a CI run instead, or open [notebook 01](notebooks/01_the_problem.ipynb):
 
