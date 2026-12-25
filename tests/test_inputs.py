@@ -1,4 +1,6 @@
 """The form that carries flow inputs, and the flows of the inputs probe."""
+import json
+import pathlib
 import re
 from email import message_from_bytes
 
@@ -6,6 +8,8 @@ import pytest
 import yaml
 
 from kmgym import inputs, probe
+
+RUN = pathlib.Path(__file__).parents[1] / "results/2026-12-25_run51825111130/inputs"
 
 
 def parse(fields):
@@ -39,3 +43,26 @@ def test_every_case_is_a_flow_with_the_inputs_it_names(name, major):
     assert set(re.findall(r"inputs\.([\w.]+?)(?:\.k)? ", body)) == set(declared)
     assert {n for n, _ in fields} - set(declared) == ({"ghost"} if name == "unknown_name" else set())
     assert ("BOOLEAN" in declared.values()) == (major == "v1" and section is inputs.BASIC)
+
+
+def recorded(major):
+    records = json.loads((RUN / f"inputs-{major}.json").read_text(encoding="utf-8"))
+    assert records.keys() == inputs.CASES.keys()
+    assert all(len(r["runs"]) == inputs.REPEATS and len({run["got"] for run in r["runs"]}) == 1 for r in records.values())
+    return {name: r["runs"][0]["got"] for name, r in records.items()}
+
+
+def test_the_recorded_run_held_every_prediction():
+    for major in ("v1", "v2"):
+        for name, got in recorded(major).items():
+            assert inputs.CASES[name][3] in (None, got)
+
+
+def test_the_two_versions_differ_only_where_spec_07_says():
+    v1, v2 = recorded("v1"), recorded("v2")
+    assert {name: (v1[name], v2[name]) for name in v1 if v1[name] != v2[name]} == {
+        "wrong_bool": ("[acme][5][false][local]", "refused"),
+        "empty_text": ("refused", "[][5][true][local]"),
+    }
+    assert v1["unknown_name"] == v1["defaults"]
+    assert v1["same_name_twice"].startswith("[two]")

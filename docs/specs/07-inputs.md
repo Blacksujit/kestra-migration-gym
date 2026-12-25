@@ -1,6 +1,6 @@
 # Spec 07: flows with inputs in `kmgym check`
 
-Status: approved (2026-12-25). The section "To confirm on real servers" comes first; nothing in `kmgym check` is built before it.
+Status: approved (2026-12-25). The questions about the servers are answered (run 51825111130); `kmgym check` is not changed yet.
 
 ## Question
 
@@ -37,15 +37,25 @@ kmgym check original.yaml migrated.yaml --input customer=acme --input limit=5
 - Different values for the two versions, and several sets of values in one command.
 - Triggers. The message for them stays as it is.
 
-## To confirm on real servers before building
+## Confirmed on real servers
 
-Docker is not installed on the development machine, so this needs one run in Actions.
+Run 51825111130, Kestra 1.3.52 and 2.1.1, each case twice with the same result (`src/kmgym/inputs.py`, records in `results/2026-12-25_run51825111130/inputs`). In the first run (51824713915) every started flow failed, because the probe sent its text with a content type that no other flow here uses. That run is not used.
 
-1. Both versions take inputs as form fields named after the input.
-2. The status code and message for a missing required input and for a value of the wrong type, on both versions.
-3. What each version does with a field that is not an input of the flow.
+1. Both versions take inputs as form fields named after the input, also for a name with a dot. Quotes, line breaks, non-ASCII text and a 40,000 character value arrive unchanged. `SELECT`, `FLOAT`, `DATETIME`, `JSON` and `ARRAY` work as text.
+2. Both answer 422 for a missing required input, a wrong `INT` and a wrong `SELECT` value. 1.3 puts the reason in `message`, 2.x in `detail`.
+3. Both ignore a field that is not an input of the flow, without an error. So a typing mistake in `--input` would go unnoticed: the command has to check the names itself, before Docker is used.
+4. When a name is sent twice, both use the last value.
 
-If an answer differs from the table above, this spec is changed first.
+Two answers differ between the versions:
+
+| sent | 1.3.52 | 2.1.1 |
+|---|---|---|
+| `maybe` for a boolean input | starts, and reads it as `false` | refuses it (422) |
+| an empty value for a required text input | refuses it as missing (422) | starts, with an empty text |
+
+An empty value for an `INT` with a default gives the default on both.
+
+The table of verdicts covers these answers and stays as it is. One addition: `_refusal` in `check.py` reads only `message` today, so for 2.x it prints the whole answer. It has to read `detail` too.
 
 ## Tests
 
