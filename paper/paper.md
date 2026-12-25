@@ -72,7 +72,7 @@ The original's runs are the reference. A migration counts as the same when, in e
 2. it ends in the reference state, or in a different state that we have pinned by name as a known version change;
 3. it makes the same calls in the same order.
 
-The reference is checked too. If its repeats disagree, or if it made no calls, the case is not graded as a pass. An error in the harness is reported as an error, never as a difference.
+The reference is checked too. If its repeats disagree, or if it made no calls, the case is not graded as a pass. An error in the harness is reported as an error, never as a difference. A run that hits the time limit gives no result.
 
 Algorithm 1 gives the core of the procedure. A run record `r` holds `saved`, `state` and `calls`, where `calls` is an ordered list. `O` holds the records of the original and `M` those of the migration.
 
@@ -82,7 +82,8 @@ input:  O, M    run records of the original and of the migration
         pin     the end state of a known version change, or none
 output: same, different or not gradable
 
-1  if any record in O or M is malformed or a harness error: return not gradable
+1  if any record in O or M is malformed, a harness error
+   or cut off by the time limit:                         return not gradable
 2  if the records in O differ in state or calls:            return not gradable
 3  ref = O[1]
 4  if ref.calls is empty:                                   return not gradable
@@ -151,7 +152,7 @@ Three of the four broken migrations are saved, end in the same state as the orig
 
 ### 3.2 Removing one check at a time
 
-We also removed each check from the grader in turn, twelve in total, and ran a set of attack tests against each weakened version. The tests imitate wrong or malformed results, such as missing calls, swapped order, or one bad repeat among good ones. Every one of the twelve weakened graders failed at least one test [C5]. We wrote the attacks by hand, so this shows that each check does some work, not that the grader cannot be fooled.
+We also removed each check from the grader in turn, thirteen in total, and ran a set of attack tests against each weakened version. The tests imitate wrong or malformed results, such as missing calls, swapped order, or one bad repeat among good ones. Every one of the thirteen weakened graders failed at least one test [C5]. We wrote the attacks by hand, so this shows that each check does some work, not that the grader cannot be fooled.
 
 ## 4. The official migration tool
 
