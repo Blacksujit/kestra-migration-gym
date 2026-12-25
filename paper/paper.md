@@ -112,7 +112,7 @@ Many flows are started by an event, so we also test whether they start when they
 | evaluation | question | data | runs of each | measure |
 |---|---|---|---|---|
 | grader ablation (3.1) | which checks separate good from broken? | 9 migrations of 4 flows | 2 | broken caught, correct rejected |
-| grader mutation (3.2) | is every check needed? | 12 weakened graders | 1 | weakened graders detected |
+| grader mutation (3.2) | is every check needed? | 13 weakened graders | 1 | weakened graders detected |
 | validation (4.1) | does validation find what the tool misses? | 126 flows rewritten by the tool | 1 | rejected without a warning |
 | started by hand (4.2) | same behaviour? | 17 flows | 10, one flow 60 | calls, order, end state |
 | Flow trigger (4.2) | does it start when it should, and only then? | 36 flows | 2 | started or not, message text |
@@ -165,7 +165,7 @@ We first checked validation alone. Of the 126 rewritten flows, 2.1.1 accepts 105
 We then ran the flows we could test with a recorder. Flows that need a real outside service were left out. Every exclusion in the groups below is listed with its reason in the repository.
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["413 test flows of the tool"] --> B["126 rewritten by the tool"]
     B --> V["Check 1: does 2.1.1 accept it?"]
     B --> R["Check 2: does it behave the same?"]
@@ -338,5 +338,5 @@ AI tools were used to help write the code and the text; the author is responsibl
 9. L. Liu et al. MigrationBench: Repository-Level Code Migration Benchmark from Java 8. arXiv:2505.09569, 2025.
 10. S. Li et al. CodePivot: Bootstrapping Multilingual Transpilation in LLMs via Reinforcement Learning without Parallel Corpora. arXiv:2604.18027, 2026.
 11. Y. Zhong et al. Chat2Workflow: A Benchmark for Generating Executable Visual Workflows with Natural Language. arXiv:2604.19667, 2026.
-12. W. M. McKeeman. Differential Testing for Software. Digital Technical Journal 10(1), 1998.
+12. W. M. McKeeman. Differential Testing for Software. Digital Technical Journal 10(1), 100-107, 1998.
 13. R. A. DeMillo, R. J. Lipton, F. G. Sayward. Hints on Test Data Selection: Help for the Practicing Programmer. Computer 11(4), 1978. doi:10.1109/C-M.1978.218136.

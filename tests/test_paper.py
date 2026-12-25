@@ -61,3 +61,10 @@ def test_every_cited_run_is_in_the_ledger():
     runs = set(re.findall(r"\b5\d{10}\b", PAPER))
     assert runs
     assert all(run in ledger for run in runs)
+
+
+def test_mutation_count_matches_the_latest_table():
+    table = sorted((ROOT / "results" / "mutation").glob("*.md"))[-1].read_text(encoding="utf-8")
+    n = len(re.findall(r"^\| M\d+ \|", table, re.M))
+    assert f"{n} of {n} mutants killed" in table
+    assert f"| {n} weakened graders |" in PAPER
