@@ -1,0 +1,41 @@
+{
+ "image": "kestra/kestra@sha256:47809a7d609b61ee1c70867a7995815a14629492c9bb75ff2a0ee0c36242a3f0",
+ "database": "h2",
+ "got": {
+  "rounds": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "other": 0
+ },
+ "round_ids": [
+  [
+   "2Jl3RCwrNj3U2cTi02IlWD",
+   "1Gt8yx68i1jTzzDYxRa9Lx"
+  ],
+  [
+   "7SvLaaByBcwEDW20ct6bCt",
+   "7j0rv3rkb2DIYf1HPheDU1"
+  ],
+  [
+   "2IugGL77RTQUPIOuNBloLJ",
+   "2wz8CkOmuUigRys5Sz9gQu"
+  ]
+ ],
+ "started_by": {
+  "4k3BVY8DVeoLiKoW1Uj3FH": "1Gt8yx68i1jTzzDYxRa9Lx",
+  "7lW4OE4XyGSxKkyb0fZkRW": "7j0rv3rkb2DIYf1HPheDU1",
+  "RNaKu5OMT5w2N1JErKKrK": "2wz8CkOmuUigRys5Sz9gQu"
+ },
+ "problem": null
+}
