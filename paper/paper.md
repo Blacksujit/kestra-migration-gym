@@ -32,9 +32,29 @@ This paper contributes:
 
 - a harness that runs both versions of a flow on real servers and compares their recorded effects (section 2);
 - a test of which checks matter, on nine migrations and by mutation of the grader (section 3);
-- a study of the official tool on its own test flows, with the cause of most differences (section 4).
+- a study of the official tool on its own test flows, with the cause of most differences (section 4);
+- a record of what failed on the way, in our approach and in our harness, and what we changed (section 5).
 
 ## 2. Method
+
+```mermaid
+flowchart TD
+    A["Original flow, written for 1.3"] --> B["Migration: by tool, agent or hand"]
+    B --> C["Migrated flow, for 2.x"]
+    A --> D["Replace outside services with recorder calls, the same way in both"]
+    C --> D
+    D --> E["Kestra 1.3.52 runs the original"]
+    D --> F["Kestra 2.1.1 runs the migration"]
+    E --> G["Recorder: calls in order of arrival"]
+    F --> G
+    G --> H["Run records: saved, end state, calls"]
+    H --> I{"Grader, Algorithm 1"}
+    I --> J["same"]
+    I --> K["different"]
+    I --> L["not gradable"]
+```
+
+**Figure 1.** The harness. Both versions run on real servers, several times each, and only the records reach the grader.
 
 ### 2.1 Running and recording
 
@@ -86,11 +106,24 @@ Many flows are started by an event, so we also test whether they start when they
 - **Schedules** are tested by backfill: the server replays a fixed past window and we record the date of each run. Windows were fixed before any run. A control flow without a condition must fire on every tick of its window.
 - **Webhooks** are called with a matching body, a different value, a missing key, no body, and a wrong webhook key.
 
-### 2.4 Keeping the results honest
+### 2.4 The evaluations
+
+| evaluation | question | data | runs of each | measure |
+|---|---|---|---|---|
+| grader ablation (3.1) | which checks separate good from broken? | 9 migrations of 4 flows | 2 | broken caught, correct rejected |
+| grader mutation (3.2) | is every check needed? | 12 weakened graders | 1 | weakened graders detected |
+| validation (4.1) | does validation find what the tool misses? | 126 flows rewritten by the tool | 1 | rejected without a warning |
+| started by hand (4.2) | same behaviour? | 17 flows | 10, one flow 60 | calls, order, end state |
+| Flow trigger (4.2) | does it start when it should, and only then? | 36 flows | 2 | started or not, message text |
+| schedule (4.2) | same dates, same text? | 26 flows | 2 | dates and text |
+| webhook (4.2) | same calls accepted? | 1 flow, 5 kinds of call | 5 | started or not |
+| operators (4.3) | same value? | 17 expressions | 1 | rendered value |
+
+### 2.5 Keeping the results honest
 
 Predictions for the schedule, webhook and operator tests were written down before their first run. Wrong predictions and dropped cases are recorded in the repository. Raw records are committed, and tests recompute the published counts from them.
 
-The harness itself failed several times, for example by saving a flow before the server was ready to run it. Such runs are listed in the specification with their cause and are not used as evidence.
+Runs in which the harness failed are not used as evidence. Section 5 lists them.
 
 ## 3. Which checks matter
 
@@ -130,6 +163,23 @@ We first checked validation alone. Of the 126 rewritten flows, 2.1.1 accepts 105
 
 We then ran the flows we could test with a recorder. Flows that need a real outside service were left out. Every exclusion in the groups below is listed with its reason in the repository.
 
+```mermaid
+flowchart TD
+    A["413 test flows of the tool"] --> B["126 rewritten by the tool"]
+    B --> V["Check 1: does 2.1.1 accept it?"]
+    B --> R["Check 2: does it behave the same?"]
+    V --> V1["105 accepted"]
+    V --> V2["17 rejected, all with a warning from the tool"]
+    V --> V3["4 left out: original already invalid"]
+    R --> R1["by hand: 16 of 17 same"]
+    R --> R2["Flow trigger: 16 of 36 same"]
+    R --> R3["schedule: 20 of 26 same"]
+    R --> R4["webhook: 1 of 1 same"]
+    R --> R5["not run: needs a real service, or excluded with a reason"]
+```
+
+**Figure 2.** What happened to the tool's test flows. The first check finds nothing that the tool had not warned about. The second finds the differences explained below.
+
 ### 4.2 Results
 
 | how the flow starts | tested | same behaviour | claim |
@@ -167,7 +217,53 @@ The loop mapping in the agent skill was fixed by the maintainers after our repor
 - We searched 122 issues in two Kestra repositories. None gave a new case. Public reports of migration mistakes are rare, so we cannot show from issues that users ask for such a grader.
 - The migration guide describes a change in how parallel tasks react to a failure. In our test flows both versions gave the same recorded result.
 
-## 5. Related work
+### 4.6 How this can be used
+
+- **Teams that upgrade Kestra.** The causes above are a list of things to look for: Flow triggers that filter on state, `TimeBetween` and `Not` conditions, and `??` followed by a filter. A trigger that silently stops firing is the costly case, because no failed run points to it. In our tests this hit failure alerts: an alert that never fires looks the same as a week without failures.
+- **Maintainers of the migration tool.** The runs repeat in CI, so the harness can show whether a fix restores the 1.3 behaviour. It did so for the maintainers' open fix, for 18 of 18 flows [C11(b)-K2].
+- **People who evaluate coding agents.** The grader gives a verdict from behaviour, without a reference solution to compare text with.
+
+This is not a finished product. A user's own flow has to be adapted by hand, so that its outside calls go to the recorder, and nobody outside this project has yet used the harness on their own flows, as far as we know.
+
+## 5. What failed, and what we changed
+
+### 5.1 Finding test cases
+
+We tried four sources before we had enough cases:
+
+| approach | result | what we did next |
+|---|---|---|
+| write cases by hand, from upstream reports and our own ideas | 4 flows, 9 migrations | enough to test the grader, too few to say anything about a tool |
+| search 690 public example flows | 288 use a changed construct, 0 can be tested with a recorder alone | recorded as a negative result |
+| search 122 public issues | 0 new cases | recorded as a negative result |
+| use the migration tool's own test flows | 126 rewritten flows | the study in section 4 |
+
+### 5.2 The harness
+
+A harness that runs real servers can produce differences of its own. These did, and each one would have looked like a finding:
+
+| what we saw | cause | what we changed |
+|---|---|---|
+| a trigger was missed in the first run on a fresh server | the flow was saved just before the server's executor had started; the API already answered | run one plain flow to its end before saving any case |
+| the first event came about 40 ms after the flow was saved | a trigger that is not registered yet cannot fire, so "did not fire" proved nothing | wait 10 s after saving; the earlier negative results are not used |
+| a search reported one execution but returned an empty list | most likely an index that lagged behind; not reproduced on its own | repeat the search up to 5 times, then report a harness error, never "did not fire" |
+| schedule runs hit the time limit, then the server shut down | very slow ticks on 1.3.52, then a database lock timeout while deleting a flow | at most 8 flows per server, delete at the end on 1.3.52, a longer limit |
+| a flow failed on both versions and the job still passed | a namespace that the flow needs did not exist | create it, and fail the job when an original never reaches its end |
+| our own corrected schedule gave 35 dates instead of 56 | Kestra reads a number with a leading zero as octal | rewrite the expression in our control; predictions unchanged |
+
+The first two rows changed how we read every trigger result. "It did not fire" is evidence only when the server was ready, the trigger was registered, and a run that should fire it was tried.
+
+### 5.3 Our own predictions
+
+- We expected the log-reading flow to fail on 2.1.1 because of missing credentials, as the tool's warning suggests. That was wrong. It fails because it sometimes counts its own log line [C11(b)-K1].
+- We expected a difference in how parallel tasks react to a failure, because the migration guide describes one. Both versions gave the same recorded result, so we removed the cases.
+- All schedule date counts came out as predicted, but we did not foresee the three flows that send different text [C11(b)-K3].
+
+### 5.4 Still unsolved
+
+One trigger flow missed one of two repeats on 2.1.1, before we added the wait. It then fired in 12 of 12 extra runs, 6 of them without the wait. So the wait does not explain the miss, and we do not know the cause [C11(b)-K2].
+
+## 6. Related work
 
 We searched arXiv and OpenAlex with eight queries, under a protocol fixed beforehand, and screened 813 records. We found no published work that grades the migration of a workflow by running the old and the new version and comparing recorded outside effects together with their order and the end state [C7].
 
@@ -183,7 +279,7 @@ This is a weak "not found". The queries returned only 2 of 5 papers we already k
 
 What we add is the combination, for workflows: outside effects, their order and the end state, compared automatically over repeated runs on both real servers.
 
-## 6. Limits
+## 7. Limits
 
 - **One engine, one version jump.** We tested only Kestra 1.3.52 to 2.1.1.
 - **Not user flows.** The flows in section 4 are the maintainers' test flows, chosen by them to exercise the tool. The counts are not a failure rate.
@@ -191,9 +287,9 @@ What we add is the combination, for workflows: outside effects, their order and 
 - **Replaced tasks.** Tasks that call real services become recorder calls. Errors inside those tasks are not seen.
 - **Effects only.** A difference that causes no recorded call, no change in order and no change of end state is missed. The webhook status is an example that we recorded but do not grade.
 - **The grader can be gamed.** A flow that hard-codes the expected calls passes. In a case without a pinned state, a record copied from 1.3 cannot be told apart from a real 2.x run. This matters if the grader is used to score or train models.
-- **Few repeats.** Trigger and schedule cases ran twice per version. In an earlier run, one trigger flow missed one of its two repeats on 2.1.1. It then fired in 12 of 12 extra runs, and we cannot explain the miss [C11(b)-K2].
+- **Few repeats.** Trigger and schedule cases ran twice per version. One missed trigger remains unexplained (section 5.4).
 
-## 7. Reproducing the results
+## 8. Reproducing the results
 
 The stored records can be graded again with Python 3.10 or newer, without Docker:
 
@@ -222,10 +318,10 @@ The mutation test of section 3.2 is `scripts/mutation.py`.
 
 AI tools were used to help write the code and the text; the author is responsible for the content.
 
-## 8. Future work
+## 9. Future work
 
 - **More real migrations.** Pairs of flows from actual upgrades are what this study lacks most.
-- **Language models.** We have no results on how often models make these mistakes. The harness can grade their output as it is, but the weaknesses in section 6 should be addressed first.
+- **Language models.** We have no results on how often models make these mistakes. The harness can grade their output as it is, but the weaknesses in section 7 should be addressed first.
 - **Other engines.** The method needs two versions that can run side by side and a way to record effects. We have not tried it elsewhere.
 
 ## References
