@@ -1,5 +1,6 @@
 """The midnight test: its zone, its flows, and how it counts and judges starts. No server is used here."""
 import datetime
+import json
 import pathlib
 
 import pytest
@@ -118,3 +119,14 @@ def test_the_workflow_runs_both_versions_three_times():
     text = (pathlib.Path(__file__).parents[1] / ".github/workflows/midnight.yml").read_text(encoding="utf-8")
     matrix = yaml.safe_load(text)["jobs"]["run"]["strategy"]["matrix"]
     assert matrix["run"] == [1, 2, 3] and [s["major"] for s in matrix["server"]] == ["v1", "v2"]
+
+
+def test_the_recorded_run_misses_starts_only_on_2_and_only_until_the_loop_ran():
+    folder = pathlib.Path(__file__).parents[1] / "results/2026-12-26_run51836764749/midnight"
+    after = {}
+    for path in sorted(folder.glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        major = path.stem.split("-")[1]
+        assert midnight.problem(major, record["got"]) is None and record["silent_ended_s"] < -300
+        after.setdefault(major, []).append(record["got"]["after"])
+    assert after == {"v1": [ALL] * 3, "v2": [[0, 0, 0, 0, 1], [0, 0, 0, 0, 1], [0, 0, 1, 1, 1]]}

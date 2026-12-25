@@ -1,0 +1,79 @@
+{
+ "midnight": 1798227540,
+ "after_s": [
+  3,
+  15,
+  30,
+  45,
+  75
+ ],
+ "server_time": "2026-12-25T23:52:51.612654+04:21",
+ "silent_ended_s": -413.3,
+ "ended_s": [
+  4.4,
+  15.6,
+  30.6,
+  45.6,
+  75.5
+ ],
+ "got": {
+  "before": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "after": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "other": 0
+ },
+ "ids": {
+  "before": [
+   "6uXElIM7kuYW7L7FoBO0kj",
+   "3PQcSGWVh9TJYcFoqlE73t",
+   "4rCTRHtgmbdmwjvICr7vo0",
+   "58WpxdaomVloVjbXSwmloF",
+   "5BPUIbtyXZzm3WcllYpDlN"
+  ],
+  "after": [
+   "4EbVhS1hdAoSeKDitwstVc",
+   "5wQ0MjvgwvcU4pQgjNcU75",
+   "2vTm4crWOFrcNN0jqW30rb",
+   "3lJVh7vbFWeIWOEEc60tK3",
+   "2CC9LhvGiY7qBKsEODEEaP"
+  ]
+ },
+ "started_by": {
+  "5jsEcga4XVd1VSW2w9Ue2F": [
+   3,
+   "6uXElIM7kuYW7L7FoBO0kj"
+  ],
+  "fNpbIwd0zJrjuswF7aGnS": [
+   15,
+   "3PQcSGWVh9TJYcFoqlE73t"
+  ],
+  "6azo2YBIZsq2lhfM5eUKs": [
+   30,
+   "4rCTRHtgmbdmwjvICr7vo0"
+  ],
+  "1XS2pznqqFGydqyVoQM5Ba": [
+   45,
+   "58WpxdaomVloVjbXSwmloF"
+  ],
+  "3FejJ35VWH9A1JQRn811Ge": [
+   75,
+   "5BPUIbtyXZzm3WcllYpDlN"
+  ],
+  "1djY1nA9GC2l49FwLceUXB": [
+   75,
+   "2CC9LhvGiY7qBKsEODEEaP"
+  ]
+ },
+ "problem": null
+}

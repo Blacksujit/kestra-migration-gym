@@ -74,7 +74,16 @@ One answer differs between the versions: a window of 5 s. Starts after the flow 
 | the silent flow, 75 s earlier | 3 of 3 | 3 of 3 |
 | no silent flow | 3 of 3 | 3 of 3 |
 
-The first row is from both runs, the other two are from the second run, with the prediction written before it. So on 2.1.1 the silent flow does prevent the start, and only for a limited time. This fits what we read in the source: any ended execution opens a window, and on 2.1.1 a window that has ended is ignored until a loop deletes it, every 60 s, while 1.3.52 replaces it at once. The runs do not show the loop itself, and we have not tested whether the default window of one day has the same gap when it ends.
+The first row is from both runs, the other two are from the second run, with the prediction written before it. So on 2.1.1 the silent flow does prevent the start, and only for a limited time. This fits what we read in the source: any ended execution opens a window, and on 2.1.1 a window that has ended is ignored until a loop deletes it, every 60 s, while 1.3.52 replaces it at once. The runs do not show the loop itself.
+
+The default window of one day has the same gap just after midnight (run 51836764749, `src/kmgym/midnight.py`, three new servers per version, 1.3.53 and 2.1.2). Five flows without a `window` each started once before midnight, then an unrelated flow ran. After midnight their flows ran at different times:
+
+| seconds after midnight | 3 | 15 | 30 | 45 | 75 |
+|---|---|---|---|---|---|
+| 1.3.53, starts in 3 servers | 3 | 3 | 3 | 3 | 3 |
+| 2.1.2, starts in 3 servers | 0 | 0 | 1 | 1 | 3 |
+
+On 2.1.2 no start was missed after the first one that worked, which fits a loop that runs every 60 s. A check that runs over midnight of the server can therefore be wrong on 2.x.
 
 For `kmgym check` this means that `--silent` itself can prevent the start after `--fires` on 2.x when the window is short. That is why step 3 waits 75 s then: up to 60 s until the loop runs, and time to spare. The check gets slower for these flows, but it does not blame the migration for something `--silent` caused.
 
