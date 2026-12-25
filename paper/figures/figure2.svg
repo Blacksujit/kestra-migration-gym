@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="530" viewBox="0 0 920 530" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker></defs>
+<rect width="920" height="530" fill="#ffffff"/>
+<rect x="30" y="30" width="400" height="74" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="230.0" y="62" text-anchor="middle" font-size="19" font-weight="600" fill="#111827">413 test flows</text>
+<text x="230.0" y="86" text-anchor="middle" font-size="16" fill="#374151">of the tool</text>
+<rect x="490" y="30" width="400" height="74" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="690.0" y="62" text-anchor="middle" font-size="19" font-weight="600" fill="#111827">126 rewritten</text>
+<text x="690.0" y="86" text-anchor="middle" font-size="16" fill="#374151">by the tool</text>
+<line x1="430" y1="67" x2="488" y2="67" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<path d="M690 104V130H230V152" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<line x1="690" y1="104" x2="690" y2="152" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="154" width="400" height="74" rx="8" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2"/>
+<text x="230.0" y="186" text-anchor="middle" font-size="19" font-weight="600" fill="#111827">Check 1</text>
+<text x="230.0" y="210" text-anchor="middle" font-size="16" fill="#374151">does 2.1.1 accept it?</text>
+<rect x="490" y="154" width="400" height="74" rx="8" fill="#e6f4ea" stroke="#2e7d4f" stroke-width="2"/>
+<text x="690.0" y="186" text-anchor="middle" font-size="19" font-weight="600" fill="#111827">Check 2</text>
+<text x="690.0" y="210" text-anchor="middle" font-size="16" fill="#374151">does it behave the same?</text>
+<rect x="30" y="246" width="400" height="44" rx="6" fill="#ffffff" stroke="#3b6fd4" stroke-width="1.5"/>
+<text x="46" y="274" font-size="16" fill="#374151">accepted</text>
+<text x="414" y="274" text-anchor="end" font-size="17" font-weight="600" fill="#111827">105</text>
+<rect x="30" y="300" width="400" height="44" rx="6" fill="#ffffff" stroke="#3b6fd4" stroke-width="1.5"/>
+<text x="46" y="328" font-size="16" fill="#374151">rejected, all with a warning from the tool</text>
+<text x="414" y="328" text-anchor="end" font-size="17" font-weight="600" fill="#111827">17</text>
+<rect x="30" y="354" width="400" height="44" rx="6" fill="#ffffff" stroke="#3b6fd4" stroke-width="1.5"/>
+<text x="46" y="382" font-size="16" fill="#374151">left out: original already invalid</text>
+<text x="414" y="382" text-anchor="end" font-size="17" font-weight="600" fill="#111827">4</text>
+<rect x="490" y="246" width="400" height="44" rx="6" fill="#ffffff" stroke="#2e7d4f" stroke-width="1.5"/>
+<text x="506" y="274" font-size="16" fill="#374151">started by hand</text>
+<text x="874" y="274" text-anchor="end" font-size="17" font-weight="600" fill="#111827">16 of 17 same</text>
+<rect x="490" y="300" width="400" height="44" rx="6" fill="#ffffff" stroke="#2e7d4f" stroke-width="1.5"/>
+<text x="506" y="328" font-size="16" fill="#374151">Flow trigger</text>
+<text x="874" y="328" text-anchor="end" font-size="17" font-weight="600" fill="#111827">16 of 36 same</text>
+<rect x="490" y="354" width="400" height="44" rx="6" fill="#ffffff" stroke="#2e7d4f" stroke-width="1.5"/>
+<text x="506" y="382" font-size="16" fill="#374151">schedule</text>
+<text x="874" y="382" text-anchor="end" font-size="17" font-weight="600" fill="#111827">20 of 26 same</text>
+<rect x="490" y="408" width="400" height="44" rx="6" fill="#ffffff" stroke="#2e7d4f" stroke-width="1.5"/>
+<text x="506" y="436" font-size="16" fill="#374151">webhook</text>
+<text x="874" y="436" text-anchor="end" font-size="17" font-weight="600" fill="#111827">1 of 1 same</text>
+<text x="490" y="484" font-size="15" fill="#374151">The other flows were not run: they need a real</text>
+<text x="490" y="504" font-size="15" fill="#374151">service, or were excluded with a reason.</text>
+</svg>

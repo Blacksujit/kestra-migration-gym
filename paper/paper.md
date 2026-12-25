@@ -37,22 +37,7 @@ This paper contributes:
 
 ## 2. Method
 
-```mermaid
-flowchart TD
-    A["Original flow, written for 1.3"] --> B["Migration: by tool, agent or hand"]
-    B --> C["Migrated flow, for 2.x"]
-    A --> D["Replace outside services with recorder calls, the same way in both"]
-    C --> D
-    D --> E["Kestra 1.3.52 runs the original"]
-    D --> F["Kestra 2.1.1 runs the migration"]
-    E --> G["Recorder: calls in order of arrival"]
-    F --> G
-    G --> H["Run records: saved, end state, calls"]
-    H --> I{"Grader, Algorithm 1"}
-    I --> J["same"]
-    I --> K["different"]
-    I --> L["not gradable"]
-```
+![The original flow is migrated, outside services are replaced by recorder calls in both versions, each version runs on its own Kestra server, and the grader compares the recorded runs.](figures/figure1.png)
 
 **Figure 1.** The harness. Both versions run on real servers, several times each, and only the records reach the grader.
 
@@ -164,20 +149,7 @@ We first checked validation alone. Of the 126 rewritten flows, 2.1.1 accepts 105
 
 We then ran the flows we could test with a recorder. Flows that need a real outside service were left out. Every exclusion in the groups below is listed with its reason in the repository.
 
-```mermaid
-flowchart LR
-    A["413 test flows of the tool"] --> B["126 rewritten by the tool"]
-    B --> V["Check 1: does 2.1.1 accept it?"]
-    B --> R["Check 2: does it behave the same?"]
-    V --> V1["105 accepted"]
-    V --> V2["17 rejected, all with a warning from the tool"]
-    V --> V3["4 left out: original already invalid"]
-    R --> R1["by hand: 16 of 17 same"]
-    R --> R2["Flow trigger: 16 of 36 same"]
-    R --> R3["schedule: 20 of 26 same"]
-    R --> R4["webhook: 1 of 1 same"]
-    R --> R5["not run: needs a real service, or excluded with a reason"]
-```
+![Of 413 test flows the tool rewrites 126. Check 1: 105 accepted, 17 rejected, 4 left out. Check 2, same behaviour: 16 of 17 started by hand, 16 of 36 with a Flow trigger, 20 of 26 on a schedule, 1 of 1 by webhook.](figures/figure2.png)
 
 **Figure 2.** What happened to the tool's test flows. The first check finds nothing that the tool had not warned about. The second finds the differences explained below.
 

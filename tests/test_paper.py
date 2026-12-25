@@ -68,3 +68,24 @@ def test_mutation_count_matches_the_latest_table():
     n = len(re.findall(r"^\| M\d+ \|", table, re.M))
     assert f"{n} of {n} mutants killed" in table
     assert f"| {n} weakened graders |" in PAPER
+
+
+def test_figures_exist_and_are_images():
+    assert "```mermaid" not in PAPER  # shown as raw code wherever GitHub's diagram frame is blocked
+    figures = re.findall(r"^!\[.+\]\((figures/.+\.png)\)$", PAPER, re.M)
+    assert len(figures) == 2
+    for name in figures:
+        assert (ROOT / "paper" / name).read_bytes().startswith(b"\x89PNG")
+
+
+def test_figure_2_matches_the_text():
+    svg = (ROOT / "paper" / "figures" / "figure2.svg").read_text(encoding="utf-8")
+    alt = re.search(r"^!\[(.+)\]\(figures/figure2\.png\)$", PAPER, re.M).group(1)
+    rows = re.findall(r"^\| [^|]+ \| (\d+) \| (\d+) \| \[C11\(b\)-K\d\] \|$", PAPER, re.M)
+    assert re.findall(r">(\d+) of (\d+) same<", svg) == [(same, tested) for tested, same in rows]
+    assert re.findall(r"(\d+) of (\d+)", alt) == [(same, tested) for tested, same in rows]
+    total, rewritten = re.search(r"Of (\d+) files, the tool rewrites (\d+)", PAPER).groups()
+    accepted, rejected, left_out = re.search(r"accepts (\d+) and rejects (\d+), and (\d+) were left out", PAPER).groups()
+    assert re.findall(r">(\d+)(?: test flows| rewritten)?<", svg) == [total, rewritten, accepted, rejected, left_out]
+    assert f"Of {total} test flows the tool rewrites {rewritten}" in alt
+    assert f"{accepted} accepted, {rejected} rejected, {left_out} left out" in alt
