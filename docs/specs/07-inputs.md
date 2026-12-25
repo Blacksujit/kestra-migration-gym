@@ -1,6 +1,6 @@
 # Spec 07: flows with inputs in `kmgym check`
 
-Status: approved (2026-12-25). The questions about the servers are answered (run 51825111130) and `kmgym check --input` is built; its run on real servers in CI is still open.
+Status: built (2026-12-25). The questions about the servers are answered by run 51825111130. The CI flows below gave the expected exit codes in run 51826963062.
 
 ## Question
 
