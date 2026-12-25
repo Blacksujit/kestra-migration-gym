@@ -75,7 +75,7 @@ namespace: {NAMESPACE}
     type: io.kestra.plugin.core.http.Request
     method: POST
     uri: "http://localhost:9000/e?m={name}&x={{{{ execution.id }}}}"
-    contentType: text/plain; charset=utf-8
+    contentType: text/plain
     body: "{body}"
 """
 
@@ -96,6 +96,8 @@ def start(name):
     time.sleep(1)
     with probe.LOCK:
         bodies = [r["body"] for r in probe.RAW if r["m"] == name]
+    if record["state"] != "SUCCESS":
+        record["log"] = str(probe.call("GET", f"/logs/{answer['id']}?minLevel=WARN")[1])[:3000]
     return {**record, "bodies": bodies, "got": bodies[0] if len(bodies) == 1 else None}
 
 
