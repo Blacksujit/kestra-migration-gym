@@ -87,7 +87,7 @@ The `allow_failure` good variants end `SUCCESS` instead of `WARNING` because nei
 
 </details>
 
-Method, failures and full limits are in the [paper draft](paper/paper.md). Every number here has a row in [`paper/CLAIMS.md`](paper/CLAIMS.md) with its CI run and sample size.
+Method, failures and full limits are in the [paper](paper/paper.md). Every number here has a row in [`paper/CLAIMS.md`](paper/CLAIMS.md) with its CI run and sample size.
 
 ## Limits
 
