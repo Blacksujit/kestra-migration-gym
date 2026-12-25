@@ -46,6 +46,8 @@ These are the maintainers' test flows, not user flows, so the numbers are not a 
 
 Also worth knowing before you upgrade: Kestra 2.x reads `a ?? b | f` as `a ?? (b | f)`, while 1.3.52 reads it as `(a ?? b) | f`. The flow saves and succeeds on both and can produce a different value. Brackets around the `??` part give the 1.3.52 value on both ([#77](https://github.com/kestra-io/kestra2-flow-migration/issues/77)).
 
+The full study, with diagrams, method, failures and limits, is in the [paper draft](paper/paper.md).
+
 Every number above has a row in [`paper/CLAIMS.md`](paper/CLAIMS.md) with its CI run, sample size and limits.
 
 ## Why "it validates" is not enough
