@@ -1,0 +1,23 @@
+id: nightly_orders
+namespace: shop.orders
+variables:
+  label: nightly
+  region: eu
+tasks:
+  - id: start
+    type: io.kestra.plugin.core.http.Request
+    uri: "http://localhost:9000/e?m=start-{{ vars.label ?? vars.region | upper }}"
+  - id: each_order
+    type: io.kestra.plugin.core.flow.Loop
+    values: ["o1", "o2", "o3"]
+    concurrencyLimit: 1
+    tasks:
+      - id: charge
+        type: io.kestra.plugin.core.http.Request
+        uri: "http://localhost:9000/e?m=charge-{{ item.value }}"
+      - id: ship
+        type: io.kestra.plugin.core.http.Request
+        uri: "http://localhost:9000/e?m=ship-{{ item.value }}"
+  - id: report
+    type: io.kestra.plugin.core.http.Request
+    uri: "http://localhost:9000/e?m=report-{{ vars.region }}"

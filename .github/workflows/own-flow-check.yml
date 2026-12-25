@@ -1,0 +1,48 @@
+name: own-flow-check
+# One-off: follows "Test your own flow" in the README, on one machine, with flows that are not in cases/.
+on: push
+permissions:
+  contents: read
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -e .
+      - name: Step 1, put the flows in cases/
+        run: cp -r a1/orders_* cases/ && df -h /
+      - name: Step 3, Kestra 1.3
+        run: |
+          docker run -d --name kestra --network host -e KESTRA_CONFIGURATION='
+          kestra:
+            server:
+              basic-auth:
+                username: admin@kestra.io
+                password: Admin1234!
+          ' kestra/kestra:v1.3.52 server local
+          time python -m kmgym.probe --major v1 --out v1.json
+      - name: Stop it as the README says, then see if 2.x starts under the same name
+        run: |
+          docker stop kestra
+          docker run -d --name kestra --network host kestra/kestra:v2.1.1 server local && echo "REUSE OK" || echo "NAME CONFLICT"
+          docker rm -f kestra
+      - name: Step 3, Kestra 2.x
+        run: |
+          docker run -d --name kestra --network host -e KESTRA_CONFIGURATION='
+          kestra:
+            server:
+              basic-auth:
+                username: admin@kestra.io
+                password: Admin1234!
+          ' kestra/kestra:v2.1.1 server local
+          time python -m kmgym.probe --major v2 --out v2.json
+          df -h /
+      - name: Step 4, compare
+        run: python -m kmgym.compare v1.json v2.json
+      - name: Records of the new flows
+        if: always()
+        run: python a1/show.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: records, path: "v*.json" }
