@@ -1,6 +1,6 @@
 # Spec 08: flows with a Flow trigger in `kmgym check`
 
-Status: approved (2026-12-25). Nothing is built yet; the three questions under "To confirm on real servers first" come first.
+Status: approved (2026-12-25). The three questions about the servers are answered by run 51831003296. The command is not built yet.
 
 ## Question
 
@@ -58,11 +58,17 @@ The fifth row is there because one test flow missed one of two repeats on 2.1.1 
 - `--fires` and `--silent` files that have inputs or triggers, or that call the recorder. The rules for allowed tasks apply to them too.
 - Writing the two files for the user.
 
-## To confirm on real servers first
+## Confirmed on real servers
 
-1. One control flow with a Flow trigger that both versions accept and start.
-2. A second and third run on the same server start the flow again, also when the trigger has a time window.
-3. A flow whose trigger matches its own namespace does not start itself without end.
+Run 51831003296, Kestra 1.3.52 and 2.1.1, three rounds per case (`src/kmgym/triggers.py`, records in `results/2026-12-26_run51831003296/triggers`). A round runs the silent flow, waits 10 s, then runs the flow that should start ours.
+
+1. A Flow trigger with only `states: [SUCCESS]` is the same text for both versions, and both start it once per round. This is the control flow. It listens to every flow on the server, so it is deleted before the user's flow is saved.
+2. With a window of one day (the default) or one hour, both versions start the flow once in every round and never after the silent flow.
+3. A flow whose trigger matches its own namespace starts once per round and never starts itself.
+
+One answer differs between the versions. With a window of 5 s, 1.3.52 started the flow in 3 of 3 rounds and 2.1.1 in 0 of 3. A likely cause, from reading the source: on 2.1.1 any ended execution opens a window, and a window that has ended is ignored until a loop deletes it, every 60 s. 1.3.52 replaces it at once. This is not proven: we have no run yet that shows a 5 s window starting a flow on 2.1.1 when no older window is in the way.
+
+For `kmgym check` this means that `--silent` itself can prevent the start after `--fires` on 2.x when the window is short. How to handle that is open.
 
 ## Code
 

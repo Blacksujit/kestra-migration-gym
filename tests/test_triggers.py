@@ -1,8 +1,13 @@
 """The flows of the Flow trigger probe (spec 08), and how it counts starts. No server is used here."""
+import json
+import pathlib
+
 import pytest
 import yaml
 
 from kmgym import probe, triggers
+
+RUN = pathlib.Path(__file__).parents[1] / "results/2026-12-26_run51831003296/triggers"
 
 
 class Server:
@@ -99,3 +104,11 @@ def test_a_flow_that_stays_on_the_server_gives_no_answer(monkeypatch):
     Server(monkeypatch)
     monkeypatch.setattr(probe, "delete_flow", lambda *key: {"flow": key[1], "status": 500})
     assert triggers.run_case("control", "v2")["got"] is None
+
+
+def test_the_recorded_run_differs_only_for_the_short_window():
+    v1, v2 = ({name: record["got"] for name, record in
+               json.loads((RUN / f"triggers-{major}.json").read_text(encoding="utf-8")).items()} for major in ("v1", "v2"))
+    assert v1 == dict.fromkeys(v1, triggers.AS_WANTED)
+    assert v2 == {**v1, "window_short": {"rounds": [[0, 0]] * 3, "other": 0}}
+    assert set(v1) == {"control", "window_day", "window_hour", "window_short", "own_namespace"}
