@@ -1,6 +1,6 @@
 # Spec 08: flows with a Flow trigger in `kmgym check`
 
-Status: approved (2026-12-25). The three questions about the servers are answered by runs 51831003296 and 51833777288. The command is not built yet.
+Status: approved (2026-12-25). The three questions about the servers are answered by runs 51831003296 and 51833777288. The command is built (`check.py`) and tested with fakes; its four CI cases have not run yet.
 
 ## Question
 
@@ -27,7 +27,7 @@ kmgym check original.yaml migrated.yaml --fires failed.yaml --silent other.yaml
 
 1. Before the flow is saved: a control flow with a Flow trigger must start on this server. Otherwise "it did not start" proves nothing.
 2. Save the flow and the two files, wait 10 s so that the trigger is registered.
-3. Run `--silent` to its end, wait 10 s. If the trigger of either flow has a window shorter than 75 s, wait 75 s instead, on both versions, and say so in the output (decided 2026-12-26, reason below).
+3. Run `--silent` to its end, wait 10 s. If the trigger of either flow has a window shorter than 150 s, wait the length of the window plus 70 s instead, on both versions, and say so in the output (reason below). Without `--silent` the same wait comes between two runs of `--fires`.
 4. Run `--fires` to its end, wait up to 60 s for the flow to start and end, then 5 s for a second start.
 5. Repeat 3 and 4 (`--repeats`, default 2).
 
@@ -85,15 +85,15 @@ The default window of one day has the same gap just after midnight (run 51836764
 
 On 2.1.2 no start was missed after the first one that worked, which fits a loop that runs every 60 s. A check that runs over midnight of the server can therefore be wrong on 2.x.
 
-For `kmgym check` this means that `--silent` itself can prevent the start after `--fires` on 2.x when the window is short. That is why step 3 waits 75 s then: up to 60 s until the loop runs, and time to spare. The check gets slower for these flows, but it does not blame the migration for something `--silent` caused.
+For `kmgym check` this means that `--silent` itself can prevent the start after `--fires` on 2.x when the window is short. That is why step 3 waits longer then: until the window has ended, up to 60 s until the loop runs, and 10 s to spare. For the 5 s window that was tested this is 75 s. The first decision (2026-12-26) was 75 s for every window shorter than 75 s. That is too short for a window of 60 s, which can end 60 s after `--silent` and then stay for another 60 s, so the wait now depends on the window. With a window of 150 s or more, two repeats cannot both fall into the gap, and one miss is `no verdict`. Only the 5 s window was run on real servers; the rest follows from the source. The check gets slower for these flows, but it does not blame the migration for something `--silent` caused.
 
 ## Code
 
-A new module for the steps above, using `_downstream` and `_upstream_of` from `probe.py`. `compare.py` already grades a `negative` part in a record, so its rules should not change. Records and results of earlier runs stay as they are.
+In `check.py`, because the steps share its errors, recorder and start and wait functions, using `_downstream` and `_upstream_of` from `probe.py`. `compare.py` already grades a `negative` part in a record, so its rules should not change. Records and results of earlier runs stay as they are.
 
 ## Tests
 
-- **Without Docker**: each row of the table; a late start after `--silent`; the 75 s wait for a short window, and only then; two starts for one run; the id replacement; a search error is never read as "did not start"; every refusal happens before Docker is used; flows without triggers behave as today.
+- **Without Docker**: each row of the table; a late start after `--silent`; the longer wait for a short window, and only then; two starts for one run; the id replacement; a search error is never read as "did not start"; every refusal happens before Docker is used; flows without triggers behave as today.
 - **Real servers, in CI**, with `corpus/k2/slack_failure_alert`:
 
 | migrated flow | files | expected exit code |

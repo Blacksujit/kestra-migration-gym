@@ -8,6 +8,7 @@ on:
       - "src/kmgym/compare.py"
       - "src/kmgym/probe.py"
       - "tests/flows/**"
+      - "corpus/k2/slack_failure_alert/**"
       - "pyproject.toml"
       - ".github/workflows/check.yml"
 permissions:
@@ -63,3 +64,29 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: kept, path: /tmp/kept }
+  triggers:  # spec 08
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install .
+      - name: Flow triggers with a known answer
+        run: |
+          expect() {
+            want=$1; shift
+            echo "::group::expect exit $want: $*"
+            rc=0
+            (cd /tmp && time kmgym check "$@") || rc=$?
+            echo "::endgroup::"
+            echo "exit $rc, expected $want"
+            [ "$rc" = "$want" ] && [ -z "$(docker ps -aq)" ]
+          }
+          A=$PWD/corpus/k2/slack_failure_alert F=$PWD/tests/flows
+          # The output of the open fix kestra2-flow-migration#15, then of kestra-migrate 2.6.14 (never starts).
+          expect 0 "$A/v1.yaml" "$A/v2_good_pr15.yaml" --fires "$A/upstream.yaml" --silent "$A/upstream_neg.yaml" --out /tmp/kept
+          expect 1 "$A/v1.yaml" "$A/v2_observed_kestra_migrate.yaml" --fires "$A/upstream.yaml" --silent "$A/upstream_neg.yaml"
+          expect 1 "$A/v1.yaml" "$F/alert_v2_everywhere.yaml" --fires "$A/upstream.yaml" --silent "$A/upstream_neg.yaml"
+          expect 2 "$A/v1.yaml" "$A/v2_good_pr15.yaml" --fires "$A/upstream_neg.yaml" --silent "$A/upstream.yaml"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kept-triggers, path: /tmp/kept }

@@ -1,0 +1,19 @@
+# corpus/k2/slack_failure_alert/v2_good_pr15.yaml without its namespace filter: it starts too often.
+id: slack-failure-alert
+namespace: company.monitoring
+
+tasks:
+  - id: send
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=send&x={{ execution.id }}"
+    contentType: text/plain
+    body: "executionId={{ trigger.executionId }}"
+
+triggers:
+  - id: listen
+    type: io.kestra.plugin.core.trigger.Flow
+    dependsOn:
+      - states:
+          - FAILED
+          - WARNING

@@ -1,7 +1,9 @@
 """Run one 1.3 flow and its migrated version on real servers and say if they still do the same thing.
 
     kmgym check original.yaml migrated.yaml --input customer=acme
+    kmgym check original.yaml migrated.yaml --fires failed.yaml --silent other.yaml
 
+The second form is for flows with a Flow trigger (docs/specs/08-flow-triggers.md).
 Exit codes: 0 same, 1 different, 2 no verdict (the run says nothing about the migration).
 """
 import argparse
@@ -33,6 +35,15 @@ DOCKER_S = 120
 QUIET_S = 1  # wait after an execution ends, so a late call is not counted for the next run
 MAX_BODY = 10_000_000
 HOST_ALIAS = "kmgym-recorder"
+
+FLOW_TRIGGER = "io.kestra.plugin.core.trigger.Flow"
+CONDITION = "io.kestra.plugin.core.condition."
+# 2.x ignores a trigger window that has ended until a loop deletes it, every 60 s (spec 08). `--silent` opens one, so
+# with a short window `--fires` has to wait until it is gone. With a longer one at most one repeat can be missed.
+SHORT_WINDOW_S = 150
+WINDOW_GONE_S = 70  # after the end of the window: 60 s for the loop and 10 s to spare
+WINDOW_KEYS = {"window", "lookback", "every"}
+DURATION = re.compile(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)(?:\.\d+)?S)?)?", re.I)
 
 RECORDER_URL = re.compile(r"http://(?:localhost|127\.0\.0\.1):9000(?=[/?\"'\s]|$)", re.M)
 PLUGIN_TYPE = re.compile(r"[a-zA-Z]\w*(\.\w+)+")
@@ -93,8 +104,11 @@ def load_flow(path, allowed):
     for key in ("id", "namespace"):
         if not isinstance(flow.get(key), str) or not re.fullmatch(r"[\w.-]+", flow[key]):
             raise NoVerdict(f"{path}: the flow needs a plain text '{key}' at the top level")
-    if flow.get("triggers"):
-        raise NoVerdict(f"{path}: flows with 'triggers' are not supported yet. Remove that section to test only the tasks")
+    triggers = flow.get("triggers")
+    if triggers and not (isinstance(triggers, list) and len(triggers) == 1 and isinstance(triggers[0], dict)
+                         and triggers[0].get("type") == FLOW_TRIGGER):
+        raise NoVerdict(f"{path}: these 'triggers' are not supported yet, only a single one of type {FLOW_TRIGGER}. "
+                        "Remove that section to test only the tasks")
     for item in _inputs(flow):
         for kind in (item.get("type"), item.get("itemType")):
             if str(kind).upper() in REFUSED_INPUTS:
@@ -140,12 +154,56 @@ def parse_inputs(options, *flows):
     return list(given.items())
 
 
+def window_seconds(flow):
+    """The shortest window written in the triggers of a flow, or None. Without one, Kestra uses a day."""
+    found = []
+    for item in _dicts(flow.get("triggers")):
+        for key in WINDOW_KEYS & item.keys():
+            match = DURATION.fullmatch(item[key]) if isinstance(item[key], str) else None
+            if match and any(match.groups()):
+                days, hours, minutes, seconds = (int(part or 0) for part in match.groups())
+                found.append(((days * 24 + hours) * 60 + minutes) * 60 + seconds)
+    return min(found, default=None)
+
+
+def load_upstreams(args, allowed, *flows):
+    """Return (fires, silent) as (source, flow) pairs. `silent` can be None, and both are without a trigger."""
+    if not any(flow.get("triggers") for _, flow in flows):
+        if args.fires or args.silent:
+            raise NoVerdict("--fires and --silent are for flows with a Flow trigger, and neither flow has one")
+        return None, None
+    if not args.fires:
+        raise NoVerdict("a flow with a Flow trigger needs --fires FILE: a small flow that starts yours when it ends")
+    if args.input:
+        raise NoVerdict("--input cannot be used for a flow with a trigger, because the trigger supplies the inputs")
+    taken, loaded = {(flow["namespace"], flow["id"]) for _, flow in flows}, []
+    for path in (args.fires, args.silent):
+        if path is None:
+            loaded.append(None)
+            continue
+        source, flow = load_flow(path, allowed)
+        for key in ("triggers", "inputs"):
+            if flow.get(key):
+                raise NoVerdict(f"{path}: a file for --fires or --silent cannot have '{key}'")
+        if RECORDER_URL.search(source):
+            raise NoVerdict(f"{path}: a file for --fires or --silent cannot call http://localhost:9000/, "
+                            "because its calls would look like calls of your flow")
+        if (flow["namespace"], flow["id"]) in taken:
+            raise NoVerdict(f"{path}: another of the given flows has the same namespace and id. Give this one its own id")
+        taken.add((flow["namespace"], flow["id"]))
+        loaded.append((source, flow))
+    return loaded
+
+
 def _refuse_outside_calls(path, flow, allowed):
+    in_trigger = list(_dicts(flow.get("triggers")))
     for item in _dicts(flow):
         kind = item.get("type")
         if not isinstance(kind, str) or not PLUGIN_TYPE.fullmatch(kind):
             continue
         name = f"{path}: {item.get('id') or 'an entry without an id'} ({kind})"
+        if any(item is part for part in in_trigger) and (kind == FLOW_TRIGGER or kind.startswith(CONDITION)):
+            continue
         if kind not in allowed:
             raise NoVerdict(f"{name} could touch a real service, and this command runs the flow several times. "
                             f"Replace it with a call to http://localhost:9000/, or add --allow-task {kind} "
@@ -323,15 +381,19 @@ class Server:
 
 # --- running a flow ---------------------------------------------------------------------------------
 
-def _execute(namespace, flow_id, timeout, inputs=()):
+def _start(namespace, flow_id, inputs=()):
     status, execution = probe.start_execution(namespace, flow_id, inputs)
     if status in (400, 422):
         raise NotStarted(execution)
     if status >= 300 or not isinstance(execution, dict) or "id" not in execution:
         raise NoVerdict(f"Kestra did not start the flow: {status} {str(execution)[:500]}")
+    return execution["id"]
+
+
+def _wait_end(execution_id, timeout):
     deadline = time.time() + timeout
     while True:
-        state = probe._execution(execution["id"]).get("state", {}).get("current")
+        state = probe._execution(execution_id).get("state", {}).get("current")
         if state in probe.TERMINAL:
             break
         if time.time() >= deadline:
@@ -340,6 +402,10 @@ def _execute(namespace, flow_id, timeout, inputs=()):
         time.sleep(0.5)
     time.sleep(QUIET_S)
     return state
+
+
+def _execute(namespace, flow_id, timeout, inputs=()):
+    return _wait_end(_start(namespace, flow_id, inputs), timeout)
 
 
 def _check_connection(recorder):
@@ -356,19 +422,127 @@ def _check_connection(recorder):
                         "A firewall may block traffic from Docker containers to the host")
 
 
-def run_flow(image, source, flow, recorder, repeats, timeout, log_path=None, inputs=()):
+def _check_trigger(recorder):
+    """A flow that listens to every flow has to start here. Otherwise "it did not start" proves nothing."""
+    source = (f"id: control\nnamespace: kmgym.ready\ntasks:\n  - id: log\n    type: {CORE}log.Log\n    message: ok\n"
+              f"triggers:\n  - id: listen\n    type: {FLOW_TRIGGER}\n    states: [SUCCESS]\n")
+    status, body = probe.call("POST", "/flows", source.encode(), "application/x-yaml")
+    if status >= 300:
+        raise NoVerdict(f"the test server did not save a simple flow with a trigger: {status} {str(body)[:500]}")
+    time.sleep(probe.REGISTER_WAIT_S)
+    _execute("kmgym.ready", "ready", 90)
+    deadline = time.time() + probe.TRIGGER_WAIT_S
+    while not probe._downstream("kmgym.ready", "control"):
+        if time.time() >= deadline:
+            raise NoVerdict("a simple flow with a Flow trigger did not start on the test server, so this run cannot "
+                            "tell if yours works. Try again")
+        time.sleep(1)
+    # It listens to every flow, so it must be gone before the user's flows are saved.
+    if failed := probe.delete_flow("kmgym.ready", "control"):
+        raise NoVerdict(f"the test server did not delete a simple flow: {failed}")
+    recorder.take()
+
+
+class TriggerRuns:
+    """Run --silent and then --fires, and assign each start of the flow to one of them by the id in its trigger."""
+
+    def __init__(self, flow, fires, silent, silent_wait, recorder, timeout):
+        self.flow, self.fires, self.silent, self.silent_wait = flow, fires, silent, silent_wait
+        self.recorder, self.timeout = recorder, timeout
+        self.fires_ids, self.silent_ids, self.seen, self.markers = [], [], set(), []
+
+    def _new_starts(self):
+        """The new starts of the flow, each as (True if --fires started it, end state)."""
+        starts = []
+        for execution in probe._downstream(self.flow["namespace"], self.flow["id"]):
+            if execution in self.seen:
+                continue
+            owner = probe._upstream_of(execution)
+            if owner in self.fires_ids[:-1] or (owner in self.fires_ids and not self.firing):
+                raise NoVerdict(f"the flow started more than {probe.TRIGGER_WAIT_S} s after --fires had ended, "
+                                "too late to say which calls belong to it")
+            if owner not in self.fires_ids + self.silent_ids:
+                raise NoVerdict(f"the flow was started by execution {owner}, which is neither --fires nor --silent")
+            self.seen.add(execution)
+            self.markers.append((execution, "<execution>"))
+            starts.append((owner in self.fires_ids, _wait_end(execution, self.timeout)))
+        return starts
+
+    def _run_upstream(self, flow, ids):
+        try:
+            execution = _start(flow["namespace"], flow["id"])
+        except NotStarted as error:
+            raise NoVerdict(f"{flow['id']}: {error}") from error
+        ids.append(execution)
+        self.markers.append((execution, "<upstream>"))
+        _wait_end(execution, self.timeout)
+
+    def _calls(self):
+        return [probe._mark(call, self.markers) for call in self.recorder.take()]
+
+    def round(self):
+        self.firing, starts, silent_calls = False, [], []
+        if self.silent:
+            self._run_upstream(self.silent, self.silent_ids)
+            time.sleep(self.silent_wait)
+            starts += self._new_starts()
+            silent_calls = self._calls()
+        elif self.fires_ids and self.silent_wait > probe.NEGATIVE_WAIT_S:
+            time.sleep(self.silent_wait)  # the last round can have opened a window too
+        self.firing = True
+        self._run_upstream(self.fires, self.fires_ids)
+        deadline = time.time() + probe.TRIGGER_WAIT_S
+        while True:
+            starts += self._new_starts()
+            if any(by_fires for by_fires, _ in starts) or time.time() >= deadline:
+                break
+            time.sleep(1)
+        time.sleep(probe.SETTLE_S)  # a second start
+        starts += self._new_starts()
+
+        def outcome(wanted):
+            return "+".join(sorted(state for by_fires, state in starts if by_fires == wanted)) or "NOT_TRIGGERED"
+        record = {"outcome": outcome(True), "effects": self._calls()}
+        if self.silent:
+            record["negative"] = {"outcome": outcome(False), "effects": silent_calls}
+        return record
+
+
+def _run_triggered(flow, upstreams, silent_wait, recorder, repeats, timeout):
+    fires, silent = upstreams
+    for source, upstream in filter(None, upstreams):
+        status, answer = probe.call("POST", "/flows", source.encode(), "application/x-yaml")
+        if status >= 300:
+            raise NoVerdict(f"Kestra did not save {upstream['id']}, a file for --fires or --silent: {_reason(answer)}")
+    time.sleep(probe.REGISTER_WAIT_S)
+    runs = TriggerRuns(flow, fires[1], silent and silent[1], silent_wait, recorder, timeout)
+    records = []
+    for n in range(repeats):
+        say(f"  run {n + 1} of {repeats}")
+        records.append({"save_status": 200, **runs.round()})
+    return records
+
+
+def run_flow(image, source, flow, recorder, repeats, timeout, log_path=None, inputs=(), upstreams=None, silent_wait=0):
     """Return one record per run, in the format that kmgym.compare reads."""
     pull(image)
     say(f"Starting {image}")
     try:
         with Server(image, log_path):
             _check_connection(recorder)
+            if upstreams:
+                _check_trigger(recorder)
             body = RECORDER_URL.sub(recorder.url, source).encode()
             status, answer = probe.call("POST", "/flows", body, "application/x-yaml")
             if status in (400, 422):
-                return [{"save_status": status, "outcome": "REJECTED", "detail": answer}]
+                rejected = {"save_status": status, "outcome": "REJECTED", "detail": answer}
+                if upstreams and upstreams[1]:
+                    rejected["negative"] = {"outcome": "REJECTED"}
+                return [rejected]
             if status >= 300:
                 raise NoVerdict(f"Kestra could not save the flow: {status} {str(answer)[:500]}")
+            if upstreams:
+                return _run_triggered(flow, upstreams, silent_wait, recorder, repeats, timeout)
             records = []
             for n in range(repeats):
                 say(f"  run {n + 1} of {repeats}")
@@ -390,6 +564,10 @@ def _reason(answer):
     return str(text or answer)[:1500]
 
 
+def _started_after_silent(records):
+    return any(r.get("negative", {}).get("outcome") not in (None, "NOT_TRIGGERED", "REJECTED") for r in records)
+
+
 def _not_started(records):
     return next((r for r in records if r["outcome"] == "NOT_STARTED"), None)
 
@@ -401,6 +579,12 @@ def check_reference(records):
     if refused := _not_started(records):
         raise NoVerdict(f"the old version did not start the original flow: {_reason(refused['detail'])}. "
                         "Give the values of its inputs with --input NAME=VALUE")
+    if _started_after_silent(records):
+        raise NoVerdict("the original flow starts after --silent, so that file is not one that should leave it alone")
+    if all(r["outcome"] == "NOT_TRIGGERED" for r in records):
+        raise NoVerdict("the original flow did not start after --fires, so that file does not match its trigger. "
+                        "Compare the namespace, id, labels and end state. A trigger that waits for two flows is not "
+                        "supported yet")
     if any(r != records[0] for r in records):
         shown = "\n".join(f"  run {n}: {r['outcome']} {json.dumps(r['effects'])[:600]}" for n, r in enumerate(records, 1))
         raise NoVerdict("the original flow does something different on each run, so there is nothing to compare with. "
@@ -421,6 +605,10 @@ def verdict(old, new):
         return same, [f"The new version refused the migrated flow: {_reason(new[0]['detail'])}"]
     if refused := _not_started(new):
         return same, [f"The new version did not start the migrated flow: {_reason(refused['detail'])}"]
+    silent_started, missed = _started_after_silent(new), [r["outcome"] == "NOT_TRIGGERED" for r in new]
+    if any(missed) and not all(missed) and not silent_started:
+        raise NoVerdict(f"the migrated flow started after --fires in {missed.count(False)} of {len(new)} runs. This "
+                        "happened once to a correct migration, so it is not enough to blame this one. Use more --repeats")
     # Show a run that differs, if there is one.
     got = next((r for r in new if (r["outcome"], r["effects"]) != (want["outcome"], want["effects"])), new[0])
     lines = [f"{'original':<40}  migrated"]
@@ -430,7 +618,12 @@ def verdict(old, new):
         # json.dumps keeps control characters in a recorded call away from the terminal.
         left, right = ("-" if x is None else json.dumps(x, ensure_ascii=False)[1:-1][:200] for x in (left, right))
         lines.append(f"{mark}{left:<38}  {right}")
-    lines.append(f"{'  ' if want['outcome'] == got['outcome'] else '! '}{'ended ' + want['outcome']:<38}  ended {got['outcome']}")
+    ended = "did not start" if got["outcome"] == "NOT_TRIGGERED" else f"ended {got['outcome']}"
+    lines.append(f"{'  ' if want['outcome'] == got['outcome'] else '! '}{'ended ' + want['outcome']:<38}  {ended}")
+    if all(missed):
+        lines.append("The migrated flow never started after --fires.")
+    if silent_started:
+        lines.append("The migrated flow started after --silent. The original did not.")
     if any(r != new[0] for r in new):
         lines.append("The migrated flow does not do the same thing on each run.")
     if same and want["outcome"] != "SUCCESS":
@@ -463,11 +656,19 @@ def check(args):
     new_source, new_flow = load_flow(args.migrated, allowed)
     if not RECORDER_URL.search(old_source):
         raise NoVerdict(f"{args.original} never calls http://localhost:9000/, so there is nothing to compare")
+    fires, silent = load_upstreams(args, allowed, (args.original, old_flow), (args.migrated, new_flow))
     inputs = parse_inputs(args.input, (args.original, old_flow), (args.migrated, new_flow))
+    silent_wait = probe.NEGATIVE_WAIT_S
+    longest = max((w for w in map(window_seconds, (old_flow, new_flow)) if w is not None and w < SHORT_WINDOW_S), default=None)
+    if longest is not None:
+        silent_wait = longest + WINDOW_GONE_S
     out = _out_dir(args.out)
     docker("version", "--format", "{{.Server.Version}}")
     recorder = start_recorder()
     say("Calls to http://localhost:9000 are sent to the recorder of this run")
+    if fires and silent_wait > probe.NEGATIVE_WAIT_S:
+        say(f"The trigger has a window of {longest} s, so there is a wait of {silent_wait} s before --fires: 2.x can miss "
+            "a start for up to 60 s after a window has ended")
     if inputs:
         say(f"Inputs sent to both versions: {', '.join(name for name, _ in inputs)}")
     try:
@@ -475,7 +676,8 @@ def check(args):
         for major, image, source, flow in (("v1", args.old_image, old_source, old_flow),
                                            ("v2", args.new_image, new_source, new_flow)):
             log_path = out / f"kestra-{major}.log" if out else None
-            records.append(run_flow(image, source, flow, recorder, args.repeats, args.timeout, log_path, inputs))
+            records.append(run_flow(image, source, flow, recorder, args.repeats, args.timeout, log_path, inputs,
+                                    (fires, silent) if fires else None, silent_wait))
             if out:
                 (out / f"{major}.json").write_text(json.dumps(records[-1], indent=2), encoding="utf-8")
             if major == "v1":
@@ -485,6 +687,10 @@ def check(args):
         recorder.server_close()
     same, lines = verdict(*records)
     print("\n".join(lines))
+    if fires:
+        print("Execution ids and times are shown as <upstream>, <execution> and <time>, and are not compared.")
+        if not silent:
+            print("Not tested: whether the flow starts when it should not (--silent).")
     print(f"\nverdict: {'same' if same else 'different'}")
     return SAME if same else DIFFERENT
 
@@ -511,6 +717,10 @@ def _parser():
                          help="value for an input of the flow, the same for both versions; can be given several times. "
                               "The other inputs keep their defaults. The value can show up in the output and in --out, "
                               "so do not use a real secret")
+    command.add_argument("--fires", metavar="FILE",
+                         help="for a flow with a Flow trigger: a small flow that starts yours when it ends")
+    command.add_argument("--silent", metavar="FILE",
+                         help="for a flow with a Flow trigger: a small flow that must not start yours when it ends")
     command.add_argument("--old-image", default=OLD_IMAGE, help="default: %(default)s")
     command.add_argument("--new-image", default=NEW_IMAGE, help="default: %(default)s")
     command.add_argument("--repeats", type=_at_least(2), default=2, help="runs per version, default %(default)s")
