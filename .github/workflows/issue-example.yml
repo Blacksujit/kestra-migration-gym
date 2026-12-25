@@ -1,0 +1,72 @@
+name: issue-example
+# The flows of the issue draft about ended windows, exactly as written there. See src/kmgym/issue_example.py.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["src/kmgym/issue_example.py", ".github/workflows/issue-example.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: h2, image: "kestra/kestra:v2.1.2", database: h2 }
+          - { name: postgres, image: "kestra/kestra:v2.1.2", database: postgres }
+          - { name: develop, image: "kestra/kestra:develop", database: h2 }
+    env:
+      DATABASE: ${{ matrix.database }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -e .
+      - run: docker pull -q ${{ matrix.image }}
+      # `develop` moves, so the record keeps the digest.
+      - run: echo "IMAGE_DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' ${{ matrix.image }})" | tee -a "$GITHUB_ENV"
+      - name: Start Kestra on H2
+        if: matrix.database == 'h2'
+        run: |
+          docker run -d --name kestra --network host -e KESTRA_CONFIGURATION='
+          kestra:
+            server:
+              basic-auth:
+                username: admin@kestra.io
+                password: Admin1234!
+          ' ${{ matrix.image }} server local
+      # Database, storage and queue as in docker-compose.yml of Kestra v2.1.2.
+      - name: Start Kestra on Postgres
+        if: matrix.database == 'postgres'
+        run: |
+          docker run -d --name postgres --network host -e POSTGRES_DB=kestra -e POSTGRES_USER=kestra -e POSTGRES_PASSWORD=k3str4 postgres:18
+          timeout 60 sh -c 'until docker exec postgres pg_isready -h localhost -d kestra -U kestra; do sleep 1; done'
+          docker run -d --name kestra --network host --user root -e KESTRA_CONFIGURATION='
+          datasources:
+            postgres:
+              url: jdbc:postgresql://localhost:5432/kestra
+              driverClassName: org.postgresql.Driver
+              username: kestra
+              password: k3str4
+          kestra:
+            server:
+              basic-auth:
+                username: admin@kestra.io
+                password: Admin1234!
+            repository:
+              type: postgres
+            storage:
+              type: local
+              local:
+                base-path: /app/storage
+            queue:
+              type: postgres
+          ' ${{ matrix.image }} server standalone
+      - run: python -m kmgym.issue_example --out issue-example-${{ matrix.name }}.json
+      - if: failure()
+        run: docker logs kestra 2>&1 | tail -80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue-example-${{ matrix.name }}
+          path: issue-example-${{ matrix.name }}.json
