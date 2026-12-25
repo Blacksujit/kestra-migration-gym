@@ -7,9 +7,10 @@ Protocol: `docs/specs/05-c7-search.md`, committed (3339e3c) before the search ra
 | rows returned by 8 queries on arXiv and OpenAlex | 961 |
 | after merging duplicates | 813 |
 | kept on title | 99 |
+| due for full text by rule 4 of the protocol | 47 |
 | full text read for the equivalence check | 2 |
 
-`records.json` holds every record, `screening.json` the record numbers kept.
+`records.json` holds every record, `screening.json` the record numbers kept and the A to E mark of each abstract, in that order (y yes, n no, u unclear from the abstract). A mark is a reading of the abstract, not a verdict on the paper.
 
 **Weak recall.** The queries return 2 of the 5 papers already in `papers/` (T2J-Bench and RepoMod-Bench). MigrationBench, CodePivot and Chat2Workflow are missed.
 
@@ -22,13 +23,13 @@ So "nobody runs the old and the new pipeline and compares them" must not be clai
 
 ## Deviations from the protocol
 
-- Titles were read cut at 108 to 125 characters, and abstracts over 900 characters as their first 330 and last 520.
-- The A to E marks of the 99 abstracts were not written down one by one.
+- Titles were read cut at 108 to 125 characters. The title screen was not repeated with full titles.
+- The A to E marks were written in a second pass over the 99 full abstracts, after records 146 and 174 had been read in full. The marks of those two follow their abstracts; the verdicts above follow the texts.
 - Several kept records have no abstract in the index (for example 121, 134, 296, 300, 308, 390, 551, 738).
 
 ## Left to do
 
-1. Record A to E for all 99, then read the full texts the protocol asks for. Likely ones: 8, 22, 114, 126, 388, 459, 546, 550, 569, 798.
+1. Read the other 45 of the 47 full texts and record a verdict for each. 483 and 488 already have notes in `papers/`. Start with 399 (the thesis that contains 146), 284, 550, 8, 546, 388, 459, 126, 114, 569, 481, 798. A text that cannot be obtained is listed as not read, never as a no.
 2. Judge the web supplement: arXiv 2608.23146 (scientific applications to workflows), arXiv 2609.23925 (MCPGen), and the SSCAD paper on Nextflow and Airflow translation (sol.sbc.org.br, article 46666).
 3. Follow the related work of record 146.
 4. Apply the decision rule, with Amendment 1 of the spec, and update C7.

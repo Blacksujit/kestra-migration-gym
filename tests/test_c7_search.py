@@ -25,3 +25,21 @@ def test_record_numbers_point_at_their_records():
 
 def test_known_item_recall_is_two_of_five():
     assert {r["arxiv"] for r in DATA["records"]} & KNOWN == {"2605.29054", "2602.22518"}
+
+
+def due_for_full_text():
+    """Rule 4 of the protocol: A is yes and at least two of B, C, D are yes or unclear."""
+    marks = {int(n): m["A-E"] for n, m in SCREEN["abstract_screen"].items()}
+    return {n for n, m in marks.items() if m[0] == "y" and sum(c != "n" for c in m[1:4]) >= 2}
+
+
+def test_every_kept_title_has_an_abstract_mark():
+    assert [int(n) for n in SCREEN["abstract_screen"]] == SCREEN["title_screen_kept"]
+    for mark in SCREEN["abstract_screen"].values():
+        assert len(mark["A-E"]) == 5 and set(mark["A-E"]) <= set("ynu") and mark["why"]
+
+
+def test_full_text_count_follows_the_rule():
+    due = due_for_full_text()
+    assert len(due) == 47 and "| 47 |" in README
+    assert set(SCREEN["full_text_read"]) <= due
