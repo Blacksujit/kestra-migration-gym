@@ -1,32 +1,63 @@
-# kmgym
+# kestra-migration-gym
 
-## What this is
+**Your migrated workflow validates and ends `SUCCESS`. Does it still do the same thing?**
 
-Migrated Kestra flows can validate and end `SUCCESS` yet behave differently.
-This repo runs the old flow on Kestra 1.3, the migrated flow on Kestra 2.x, and compares the external effects they produce.
+This repo runs a Kestra flow on 1.3 and its migrated version on 2.x, records what each one does to the outside world, and compares the two: which calls were made, in which order, and how the run ended.
 
-## Quickstart
+One example from a real run. A three-level nested loop was migrated with the mapping from Kestra's own agent skill. Kestra 2.1.1 accepted the result and ran it to `SUCCESS`:
 
-Replay the stored results of a real CI run (needs only Python):
+| | end state | what the flow sent |
+|---|---|---|
+| original on 1.3.52 | `SUCCESS` | `A-m1-x` `A-m1-y` `A-m2-x` `A-m2-y` ... |
+| migrated on 2.1.1 | `SUCCESS` | `m1-A-x` `m1-A-y` `m2-A-x` `m2-A-y` ... |
+
+The two outer loop values are swapped, and nothing in Kestra says so. We reported it ([agent-skills#80](https://github.com/kestra-io/agent-skills/issues/80)) and the maintainers fixed it ([#81](https://github.com/kestra-io/agent-skills/pull/81)).
+
+## Try it in a minute
+
+Needs only Python 3.10 or newer. It replays the stored records of a real CI run:
 
 ```
-pip install -e .[notebooks] jupyterlab
+git clone https://github.com/Blacksujit/kestra-migration-gym
+cd kestra-migration-gym
+pip install -e .
 python -m kmgym.compare results/2026-12-21_run50784414100/v1.json results/2026-12-21_run50784414100/v2.json
+```
+
+For the explained version, install the notebook extras and open [notebook 01](notebooks/01_the_problem.ipynb):
+
+```
+pip install -e ".[notebooks]" jupyterlab
 jupyter lab notebooks/01_the_problem.ipynb
 ```
 
-Start with [notebook 01](notebooks/01_the_problem.ipynb). Live mode (`KMGYM_LIVE=1`) needs Docker on Linux.
+## What we found
 
-## Findings so far
+We ran the output of Kestra's official migration tool, `kestra-migrate` 2.6.14, on the tool's own test flows. "Same" means the same recorded behaviour on 2.1.1 as the original had on 1.3.52.
 
-Real runs found the following differences in `cases/`:
+| flows | same | what differs in the rest |
+|---|---|---|
+| started by hand | 16 of 17 | `logs.Fetch` sometimes counts its own log line |
+| Flow triggers | 16 of 36 | 20 never fire: 18 from a known bug with an open fix ([#15](https://github.com/kestra-io/kestra2-flow-migration/pull/15)), 2 from a moved `states` filter ([#73](https://github.com/kestra-io/kestra2-flow-migration/issues/73)) |
+| schedules | 20 of 26 | 3 run on extra dates ([#75](https://github.com/kestra-io/kestra2-flow-migration/issues/75), [#76](https://github.com/kestra-io/kestra2-flow-migration/issues/76)), 3 send different text |
+| webhook | 1 of 1 | |
 
-- `nested_parents/`: loop value swap.
-- `sequential_order/`: reversed order.
-- `plugin_defaults/`: dropped default.
-- `allow_failure/`: known upstream change, kestra#22705.
+These are the maintainers' test flows, not user flows, so the numbers are not a failure rate for real migrations. Many flows are close copies of each other.
 
-All 9 variants from [CI run 50784414100](https://github.com/Blacksujit/kestra-migration-gym/actions/runs/50784414100) (raw data in `results/2026-12-21_run50784414100/`). Every `v2_bad*` variant is saved by 2.x, and 3 of the 4 end in the same state as on 1.3, so only their effects show the difference. The `allow_failure` good variants end `SUCCESS` instead of `WARNING` because no 2.1.1 migration can keep that state (kestra#22705); the grader pins this change.
+Also worth knowing before you upgrade: Kestra 2.x reads `a ?? b | f` as `a ?? (b | f)`, while 1.3.52 reads it as `(a ?? b) | f`. The flow saves and succeeds on both and can produce a different value. Brackets around the `??` part give the 1.3.52 value on both ([#77](https://github.com/kestra-io/kestra2-flow-migration/issues/77)).
+
+Every number above has a row in [`paper/CLAIMS.md`](paper/CLAIMS.md) with its CI run, sample size and limits.
+
+## Why "it validates" is not enough
+
+We wrote or collected 4 broken and 5 correct migrations and graded them with more and more checks:
+
+- checking only that 2.x saves the flow catches 0 of the 4 broken ones
+- adding the end state catches 1 of 4
+- adding the recorded calls and their order catches 4 of 4
+
+<details>
+<summary>All 9 variants, from <a href="https://github.com/Blacksujit/kestra-migration-gym/actions/runs/50784414100">CI run 50784414100</a></summary>
 
 | case | variant | 2.x saves it | state 1.3 / 2.x | same effects | same order |
 |---|---|---|---|---|---|
@@ -40,11 +71,37 @@ All 9 variants from [CI run 50784414100](https://github.com/Blacksujit/kestra-mi
 | sequential_order | v2_bad_default_concurrency | True | SUCCESS / SUCCESS | True | False |
 | sequential_order | v2_good | True | SUCCESS / SUCCESS | True | True |
 
+The `allow_failure` good variants end `SUCCESS` instead of `WARNING` because neither documented migration keeps that state ([kestra#22705](https://github.com/kestra-io/kestra/issues/22705)). The grader pins this one change. Two of the four broken variants come from upstream reports and two are written by us: see [`cases/PROVENANCE.md`](cases/PROVENANCE.md).
+
+</details>
+
+## Test your own flow
+
+Needs Docker on Linux. Only flows you start by hand, without inputs, and HTTP calls to the recorder are compared.
+
+1. Create `cases/<name>/v1.yaml` (your 1.3 flow) and `cases/<name>/v2_observed.yaml` (the migrated flow).
+2. Replace the tasks that touch the outside world with a GET request to `http://localhost:9000/e?m=<what to record>`.
+3. Start Kestra 1.3 as in [`probe.yml`](.github/workflows/probe.yml) and run `python -m kmgym.probe --major v1 --out v1.json`. Stop it, start 2.x, and run the same with `v2`.
+4. Run `python -m kmgym.compare v1.json v2.json`. It prints `same` or `different` for your flow.
+
+If a migration changed your flow without telling you, please [open an issue](https://github.com/Blacksujit/kestra-migration-gym/issues) with the two flows. Real cases are what this repo needs most.
+
 ## Limits
 
-- The table above covers four hand-written cases. The other results, listed in [the claims ledger](paper/CLAIMS.md), use the test flows of the `kestra-migrate` maintainers. Neither is a sample of user flows.
-- One product (Kestra).
-- One version jump (1.3 to 2.x).
-- No model baselines yet.
-- The grader compares effects only. A flow that hard-codes the reference effects scores as correct.
-- On a case without a pinned state, a run record copied from 1.3 is indistinguishable from a real 2.x run.
+- One product (Kestra) and one version jump (1.3.52 to 2.1.1).
+- The corpus is the migration tool's own test flows. Tasks that call real services are replaced by recorder calls.
+- Only recorded calls, their order and the end state are compared. A flow that hard-codes the expected calls scores as correct.
+- On a case without a pinned state, a run record copied from 1.3 cannot be told apart from a real 2.x run.
+- No results yet on how often AI models make these mistakes.
+
+## Layout
+
+- `cases/`: hand-made cases with their sources
+- `corpus/`: flows from kestra-migrate's test set, with every exclusion listed in the `SAMPLE.md` files
+- `results/`: raw records of the CI runs
+- `src/kmgym/`: the runner (`probe.py`) and the grader (`compare.py`)
+- `paper/CLAIMS.md`: each claim, its evidence and its limits
+
+## Licence
+
+Apache-2.0. Flows in `corpus/` are adapted from [kestra-io/kestra2-flow-migration](https://github.com/kestra-io/kestra2-flow-migration); see [`NOTICE`](NOTICE). This is an independent project, not affiliated with Kestra.

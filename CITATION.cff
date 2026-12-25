@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "kestra-migration-gym: comparing workflow migrations by their recorded effects"
+type: software
+authors:
+  - alias: Blacksujit
+repository-code: "https://github.com/Blacksujit/kestra-migration-gym"
+license: Apache-2.0
+version: 0.1.0

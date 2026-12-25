@@ -1,0 +1,18 @@
+kestra-migration-gym
+
+This project includes material adapted from kestra2-flow-migration
+(https://github.com/kestra-io/kestra2-flow-migration), commit
+afd42ea9e61aa228c7523e8e01ff6facade3b221.
+Copyright 2019 Kestra Technologies. Licensed under the Apache License, Version 2.0.
+
+The adapted files are the flows under corpus/ and cases/flow_trigger_prefix/.
+Changes: tasks that call outside services are replaced by calls to a local HTTP
+recorder. The change made to a flow is recorded next to it in ADAPTATION.diff
+where that file exists, and cases/PROVENANCE.md describes flow_trigger_prefix.
+
+Files named v2_observed_kestra_migrate.yaml are output of kestra-migrate 2.6.14.
+Files whose name contains pr15 are output of kestra-migrate built from pull
+request 15 of the same repository.
+
+This is an independent project. It is not affiliated with or endorsed by
+Kestra Technologies.
