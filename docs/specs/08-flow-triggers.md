@@ -27,7 +27,7 @@ kmgym check original.yaml migrated.yaml --fires failed.yaml --silent other.yaml
 
 1. Before the flow is saved: a control flow with a Flow trigger must start on this server. Otherwise "it did not start" proves nothing.
 2. Save the flow and the two files, wait 10 s so that the trigger is registered.
-3. Run `--silent` to its end, wait 10 s.
+3. Run `--silent` to its end, wait 10 s. If the trigger of either flow has a window shorter than 75 s, wait 75 s instead, on both versions, and say so in the output (decided 2026-12-26, reason below).
 4. Run `--fires` to its end, wait up to 60 s for the flow to start and end, then 5 s for a second start.
 5. Repeat 3 and 4 (`--repeats`, default 2).
 
@@ -76,7 +76,7 @@ One answer differs between the versions: a window of 5 s. Starts after the flow 
 
 The first row is from both runs, the other two are from the second run, with the prediction written before it. So on 2.1.1 the silent flow does prevent the start, and only for a limited time. This fits what we read in the source: any ended execution opens a window, and on 2.1.1 a window that has ended is ignored until a loop deletes it, every 60 s, while 1.3.52 replaces it at once. The runs do not show the loop itself, and we have not tested whether the default window of one day has the same gap when it ends.
 
-For `kmgym check` this means that `--silent` itself can prevent the start after `--fires` on 2.x when the window is short. How to handle that is open.
+For `kmgym check` this means that `--silent` itself can prevent the start after `--fires` on 2.x when the window is short. That is why step 3 waits 75 s then: up to 60 s until the loop runs, and time to spare. The check gets slower for these flows, but it does not blame the migration for something `--silent` caused.
 
 ## Code
 
@@ -84,7 +84,7 @@ A new module for the steps above, using `_downstream` and `_upstream_of` from `p
 
 ## Tests
 
-- **Without Docker**: each row of the table; a late start after `--silent`; two starts for one run; the id replacement; a search error is never read as "did not start"; every refusal happens before Docker is used; flows without triggers behave as today.
+- **Without Docker**: each row of the table; a late start after `--silent`; the 75 s wait for a short window, and only then; two starts for one run; the id replacement; a search error is never read as "did not start"; every refusal happens before Docker is used; flows without triggers behave as today.
 - **Real servers, in CI**, with `corpus/k2/slack_failure_alert`:
 
 | migrated flow | files | expected exit code |
