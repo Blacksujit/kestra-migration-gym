@@ -54,6 +54,28 @@ The original's runs are the reference. A migration counts as the same when, in e
 
 The reference is checked too. If its repeats disagree, or if it made no calls, the case is not graded as a pass. An error in the harness is reported as an error, never as a difference.
 
+Algorithm 1 gives the core of the procedure. A run record `r` holds `saved`, `state` and `calls`, where `calls` is an ordered list. `O` holds the records of the original and `M` those of the migration.
+
+```
+Algorithm 1: grade a migration by its recorded effects
+input:  O, M    run records of the original and of the migration
+        pin     the end state of a known version change, or none
+output: same, different or not gradable
+
+1  if any record in O or M is malformed or a harness error: return not gradable
+2  if the records in O differ in state or calls:            return not gradable
+3  ref = O[1]
+4  if ref.calls is empty:                                   return not gradable
+5  want = pin if there is one, else ref.state
+6  if M is empty:                                           return different
+7  for each r in M:
+8      if not r.saved or r.state != want:                   return different
+9      if r.calls != ref.calls (as ordered lists):          return different
+10 return same
+```
+
+Flows started by another flow get one more check: a run that should not start the flow must not start it, on either version.
+
 There is one pinned change. Neither of the two migrations we tried for `allowFailure` inside a loop keeps the 1.3 end state `WARNING`; both end `SUCCESS` [C6].
 
 ### 2.3 Flows started by events
@@ -153,6 +175,8 @@ This is a weak "not found". The queries returned only 2 of 5 papers we already k
 
 **Running old and new and comparing something is not new.** da Gião et al. [1] migrate CircleCI pipelines to GitHub Actions, run both, and compare cleaned logs and artifacts on five projects. Kukkuhalli [2] compares the output data of Ab Initio pipelines and their Spark versions. Soveizi et al. [3] turn scientific programs into workflows and compare output files for two applications. Saito et al. [4] replay customer queries on two versions of a query engine and compare checksums of the results. The idea of comparing the sequence of writes also exists: Josey and Poosala [5] propose it for dependency upgrades, as a design that they have not yet tested.
 
+**Known techniques we build on.** Running two versions on the same input and comparing them is differential testing [12]. Removing parts of a program to see whether the tests notice is mutation analysis [13]. We did not invent either. We apply them to migrated workflows and to the grader itself.
+
 **Code migration benchmarks run the code.** SWE Refactor Bench [6] is the closest: it records the behaviour of the original repository and checks the migrated one against it. T2J-Bench [7] compares migrated programs with outputs frozen from the original. RepoMod-Bench [8] runs hidden tests that pass on the original. MigrationBench [9] relies on builds and tests. CodePivot [10] uses output comparison as a training reward.
 
 **Workflow generation.** Chat2Workflow [11] imports generated workflows into a real platform and runs them, but there is no earlier version to compare with.
@@ -215,3 +239,5 @@ The mutation test of section 3.2 is `scripts/mutation.py`.
 9. L. Liu et al. MigrationBench: Repository-Level Code Migration Benchmark from Java 8. arXiv:2505.09569, 2025.
 10. S. Li et al. CodePivot: Bootstrapping Multilingual Transpilation in LLMs via Reinforcement Learning without Parallel Corpora. arXiv:2604.18027, 2026.
 11. Y. Zhong et al. Chat2Workflow: A Benchmark for Generating Executable Visual Workflows with Natural Language. arXiv:2604.19667, 2026.
+12. W. M. McKeeman. Differential Testing for Software. Digital Technical Journal 10(1), 1998.
+13. R. A. DeMillo, R. J. Lipton, F. G. Sayward. Hints on Test Data Selection: Help for the Practicing Programmer. Computer 11(4), 1978. doi:10.1109/C-M.1978.218136.
