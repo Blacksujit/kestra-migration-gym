@@ -79,12 +79,30 @@ The `allow_failure` good variants end `SUCCESS` instead of `WARNING` because nei
 
 ## Test your own flow
 
-Needs Docker on Linux. Only flows you start by hand, without inputs, and HTTP calls to the recorder are compared.
+Needs Python and Docker. Tested on Linux only.
 
-1. Create `cases/<name>/v1.yaml` (your 1.3 flow) and `cases/<name>/v2_observed.yaml` (the migrated flow).
-2. Replace the tasks that touch the outside world with a GET request to `http://localhost:9000/e?m=<what to record>`.
-3. Start Kestra 1.3 as in [`probe.yml`](.github/workflows/probe.yml) and run `python -m kmgym.probe --major v1 --out v1.json`. Stop it, start 2.x, and run the same with `v2`.
-4. Run `python -m kmgym.compare v1.json v2.json`. It prints `same` or `different` for your flow.
+1. In both versions of your flow, replace each task that touches the outside world with an HTTP request to `http://localhost:9000/`, with whatever you want to compare in the URL or body.
+2. Run:
+
+```
+kmgym check original.yaml migrated.yaml
+```
+
+It runs each flow twice on a fresh Kestra server and prints the calls side by side. This is a real result, for a migration that left `??` without brackets:
+
+```
+original                                  migrated
+! GET /e?m=start-NIGHTLY                  GET /e?m=start-nightly
+  GET /e?m=charge-o1                      GET /e?m=charge-o1
+  ...
+  ended SUCCESS                           ended SUCCESS
+
+verdict: different
+```
+
+The exit code is 0 for `same`, 1 for `different` and 2 for `no verdict`, with the reason. The first run downloads two Kestra images. After that, a short flow takes about half a minute.
+
+Flows with triggers or inputs are not supported yet. Tasks that could touch a real service are refused unless you allow them; see `kmgym check --help`.
 
 If a migration changed your flow without telling you, please [open an issue](https://github.com/Blacksujit/kestra-migration-gym/issues) with the two flows. Real cases are what this repo needs most.
 
@@ -101,7 +119,7 @@ If a migration changed your flow without telling you, please [open an issue](htt
 - `cases/`: hand-made cases with their sources
 - `corpus/`: flows from kestra-migrate's test set, with every exclusion listed in the `SAMPLE.md` files
 - `results/`: raw records of the CI runs
-- `src/kmgym/`: the runner (`probe.py`) and the grader (`compare.py`)
+- `src/kmgym/`: the command (`check.py`), the runner for the repo's cases (`probe.py`) and the grader (`compare.py`)
 - `paper/CLAIMS.md`: each claim, its evidence and its limits
 
 ## Licence
