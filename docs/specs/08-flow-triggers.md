@@ -1,6 +1,6 @@
 # Spec 08: flows with a Flow trigger in `kmgym check`
 
-Status: draft, not approved. Nothing is built.
+Status: approved (2026-12-25). Nothing is built yet; the three questions under "To confirm on real servers first" come first.
 
 ## Question
 
