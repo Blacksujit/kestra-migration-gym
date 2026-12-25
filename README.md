@@ -43,7 +43,7 @@ verdict: different
 
 The exit code is 0 for `same`, 1 for `different` and 2 for `no verdict`. The first run downloads two Kestra images. After that, a short flow takes about half a minute.
 
-Flows with triggers or inputs are not supported yet. Tasks that could touch a real service are refused unless you allow them; see `kmgym check --help`.
+If the flow has inputs, give their values with `--input customer=acme`, once per input. Inputs you leave out keep their defaults. Flows with triggers, and inputs of type `FILE` or `SECRET`, are not supported yet. Tasks that could touch a real service are refused unless you allow them; see `kmgym check --help`.
 
 **No Docker?** Replay the stored records of a CI run instead, or open [notebook 01](notebooks/01_the_problem.ipynb):
 

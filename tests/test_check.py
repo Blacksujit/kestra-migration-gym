@@ -10,6 +10,7 @@ import subprocess
 import types
 import urllib.error
 import urllib.request
+from email import message_from_bytes
 
 import pytest
 
@@ -37,7 +38,8 @@ class World:
         self.now, self.commands, self.containers, self.envs = 0.0, [], {"kmgym-someone-elses": "x"}, []
         self.installed, self.daemon, self.ready, self.alive, self.reachable = True, True, True, True, True
         self.save = {check.OLD_IMAGE: (200, {}), check.NEW_IMAGE: (200, {})}
-        self.on_start = lambda: None
+        self.start = {}  # image -> answer to every start of the flow, instead of running it
+        self.on_start, self.forms = lambda: None, []
         self.saved, self.states, self.recorder, self.remove_fails = [], {}, None, False
 
     def docker(self, command, env=None, **_):
@@ -82,6 +84,9 @@ class World:
             self.on_start()
             if path.endswith("/ready"):
                 return 200, self.end("SUCCESS", ["/ready"] if self.reachable else [])
+            self.forms.append((self.image, body, content_type))
+            if self.image in self.start:
+                return self.start[self.image]
             state, calls = self.runs[self.image].pop(0) if len(self.runs[self.image]) > 1 else self.runs[self.image][0]
             return 200, self.end(state, [f"/e?m={c}" for c in calls])
         return 200, {"state": {"current": self.states[path.rsplit("/", 1)[1]]}}
@@ -230,7 +235,10 @@ BAD_FLOWS = [
     ("id: x\ntasks: []\n", "needs a plain text 'namespace'"),
     ("id: ../x\nnamespace: a\n", "needs a plain text 'id'"),
     (flow_with("triggers:\n  - id: t\n    type: io.kestra.plugin.core.trigger.Schedule\n"), "'triggers' are not supported"),
-    (flow_with("inputs:\n  - id: t\n    type: STRING\n"), "'inputs' are not supported"),
+    (flow_with("inputs:\n  - id: t\n    type: FILE\n"), "input 't' has type FILE"),
+    (flow_with("inputs:\n  - id: t\n    type: SECRET\n"), "input 't' has type SECRET"),
+    (flow_with("inputs:\n  - id: t\n    type: ARRAY\n    itemType: SECRET\n"), "input 't' has type SECRET"),
+    (flow_with("inputs:\n  - id: t\n    type: STRING\n    defaults: \"{{ secret('K') }}\"\n"), "uses 'secret'"),
     (flow_with("  - id: sh\n    type: io.kestra.plugin.scripts.shell.Commands\n"), "sh (io.kestra.plugin.scripts.shell.Commands)"),
     (flow_with("errors:\n  - id: mail\n    type: io.kestra.plugin.notifications.mail.MailSend\n"), "could touch a real service"),
     (flow_with("  - id: sub\n    type: io.kestra.plugin.core.flow.Subflow\n"), "could touch a real service"),
@@ -283,6 +291,100 @@ def test_bad_options_are_refused(args):
     with pytest.raises(SystemExit) as error:
         check.main(["check", "a", "b", *args])
     assert error.value.code == 2
+
+
+# --- inputs -----------------------------------------------------------------------------------------
+
+WITH_INPUTS = flow_with("inputs:\n  - id: customer\n    type: STRING\n  - id: db.host\n    type: STRING\n    defaults: local\n")
+
+
+def sent(world):
+    """The fields of every start of the flow."""
+    starts = []
+    for image, body, content_type in world.forms:
+        parts = message_from_bytes(b"Content-Type: " + content_type.encode() + b"\r\n\r\n" + body).get_payload()
+        starts.append((image, [(p.get_param("name", header="content-disposition"), p.get_payload(decode=True).decode())
+                               for p in parts]))
+    return starts
+
+
+@pytest.mark.parametrize("value", ["acme", "", "a=b", 'say "hi"', "two\r\nlines\n", "é ☃", "--probe--\r\n", "-x", " a "])
+def test_the_same_inputs_go_to_both_versions_in_every_run(run, value):
+    world = World()
+    code, _, err = run(world, "--input", f"customer={value}", "--input", "db.host=far", old=WITH_INPUTS, new=WITH_INPUTS)
+    assert code == 0 and "Inputs sent to both versions: customer, db.host\n" in err
+    fields = [("customer", value), ("db.host", "far")]
+    assert sent(world) == [(check.OLD_IMAGE, fields)] * 2 + [(check.NEW_IMAGE, fields)] * 2
+
+
+def test_a_value_is_not_printed_by_the_command_or_given_to_docker(run):
+    world = World()
+    _, out, err = run(world, "--input", "customer=hunter2", old=WITH_INPUTS, new=WITH_INPUTS)
+    assert "hunter2" not in out + err + str(world.commands)
+
+
+def test_without_inputs_the_start_request_is_the_same_as_before(run):
+    world = World()
+    _, _, err = run(world)
+    assert {start[1:] for start in world.forms} == {(b"--probe--\r\n", "multipart/form-data; boundary=probe")}
+    assert "Inputs sent" not in err
+
+
+RENAMED = WITH_INPUTS.replace("id: customer", "id: client")
+
+
+@pytest.mark.parametrize("args, new, message", [
+    (["--input", "custmer=acme"], WITH_INPUTS, "'custmer' is not an input of "),
+    (["--input", "customer=acme"], RENAMED, "new.yaml. Its inputs are: client, db.host"),
+    (["--input", "customer=acme"], FLOW, "new.yaml. Its inputs are: none"),
+    (["--input", "customer=a", "--input", "customer=b"], WITH_INPUTS, "--input customer is given twice"),
+    (["--input", "customer"], WITH_INPUTS, "needs NAME=VALUE"),
+    (["--input", "=acme"], WITH_INPUTS, "'' is not an input of "),
+    (["--input", "customer=\udcff"], WITH_INPUTS, "is not valid text"),
+])
+def test_wrong_input_options_are_refused_before_docker_is_used(run, args, new, message):
+    world = World()
+    code, _, err = run(world, *args, old=WITH_INPUTS, new=new)
+    assert code == 2 and message in err and world.commands == []
+
+
+# The answers of 1.3.52 and 2.1.1 in results/2026-12-25_run51825111130/inputs, shortened.
+MISSING = {"message": "Invalid entity: Missing required input:customer"}
+WRONG = {"detail": "Invalid value for input `limit`. Cause: Cannot convert value 'many' to Integer"}
+
+
+def test_inputs_refused_by_the_old_version_are_no_verdict(run):
+    world = World()
+    world.start[check.OLD_IMAGE] = (422, MISSING)
+    code, out, err = run(world, old=WITH_INPUTS, new=WITH_INPUTS)
+    assert (code, out) == (2, "")
+    assert "did not start the original flow: Invalid entity: Missing required input:customer. " in err
+    assert "--input NAME=VALUE" in err
+
+
+def test_inputs_refused_only_by_the_new_version_are_different_and_show_why(run):
+    world = World()
+    world.start[check.NEW_IMAGE] = (422, WRONG)
+    code, out, _ = run(world, old=WITH_INPUTS, new=WITH_INPUTS)
+    assert code == 1 and out.endswith("verdict: different\n")
+    assert f"did not start the migrated flow: {WRONG['detail']}\n" in out
+
+
+@pytest.mark.parametrize("image", [check.OLD_IMAGE, check.NEW_IMAGE])
+@pytest.mark.parametrize("status", [401, 404, 500, 503])
+def test_any_other_error_at_the_start_is_no_verdict(run, image, status):
+    world = World()
+    world.start[image] = (status, "oops")
+    code, out, err = run(world, old=WITH_INPUTS, new=WITH_INPUTS)
+    assert (code, out) == (2, "") and f"did not start the flow: {status} oops" in err
+
+
+@pytest.mark.parametrize("section", ["inputs: 5\n", "inputs: [x]\n", "inputs: {a: b}\n", "inputs:\n"])
+def test_a_malformed_inputs_section_is_left_to_kestra(run, section):
+    world = World()
+    world.save[check.NEW_IMAGE] = (422, {"detail": "Invalid inputs"})
+    code, out, _ = run(world, new=flow_with(section))
+    assert code == 1 and "refused the migrated flow: Invalid inputs" in out
 
 
 # --- what is started and kept ------------------------------------------------------------------------

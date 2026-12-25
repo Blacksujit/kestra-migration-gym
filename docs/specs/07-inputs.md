@@ -1,6 +1,6 @@
 # Spec 07: flows with inputs in `kmgym check`
 
-Status: approved (2026-12-25). The questions about the servers are answered (run 51825111130); `kmgym check` is not changed yet.
+Status: approved (2026-12-25). The questions about the servers are answered (run 51825111130) and `kmgym check --input` is built; its run on real servers in CI is still open.
 
 ## Question
 
@@ -19,7 +19,7 @@ kmgym check original.yaml migrated.yaml --input customer=acme --input limit=5
 - `--input NAME=VALUE` can be given several times. The text after the first `=` is sent as it is.
 - The same values go to both versions, in every run.
 - An input that is not given keeps its default from the flow. Defaults are part of the comparison.
-- One command tests one set of values. The output prints the names that were sent, not the values.
+- One command tests one set of values. The command itself prints the names that were sent, not the values. A value can still show up where the flow sends it (the recorded calls) and in Kestra's own message, such as `Cannot convert value 'many' to Integer`. Both are shown unchanged, because hiding them would hide the difference. The help text says not to use a real secret.
 
 ## Verdicts
 
@@ -27,7 +27,7 @@ kmgym check original.yaml migrated.yaml --input customer=acme --input limit=5
 |---|---|
 | 1.3 refuses the values, or a required one is missing | `no verdict`, with Kestra's message |
 | 1.3 accepts the values and 2.x refuses them | `different`, with Kestra's message |
-| a server error (5xx) on either side | `no verdict` |
+| any answer other than 400 or 422 to the start (401, 404, 5xx) | `no verdict` |
 | a name in `--input` is not an input of the original flow | `no verdict`, before Docker is used |
 | the name is missing in the migrated flow only | `no verdict`, before Docker is used: a renamed input needs a decision by the user |
 
@@ -59,8 +59,8 @@ The table of verdicts covers these answers and stays as it is. One addition: `_r
 
 ## Tests
 
-- **Without Docker**: each row of the table; `=` , quotes, line breaks and non-ASCII text in a value; a value that contains the form boundary; an empty value; the same name twice (refused); values do not appear in the output or in the process list of Docker; flows without inputs send exactly the same request as today.
-- **Real servers, in CI**: a flow with a required input, a default and a `BOOLEAN` input, with one correct and one broken migration (a changed default). Expected: 0 and 1. The flow sends one call as POST, which so far is tested only against the recorder.
+- **Without Docker**: each row of the table; `=` , quotes, line breaks and non-ASCII text in a value; a value that contains the form boundary; an empty value; the same name twice (refused); the command does not print the values or pass them to Docker; flows without inputs send exactly the same request as today.
+- **Real servers, in CI**: a flow with a required input, a default and a `BOOLEAN` input, with one correct and one broken migration (a changed default). Expected: 0 and 1. Also a missing required input (2) and `maybe` for the boolean, which only 2.x refuses (1). The flow sends one call as POST, which so far is tested only against the recorder.
 - **Old behaviour**: the six commands in `check.yml` keep their exit codes.
 
 ## Done when

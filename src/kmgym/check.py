@@ -1,6 +1,6 @@
 """Run one 1.3 flow and its migrated version on real servers and say if they still do the same thing.
 
-    kmgym check original.yaml migrated.yaml
+    kmgym check original.yaml migrated.yaml --input customer=acme
 
 Exit codes: 0 same, 1 different, 2 no verdict (the run says nothing about the migration).
 """
@@ -51,8 +51,20 @@ ALLOWED = {HTTP_REQUEST} | {CORE + name for name in (
 NEEDS_SETUP = re.compile(r"\{[{%][^{}]*?(?<![\w.])(secret\(|kv\(|http\(|read\(\s*['\"]|envs\.|globals\.)")
 
 
+# A FILE needs an upload, and a SECRET would end up in the recorded calls.
+REFUSED_INPUTS = {"FILE", "SECRET"}
+
+
 class NoVerdict(Exception):
     """The run says nothing about the migration. The text says why and what to do."""
+
+
+class NotStarted(NoVerdict):
+    """Kestra refused to start the flow with these inputs. For the migrated flow that is a difference."""
+
+    def __init__(self, answer):
+        super().__init__(f"Kestra refused to start the flow: {_reason(answer)}")
+        self.answer = answer
 
 
 # --- the flow files ---------------------------------------------------------------------------------
@@ -81,15 +93,51 @@ def load_flow(path, allowed):
     for key in ("id", "namespace"):
         if not isinstance(flow.get(key), str) or not re.fullmatch(r"[\w.-]+", flow[key]):
             raise NoVerdict(f"{path}: the flow needs a plain text '{key}' at the top level")
-    for key in ("triggers", "inputs"):
-        if flow.get(key):
-            raise NoVerdict(f"{path}: flows with '{key}' are not supported yet. Remove that section to test only the tasks")
+    if flow.get("triggers"):
+        raise NoVerdict(f"{path}: flows with 'triggers' are not supported yet. Remove that section to test only the tasks")
+    for item in _inputs(flow):
+        for kind in (item.get("type"), item.get("itemType")):
+            if str(kind).upper() in REFUSED_INPUTS:
+                raise NoVerdict(f"{path}: input {item.get('id')!r} has type {kind}, which is not supported. "
+                                "Replace it with a STRING input and a harmless value in both files")
     _refuse_outside_calls(path, flow, allowed)
     found = NEEDS_SETUP.search(source)
     if found:
         raise NoVerdict(f"{path}: the flow uses {found.group(1).rstrip('.(')!r}, which the test server does not have. "
                         "Replace it with a fixed value in both files")
     return source, flow
+
+
+def _inputs(flow):
+    """The declared inputs. A malformed section is left for Kestra to judge."""
+    section = flow.get("inputs")
+    return [item for item in section if isinstance(item, dict)] if isinstance(section, list) else []
+
+
+def parse_inputs(options, *flows):
+    """Return [(name, value)] from the NAME=VALUE options. `flows` is a list of (path, flow).
+
+    Kestra ignores a name it does not know, so a typing mistake has to be found here.
+    """
+    given = {}
+    for option in options:
+        name, equals, value = option.partition("=")
+        if not equals:
+            raise NoVerdict("--input needs NAME=VALUE, and one of them has no '='")
+        if name in given:
+            raise NoVerdict(f"--input {name} is given twice. One command tests one set of values")
+        try:
+            value.encode()
+        except UnicodeEncodeError:
+            raise NoVerdict(f"the value of --input {name} is not valid text in the encoding of this terminal") from None
+        given[name] = value
+    for path, flow in flows:
+        declared = [str(item.get("id")) for item in _inputs(flow)]
+        for name in given:
+            if name not in declared:
+                raise NoVerdict(f"{name!r} is not an input of {path}. Its inputs are: {', '.join(declared) or 'none'}. "
+                                "Both flows must have every input that is given")
+    return list(given.items())
 
 
 def _refuse_outside_calls(path, flow, allowed):
@@ -275,8 +323,10 @@ class Server:
 
 # --- running a flow ---------------------------------------------------------------------------------
 
-def _execute(namespace, flow_id, timeout):
-    status, execution = probe.start_execution(namespace, flow_id)
+def _execute(namespace, flow_id, timeout, inputs=()):
+    status, execution = probe.start_execution(namespace, flow_id, inputs)
+    if status in (400, 422):
+        raise NotStarted(execution)
     if status >= 300 or not isinstance(execution, dict) or "id" not in execution:
         raise NoVerdict(f"Kestra did not start the flow: {status} {str(execution)[:500]}")
     deadline = time.time() + timeout
@@ -306,7 +356,7 @@ def _check_connection(recorder):
                         "A firewall may block traffic from Docker containers to the host")
 
 
-def run_flow(image, source, flow, recorder, repeats, timeout, log_path=None):
+def run_flow(image, source, flow, recorder, repeats, timeout, log_path=None, inputs=()):
     """Return one record per run, in the format that kmgym.compare reads."""
     pull(image)
     say(f"Starting {image}")
@@ -322,7 +372,10 @@ def run_flow(image, source, flow, recorder, repeats, timeout, log_path=None):
             records = []
             for n in range(repeats):
                 say(f"  run {n + 1} of {repeats}")
-                state = _execute(flow["namespace"], flow["id"], timeout)
+                try:
+                    state = _execute(flow["namespace"], flow["id"], timeout, inputs)
+                except NotStarted as error:
+                    return [*records, {"save_status": status, "outcome": "NOT_STARTED", "detail": error.answer}]
                 records.append({"save_status": status, "outcome": state, "effects": recorder.take()})
             return records
     except (probe.HarnessError, OSError, http.client.HTTPException) as error:
@@ -331,16 +384,23 @@ def run_flow(image, source, flow, recorder, repeats, timeout, log_path=None):
 
 # --- the verdict ------------------------------------------------------------------------------------
 
-def _refusal(record):
-    detail = record.get("detail")
-    message = detail.get("message") if isinstance(detail, dict) else None
-    return str(message or detail)[:1500]
+def _reason(answer):
+    """Kestra's own explanation: 1.3 puts it in `message`, 2.x in `detail`."""
+    text = (answer.get("message") or answer.get("detail")) if isinstance(answer, dict) else None
+    return str(text or answer)[:1500]
+
+
+def _not_started(records):
+    return next((r for r in records if r["outcome"] == "NOT_STARTED"), None)
 
 
 def check_reference(records):
     """The original has to be usable before it is worth starting the second server."""
     if records[0]["outcome"] == "REJECTED":
-        raise NoVerdict(f"the original flow was refused by the old version: {_refusal(records[0])}")
+        raise NoVerdict(f"the original flow was refused by the old version: {_reason(records[0]['detail'])}")
+    if refused := _not_started(records):
+        raise NoVerdict(f"the old version did not start the original flow: {_reason(refused['detail'])}. "
+                        "Give the values of its inputs with --input NAME=VALUE")
     if any(r != records[0] for r in records):
         shown = "\n".join(f"  run {n}: {r['outcome']} {json.dumps(r['effects'])[:600]}" for n, r in enumerate(records, 1))
         raise NoVerdict("the original flow does something different on each run, so there is nothing to compare with. "
@@ -358,7 +418,9 @@ def verdict(old, new):
     same = rows[-1].endswith(": same")
     want = old[0]
     if new[0]["outcome"] == "REJECTED":
-        return same, [f"The new version refused the migrated flow: {_refusal(new[0])}"]
+        return same, [f"The new version refused the migrated flow: {_reason(new[0]['detail'])}"]
+    if refused := _not_started(new):
+        return same, [f"The new version did not start the migrated flow: {_reason(refused['detail'])}"]
     # Show a run that differs, if there is one.
     got = next((r for r in new if (r["outcome"], r["effects"]) != (want["outcome"], want["effects"])), new[0])
     lines = [f"{'original':<40}  migrated"]
@@ -401,16 +463,19 @@ def check(args):
     new_source, new_flow = load_flow(args.migrated, allowed)
     if not RECORDER_URL.search(old_source):
         raise NoVerdict(f"{args.original} never calls http://localhost:9000/, so there is nothing to compare")
+    inputs = parse_inputs(args.input, (args.original, old_flow), (args.migrated, new_flow))
     out = _out_dir(args.out)
     docker("version", "--format", "{{.Server.Version}}")
     recorder = start_recorder()
     say("Calls to http://localhost:9000 are sent to the recorder of this run")
+    if inputs:
+        say(f"Inputs sent to both versions: {', '.join(name for name, _ in inputs)}")
     try:
         records = []
         for major, image, source, flow in (("v1", args.old_image, old_source, old_flow),
                                            ("v2", args.new_image, new_source, new_flow)):
             log_path = out / f"kestra-{major}.log" if out else None
-            records.append(run_flow(image, source, flow, recorder, args.repeats, args.timeout, log_path))
+            records.append(run_flow(image, source, flow, recorder, args.repeats, args.timeout, log_path, inputs))
             if out:
                 (out / f"{major}.json").write_text(json.dumps(records[-1], indent=2), encoding="utf-8")
             if major == "v1":
@@ -442,6 +507,10 @@ def _parser():
                     "Exit codes: 0 same, 1 different, 2 no verdict.")
     command.add_argument("original", help="the flow for the old version")
     command.add_argument("migrated", help="the flow for the new version")
+    command.add_argument("--input", action="append", default=[], metavar="NAME=VALUE",
+                         help="value for an input of the flow, the same for both versions; can be given several times. "
+                              "The other inputs keep their defaults. The value can show up in the output and in --out, "
+                              "so do not use a real secret")
     command.add_argument("--old-image", default=OLD_IMAGE, help="default: %(default)s")
     command.add_argument("--new-image", default=NEW_IMAGE, help="default: %(default)s")
     command.add_argument("--repeats", type=_at_least(2), default=2, help="runs per version, default %(default)s")

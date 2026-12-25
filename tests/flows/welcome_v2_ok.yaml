@@ -1,0 +1,18 @@
+id: welcome_mail
+namespace: shop.customers
+inputs:
+  - id: customer
+    type: STRING
+  - id: limit
+    type: INT
+    defaults: 5
+  - id: active
+    type: BOOL
+    defaults: true
+tasks:
+  - id: send
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/welcome"
+    contentType: text/plain
+    body: "{{ inputs.customer }} limit={{ inputs.limit }} active={{ inputs.active }}"

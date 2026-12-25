@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install .
-      - name: Four flows with a known answer
+      - name: Flows with a known answer
         run: |
           expect() {
             want=$1; shift
@@ -38,6 +38,13 @@ jobs:
           expect 1 "$C/v1.yaml" "$C/v2_bad_skill_mapping.yaml"
           expect 0 "$F/orders_v1.yaml" "$F/orders_v2_ok.yaml"
           expect 1 "$F/orders_v1.yaml" "$F/orders_v2_unbracketed.yaml"
+          # Inputs (spec 07): BOOLEAN becomes BOOL, `limit` keeps its default, and the broken one changes that default.
+          expect 0 "$F/welcome_v1.yaml" "$F/welcome_v2_ok.yaml" --input 'customer=Zoë "Z" = 1' --input active=false
+          expect 1 "$F/welcome_v1.yaml" "$F/welcome_v2_default.yaml" --input customer=acme
+          expect 0 "$F/welcome_v1.yaml" "$F/welcome_v2_default.yaml" --input customer=acme --input limit=7
+          # A required input is missing: 1.3 refuses. `maybe` as a boolean: 1.3 reads it as false, 2.x refuses.
+          expect 2 "$F/welcome_v1.yaml" "$F/welcome_v2_ok.yaml"
+          expect 1 "$F/welcome_v1.yaml" "$F/welcome_v2_ok.yaml" --input customer=acme --input active=maybe
           # The migrated flow is not a valid 1.3 flow, and the time limit gives no verdict.
           expect 2 "$F/orders_v2_ok.yaml" "$F/orders_v2_ok.yaml"
           expect 2 "$PWD/cases/sequential_order/v1.yaml" "$PWD/cases/sequential_order/v2_good.yaml" --timeout 2
