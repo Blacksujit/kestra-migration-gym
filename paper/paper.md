@@ -220,6 +220,8 @@ Live runs use the workflows in `.github/workflows/`, on the images `kestra/kestr
 
 The mutation test of section 3.2 is `scripts/mutation.py`.
 
+AI tools were used to help write the code and the text; the author is responsible for the content.
+
 ## 8. Future work
 
 - **More real migrations.** Pairs of flows from actual upgrades are what this study lacks most.
