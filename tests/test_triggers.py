@@ -52,9 +52,12 @@ def test_every_case_is_a_flow_with_one_flow_trigger(name, major):
     assert trigger["type"] == "io.kestra.plugin.core.trigger.Flow"
     assert "{" not in triggers.flow(name, major)
     assert ("dependsOn" in trigger or name == "control") if major == "v2" else "dependsOn" not in trigger
-    fires, silent = (yaml.safe_load(triggers.upstream(name, kind)) for kind in ("fires", "silent"))
+    fires = yaml.safe_load(triggers.upstream(name, "fires"))
     named = str(trigger)
     assert "-fires" not in named or fires["id"] in named
+    if triggers.CASES[name][3] is None:
+        return
+    silent = yaml.safe_load(triggers.upstream(name, "silent"))
     assert (fires["namespace"], fires["tasks"]) != (silent["namespace"], silent["tasks"])
 
 
@@ -67,6 +70,38 @@ def test_a_flow_that_starts_once_per_round_is_as_wanted_and_is_deleted(monkeypat
     record = triggers.run_case("control", "v2")
     assert record["got"] == triggers.AS_WANTED
     assert len(server.deleted) == len(server.flows) == 3
+
+
+def test_the_short_window_controls_use_the_trigger_of_window_short():
+    # They differ from it only in the silent flow, or in the wait after it.
+    for control in ("window_short_alone", "window_short_late"):
+        assert triggers.CASES[control][:3] == triggers.CASES["window_short"][:3]
+    assert triggers.CASES["window_short_late"][3] == triggers.CASES["window_short"][3]
+
+
+def test_a_case_without_a_silent_flow_runs_only_the_other_one(monkeypatch):
+    server = Server(monkeypatch)
+    record = triggers.run_case("window_short_alone", "v2")
+    assert record["got"] == triggers.FIRES_ONLY
+    assert server.kinds == {"silent": 0, "fires": triggers.ROUNDS}
+    assert len(server.deleted) == len(server.flows) == 2
+
+
+def test_a_start_by_an_unknown_run_is_not_a_start_of_the_only_flow(monkeypatch):
+    Server(monkeypatch)
+    monkeypatch.setattr(probe, "_upstream_of", lambda execution: None)
+    assert triggers.run_case("window_short_alone", "v2")["got"] == {"rounds": [[0]] * 3, "other": 3}
+
+
+def test_only_the_late_case_waits_longer_than_the_cleanup_loop(monkeypatch):
+    waits = {}
+    for name in ("window_short", "window_short_late"):
+        server = Server(monkeypatch)
+        ended = []
+        monkeypatch.setattr(probe, "start_execution", lambda *key: (ended.append(server.clock), server.start_execution(*key))[1])
+        triggers.run_case(name, "v2")
+        waits[name] = {fires - silent for silent, fires in zip(ended[::2], ended[1::2])}
+    assert waits == {"window_short": {probe.NEGATIVE_WAIT_S}, "window_short_late": {75}}
 
 
 def test_a_missed_round_is_seen(monkeypatch):

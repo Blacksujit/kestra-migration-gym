@@ -19,6 +19,7 @@ LOG = "type: io.kestra.plugin.core.log.Log\n    message: done"
 FAIL = "type: io.kestra.plugin.core.execution.Fail"
 # In every round: no start after the silent flow, one start after the other one.
 AS_WANTED = {"rounds": [[0, 1]] * ROUNDS, "other": 0}
+FIRES_ONLY = {"rounds": [[1]] * ROUNDS, "other": 0}  # a case without a silent flow
 
 ONE_FLOW_V1 = """    preconditions:
       id: up
@@ -36,7 +37,8 @@ SLIDING_V1 = ONE_FLOW_V1 + "      timeWindow:\n        type: SLIDING_WINDOW\n   
 SLIDING_V2 = ONE_FLOW_V2 + "    window:\n      lookback: {window}\n"
 
 CASES = {
-    # name: (trigger on 1.3, trigger on 2.x, namespace of fires, (namespace, task) of silent, expected per version)
+    # name: (trigger on 1.3, trigger on 2.x, namespace of fires, (namespace, task) of silent or None,
+    #        expected per version)
     # Question 1: one text for both versions.
     "control": ("    states: [SUCCESS]\n", "    states: [SUCCESS]\n", UP, (UP, FAIL),
                 {"v1": AS_WANTED, "v2": AS_WANTED}),
@@ -49,6 +51,13 @@ CASES = {
     # missed start in three rounds; which one depends on the loop, so there is no exact prediction.
     "window_short": (SLIDING_V1.replace("{window}", "PT5S"), SLIDING_V2.replace("{window}", "PT5S"), UP, (OTHER, LOG),
                      {"v1": AS_WANTED, "v2": None}),
+    # Controls for window_short, added after its first run (51831003296: 0 of 3 starts on 2.1.1). If the ended window
+    # is the cause, the same trigger starts when nothing opened a window before, and when the loop had time to delete
+    # it. If one of the two does not start on 2.1.1, that explanation is wrong or not complete.
+    "window_short_alone": (SLIDING_V1.replace("{window}", "PT5S"), SLIDING_V2.replace("{window}", "PT5S"), UP, None,
+                           {"v1": FIRES_ONLY, "v2": FIRES_ONLY}),
+    "window_short_late": (SLIDING_V1.replace("{window}", "PT5S"), SLIDING_V2.replace("{window}", "PT5S"), UP,
+                          (OTHER, LOG), {"v1": AS_WANTED, "v2": AS_WANTED}),
     # Question 3: the flow's own runs match its trigger too.
     "own_namespace": ("""    states: [SUCCESS]
     conditions:
@@ -59,6 +68,10 @@ CASES = {
         states: [SUCCESS]
 """, NAMESPACE, (OTHER, LOG), {"v1": AS_WANTED, "v2": AS_WANTED}),
 }
+
+# Seconds between the end of the silent flow and the start of the other one, if not NEGATIVE_WAIT_S.
+# 75 = the 5 s window, up to 60 s until the loop runs, and 10 s to spare.
+SILENT_WAIT_S = {"window_short_late": 75}
 
 
 def flow_id(name):
@@ -110,24 +123,29 @@ def look(name, started_by):
 def count(rounds, started_by):
     """Starts per round after the silent and the other flow, and starts that belong to neither."""
     owners = list(started_by.values())
-    known = {execution for pair in rounds for execution in pair}
-    return {"rounds": [[owners.count(execution) for execution in pair] for pair in rounds],
+    known = {execution for ids in rounds for execution in ids}
+    return {"rounds": [[owners.count(execution) for execution in ids] for ids in rounds],
             "other": sum(owner not in known for owner in owners)}
 
 
 def run_case(name, major):
     saved, rounds, started_by, record = [], [], {}, {"upstream_states": []}
-    silent, fires = upstream(name, "silent"), upstream(name, "fires")
+    silent = upstream(name, "silent") if CASES[name][3] else None
+    fires = upstream(name, "fires")
     try:
         for source in (flow(name, major), silent, fires):
-            save(source, saved)
+            if source:
+                save(source, saved)
         time.sleep(probe.REGISTER_WAIT_S)
         for _ in range(ROUNDS):
-            silent_id, silent_state = start(silent)
-            time.sleep(probe.NEGATIVE_WAIT_S)
-            fires_id, fires_state = start(fires)
-            rounds.append((silent_id, fires_id))
-            record["upstream_states"].append([silent_state, fires_state])
+            ended = []
+            if silent:
+                ended.append(start(silent))
+                time.sleep(SILENT_WAIT_S.get(name, probe.NEGATIVE_WAIT_S))
+            ended.append(start(fires))
+            fires_id = ended[-1][0]
+            rounds.append([execution for execution, _ in ended])
+            record["upstream_states"].append([state for _, state in ended])
             began = time.time()
             look(name, started_by)
             while fires_id not in started_by.values() and time.time() < began + probe.TRIGGER_WAIT_S:
