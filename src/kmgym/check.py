@@ -1,0 +1,473 @@
+"""Run one 1.3 flow and its migrated version on real servers and say if they still do the same thing.
+
+    kmgym check original.yaml migrated.yaml
+
+Exit codes: 0 same, 1 different, 2 no verdict (the run says nothing about the migration).
+"""
+import argparse
+import base64
+import http.client
+import json
+import os
+import pathlib
+import re
+import secrets
+import signal
+import subprocess
+import sys
+import threading
+import time
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import yaml
+
+from kmgym import probe
+from kmgym.compare import compare_runs
+
+OLD_IMAGE = "kestra/kestra:v1.3.52"
+NEW_IMAGE = "kestra/kestra:v2.1.1"
+SAME, DIFFERENT, NO_VERDICT = 0, 1, 2
+READY_S = 300
+DOCKER_S = 120
+QUIET_S = 1  # wait after an execution ends, so a late call is not counted for the next run
+MAX_BODY = 10_000_000
+HOST_ALIAS = "kmgym-recorder"
+
+RECORDER_URL = re.compile(r"http://(?:localhost|127\.0\.0\.1):9000(?=[/?\"'\s]|$)", re.M)
+PLUGIN_TYPE = re.compile(r"[a-zA-Z]\w*(\.\w+)+")
+HTTP_REQUEST = "io.kestra.plugin.core.http.Request"
+CORE = "io.kestra.plugin.core."
+ALLOWED = {HTTP_REQUEST} | {CORE + name for name in (
+    "debug.Echo", "debug.Return", "log.Log", "output.OutputValues",
+    "execution.Assert", "execution.Exit", "execution.Fail", "execution.Labels",
+    "execution.SetVariables", "execution.UnsetVariables",
+    "flow.AllowFailure", "flow.Dag", "flow.EachParallel", "flow.EachSequential", "flow.ForEach", "flow.If",
+    "flow.Loop", "flow.LoopUntil", "flow.Parallel", "flow.Pause", "flow.Sequential", "flow.Sleep",
+    "flow.Switch", "flow.WaitFor", "flow.WorkingDirectory",
+)}
+# These need something the fresh test server does not have. Both versions would fail in the same way,
+# which would look like "same".
+NEEDS_SETUP = re.compile(r"\{[{%][^{}]*?(?<![\w.])(secret\(|kv\(|http\(|read\(\s*['\"]|envs\.|globals\.)")
+
+
+class NoVerdict(Exception):
+    """The run says nothing about the migration. The text says why and what to do."""
+
+
+# --- the flow files ---------------------------------------------------------------------------------
+
+def _dicts(node):
+    if isinstance(node, dict):
+        yield node
+        for value in node.values():
+            yield from _dicts(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _dicts(value)
+
+
+def load_flow(path, allowed):
+    """Return (source, flow), or raise NoVerdict if this command cannot test the flow safely."""
+    try:
+        source = pathlib.Path(path).read_text(encoding="utf-8-sig")
+        flow = yaml.safe_load(source)
+    except (OSError, UnicodeDecodeError) as error:
+        raise NoVerdict(f"cannot read {path}: {error}") from error
+    except (yaml.YAMLError, ValueError, RecursionError) as error:
+        raise NoVerdict(f"{path} is not valid YAML: {error}") from error
+    if not isinstance(flow, dict):
+        raise NoVerdict(f"{path} is not a Kestra flow: expected id, namespace and tasks at the top level")
+    for key in ("id", "namespace"):
+        if not isinstance(flow.get(key), str) or not re.fullmatch(r"[\w.-]+", flow[key]):
+            raise NoVerdict(f"{path}: the flow needs a plain text '{key}' at the top level")
+    for key in ("triggers", "inputs"):
+        if flow.get(key):
+            raise NoVerdict(f"{path}: flows with '{key}' are not supported yet. Remove that section to test only the tasks")
+    _refuse_outside_calls(path, flow, allowed)
+    found = NEEDS_SETUP.search(source)
+    if found:
+        raise NoVerdict(f"{path}: the flow uses {found.group(1).rstrip('.(')!r}, which the test server does not have. "
+                        "Replace it with a fixed value in both files")
+    return source, flow
+
+
+def _refuse_outside_calls(path, flow, allowed):
+    for item in _dicts(flow):
+        kind = item.get("type")
+        if not isinstance(kind, str) or not PLUGIN_TYPE.fullmatch(kind):
+            continue
+        name = f"{path}: {item.get('id') or 'an entry without an id'} ({kind})"
+        if kind not in allowed:
+            raise NoVerdict(f"{name} could touch a real service, and this command runs the flow several times. "
+                            f"Replace it with a call to http://localhost:9000/, or add --allow-task {kind} "
+                            "if it is safe to run")
+        if kind == HTTP_REQUEST:
+            values = item.get("values") if isinstance(item.get("values"), dict) else {}
+            for uri in (item.get("uri"), values.get("uri")):
+                if uri is not None and not (isinstance(uri, str) and RECORDER_URL.match(uri)):
+                    raise NoVerdict(f"{name} calls {uri!r}. Point it at http://localhost:9000/ so nothing real is called")
+
+
+# --- the recorder -----------------------------------------------------------------------------------
+
+class _Handler(BaseHTTPRequestHandler):
+    timeout = 30
+
+    def _body(self):
+        if "chunked" not in (self.headers.get("Transfer-Encoding") or "").lower():
+            size = int(self.headers.get("Content-Length") or 0)
+            if size > MAX_BODY:
+                raise ValueError("body too large")
+            return self.rfile.read(size)
+        body = b""
+        while size := int(self.rfile.readline().split(b";")[0], 16):
+            if len(body) + size > MAX_BODY:
+                raise ValueError("body too large")
+            body += self.rfile.read(size)
+            self.rfile.readline()
+        while self.rfile.readline().strip():
+            pass
+        return body
+
+    def _record(self):
+        prefix = f"/{self.server.token}"
+        if not self.path.startswith(prefix):
+            self.send_error(404)
+            return
+        url = urllib.parse.urlsplit(self.path[len(prefix):])
+        try:
+            body = self._body().decode("utf-8", "replace")
+        except (ValueError, OSError) as error:
+            self.server.problem = f"a call could not be recorded: {error}"
+            self.send_error(400)
+            return
+        # Decoded, so a different but equal URL encoding in the two versions is not a difference.
+        query = "&".join(f"{k}={v}" for k, v in urllib.parse.parse_qsl(url.query, keep_blank_values=True))
+        text = f"{self.command} {urllib.parse.unquote(url.path) or '/'}" + (f"?{query}" if query else "")
+        with self.server.lock:
+            self.server.calls.append(f"{text} {body}" if body else text)
+        self.send_response(200)
+        self.send_header("Content-Length", "0" if self.command == "HEAD" else "2")
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(b"ok")
+
+    do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = _record
+
+    def log_message(self, *args):
+        pass
+
+
+class Recorder(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, host):
+        super().__init__((host, 0), _Handler)
+        self.token, self.lock, self.calls, self.problem = secrets.token_hex(8), threading.Lock(), [], None
+        threading.Thread(target=self.serve_forever, daemon=True).start()
+
+    @property
+    def url(self):
+        return f"http://{HOST_ALIAS}:{self.server_address[1]}/{self.token}"
+
+    def take(self):
+        with self.lock:
+            calls, self.calls = self.calls, []
+        if self.problem:
+            raise NoVerdict(self.problem)
+        return calls
+
+
+def start_recorder():
+    """Listen only where the container can reach it, not on the network of this machine."""
+    if sys.platform.startswith("linux"):
+        gateway = docker("network", "inspect", "bridge", "-f", "{{(index .IPAM.Config 0).Gateway}}", check=False)
+        try:
+            return Recorder(gateway.stdout.strip() or "127.0.0.1")
+        except OSError:
+            pass  # Docker Desktop on Linux: the bridge is inside its VM, which forwards to 127.0.0.1
+    return Recorder("127.0.0.1")
+
+
+# --- the servers ------------------------------------------------------------------------------------
+
+def docker(*args, check=True, env=None):
+    try:
+        done = subprocess.run(["docker", *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                              timeout=DOCKER_S, env={**os.environ, **(env or {})})
+    except FileNotFoundError:
+        raise NoVerdict("Docker is not installed, or 'docker' is not on the PATH") from None
+    except subprocess.TimeoutExpired:
+        raise NoVerdict(f"'docker {args[0]}' did not answer within {DOCKER_S} s") from None
+    if check and done.returncode != 0:
+        raise NoVerdict(f"'docker {args[0]}' failed: {done.stderr.strip()[:1000]}")
+    return done
+
+
+def pull(image):
+    if docker("image", "inspect", image, check=False).returncode == 0:
+        return
+    say(f"Downloading {image} (only the first time)")
+    if subprocess.run(["docker", "pull", image], stdout=sys.stderr).returncode != 0:
+        raise NoVerdict(f"cannot download {image}. Check the image name and the network")
+
+
+class Server:
+    """One Kestra container, reachable from this machine only, with a password made for this run."""
+
+    def __init__(self, image, log_path=None):
+        self.image, self.log_path = image, log_path
+        self.name = f"kmgym-{secrets.token_hex(8)}"
+        self.password = f"Aa1-{secrets.token_urlsafe(24)}"
+
+    def __enter__(self):
+        config = ("kestra:\n  server:\n    basic-auth:\n"
+                  f"      username: admin@kestra.io\n      password: \"{self.password}\"\n")
+        try:
+            # The value goes through the environment, so it does not show up in the process list.
+            docker("run", "-d", "--name", self.name, "-p", "127.0.0.1::8080",
+                   "--add-host", f"{HOST_ALIAS}:host-gateway", "-e", "KESTRA_CONFIGURATION",
+                   self.image, "server", "local", env={"KESTRA_CONFIGURATION": config})
+            address = docker("port", self.name, "8080/tcp").stdout.split()
+            if not address:
+                raise NoVerdict(f"{self.image} stopped right after it started:\n{self.logs()[-2000:]}")
+            probe.BASE = f"http://{address[0]}/api/v1/main"
+            probe.AUTH = "Basic " + base64.b64encode(f"admin@kestra.io:{self.password}".encode()).decode()
+            self._wait_ready()
+        except BaseException:
+            self.__exit__()
+            raise
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            if self.log_path:
+                self.log_path.write_text(self.logs(), encoding="utf-8")
+        except (OSError, NoVerdict) as error:
+            say(f"warning: the server log was not saved: {error}")
+        try:
+            done = docker("rm", "-f", "-v", self.name, check=False)
+            problem = done.stderr.strip() if done.returncode and "No such container" not in done.stderr else ""
+        except NoVerdict as error:
+            problem = str(error)
+        if problem:
+            say(f"warning: could not remove the container. Run: docker rm -f -v {self.name}\n{problem}")
+
+    def logs(self):
+        done = docker("logs", self.name, check=False)
+        return (done.stdout + done.stderr).replace(self.password, "<password>")
+
+    def _wait_ready(self):
+        deadline, last = time.time() + READY_S, None
+        while time.time() < deadline:
+            try:
+                last = probe.call("GET", "/flows/search?size=1")
+                if last[0] == 200:
+                    return
+            except (OSError, http.client.HTTPException) as error:
+                last = repr(error)
+            if docker("inspect", "-f", "{{.State.Running}}", self.name, check=False).stdout.strip() != "true":
+                raise NoVerdict(f"{self.image} stopped while starting:\n{self.logs()[-2000:]}")
+            time.sleep(2)
+        raise NoVerdict(f"{self.image} was not ready after {READY_S} s. Last answer: {str(last)[:300]}")
+
+
+# --- running a flow ---------------------------------------------------------------------------------
+
+def _execute(namespace, flow_id, timeout):
+    status, execution = probe.start_execution(namespace, flow_id)
+    if status >= 300 or not isinstance(execution, dict) or "id" not in execution:
+        raise NoVerdict(f"Kestra did not start the flow: {status} {str(execution)[:500]}")
+    deadline = time.time() + timeout
+    while True:
+        state = probe._execution(execution["id"]).get("state", {}).get("current")
+        if state in probe.TERMINAL:
+            break
+        if time.time() >= deadline:
+            raise NoVerdict(f"an execution was still {state} after {timeout} s. "
+                            "Use --timeout if the flow needs longer")
+        time.sleep(0.5)
+    time.sleep(QUIET_S)
+    return state
+
+
+def _check_connection(recorder):
+    """Before the flow runs: the executor works and the container can reach the recorder."""
+    source = (f"id: ready\nnamespace: kmgym.ready\ntasks:\n  - id: call\n    type: {HTTP_REQUEST}\n"
+              f"    uri: \"{recorder.url}/ready\"\n")
+    status, body = probe.call("POST", "/flows", source.encode(), "application/x-yaml")
+    if status >= 300:
+        raise NoVerdict(f"the test server did not save a simple flow: {status} {str(body)[:500]}")
+    state = _execute("kmgym.ready", "ready", 90)
+    calls = recorder.take()
+    if state != "SUCCESS" or calls != ["GET /ready"]:
+        raise NoVerdict(f"a flow in the container could not call the recorder on this machine (it ended {state}). "
+                        "A firewall may block traffic from Docker containers to the host")
+
+
+def run_flow(image, source, flow, recorder, repeats, timeout, log_path=None):
+    """Return one record per run, in the format that kmgym.compare reads."""
+    pull(image)
+    say(f"Starting {image}")
+    try:
+        with Server(image, log_path):
+            _check_connection(recorder)
+            body = RECORDER_URL.sub(recorder.url, source).encode()
+            status, answer = probe.call("POST", "/flows", body, "application/x-yaml")
+            if status in (400, 422):
+                return [{"save_status": status, "outcome": "REJECTED", "detail": answer}]
+            if status >= 300:
+                raise NoVerdict(f"Kestra could not save the flow: {status} {str(answer)[:500]}")
+            records = []
+            for n in range(repeats):
+                say(f"  run {n + 1} of {repeats}")
+                state = _execute(flow["namespace"], flow["id"], timeout)
+                records.append({"save_status": status, "outcome": state, "effects": recorder.take()})
+            return records
+    except (probe.HarnessError, OSError, http.client.HTTPException) as error:
+        raise NoVerdict(f"lost contact with {image}: {error}") from error
+
+
+# --- the verdict ------------------------------------------------------------------------------------
+
+def _refusal(record):
+    detail = record.get("detail")
+    message = detail.get("message") if isinstance(detail, dict) else None
+    return str(message or detail)[:1500]
+
+
+def check_reference(records):
+    """The original has to be usable before it is worth starting the second server."""
+    if records[0]["outcome"] == "REJECTED":
+        raise NoVerdict(f"the original flow was refused by the old version: {_refusal(records[0])}")
+    if any(r != records[0] for r in records):
+        shown = "\n".join(f"  run {n}: {r['outcome']} {json.dumps(r['effects'])[:600]}" for n, r in enumerate(records, 1))
+        raise NoVerdict("the original flow does something different on each run, so there is nothing to compare with. "
+                        f"Look for times, random values, execution ids or parallel tasks:\n{shown}")
+    if not records[0]["effects"]:
+        raise NoVerdict(f"the original flow ended {records[0]['outcome']} without calling the recorder. "
+                        "Add calls to http://localhost:9000/ where it touches the outside world")
+
+
+def verdict(old, new):
+    """Return (same, lines). kmgym.compare decides; this only explains."""
+    rows, _ = compare_runs({"flow/v1": old}, {"flow/v2_observed": new})
+    if rows[-1] not in ("observed: flow/v2_observed: same", "observed: flow/v2_observed: different"):
+        raise NoVerdict(rows[-1])
+    same = rows[-1].endswith(": same")
+    want = old[0]
+    if new[0]["outcome"] == "REJECTED":
+        return same, [f"The new version refused the migrated flow: {_refusal(new[0])}"]
+    # Show a run that differs, if there is one.
+    got = next((r for r in new if (r["outcome"], r["effects"]) != (want["outcome"], want["effects"])), new[0])
+    lines = [f"{'original':<40}  migrated"]
+    for n in range(max(len(want["effects"]), len(got["effects"]))):
+        left, right = ((r["effects"][n] if n < len(r["effects"]) else None) for r in (want, got))
+        mark = "  " if left == right else "! "
+        # json.dumps keeps control characters in a recorded call away from the terminal.
+        left, right = ("-" if x is None else json.dumps(x, ensure_ascii=False)[1:-1][:200] for x in (left, right))
+        lines.append(f"{mark}{left:<38}  {right}")
+    lines.append(f"{'  ' if want['outcome'] == got['outcome'] else '! '}{'ended ' + want['outcome']:<38}  ended {got['outcome']}")
+    if any(r != new[0] for r in new):
+        lines.append("The migrated flow does not do the same thing on each run.")
+    if same and want["outcome"] != "SUCCESS":
+        lines.append(f"Note: the original flow ended {want['outcome']}. Check that this is what it does in real use.")
+    return same, lines
+
+
+# --- the command ------------------------------------------------------------------------------------
+
+def say(text):
+    print(text, file=sys.stderr, flush=True)
+
+
+def _out_dir(path):
+    if path is None:
+        return None
+    out = pathlib.Path(path)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+        if any(out.iterdir()):
+            raise NoVerdict(f"{out} is not empty. Choose a new folder for --out")
+    except OSError as error:
+        raise NoVerdict(f"cannot use {out} for --out: {error}") from error
+    return out
+
+
+def check(args):
+    allowed = ALLOWED | set(args.allow_task)
+    old_source, old_flow = load_flow(args.original, allowed)
+    new_source, new_flow = load_flow(args.migrated, allowed)
+    if not RECORDER_URL.search(old_source):
+        raise NoVerdict(f"{args.original} never calls http://localhost:9000/, so there is nothing to compare")
+    out = _out_dir(args.out)
+    docker("version", "--format", "{{.Server.Version}}")
+    recorder = start_recorder()
+    say("Calls to http://localhost:9000 are sent to the recorder of this run")
+    try:
+        records = []
+        for major, image, source, flow in (("v1", args.old_image, old_source, old_flow),
+                                           ("v2", args.new_image, new_source, new_flow)):
+            log_path = out / f"kestra-{major}.log" if out else None
+            records.append(run_flow(image, source, flow, recorder, args.repeats, args.timeout, log_path))
+            if out:
+                (out / f"{major}.json").write_text(json.dumps(records[-1], indent=2), encoding="utf-8")
+            if major == "v1":
+                check_reference(records[0])
+    finally:
+        recorder.shutdown()
+        recorder.server_close()
+    same, lines = verdict(*records)
+    print("\n".join(lines))
+    print(f"\nverdict: {'same' if same else 'different'}")
+    return SAME if same else DIFFERENT
+
+
+def _at_least(minimum):
+    def parse(text):
+        value = int(text)
+        if value < minimum:
+            raise argparse.ArgumentTypeError(f"must be at least {minimum}")
+        return value
+    parse.__name__ = "number"
+    return parse
+
+
+def _parser():
+    parser = argparse.ArgumentParser(prog="kmgym")
+    command = parser.add_subparsers(dest="command", required=True).add_parser(
+        "check", help="compare one flow with its migrated version",
+        description="Run a Kestra 1.3 flow and its migrated version on real servers and compare what they do. "
+                    "Exit codes: 0 same, 1 different, 2 no verdict.")
+    command.add_argument("original", help="the flow for the old version")
+    command.add_argument("migrated", help="the flow for the new version")
+    command.add_argument("--old-image", default=OLD_IMAGE, help="default: %(default)s")
+    command.add_argument("--new-image", default=NEW_IMAGE, help="default: %(default)s")
+    command.add_argument("--repeats", type=_at_least(2), default=2, help="runs per version, default %(default)s")
+    command.add_argument("--timeout", type=_at_least(1), default=90, help="seconds per run, default %(default)s")
+    command.add_argument("--allow-task", action="append", default=[], metavar="TYPE",
+                         help="also run this task type; it is executed for real, several times")
+    command.add_argument("--out", metavar="DIR", help="keep the records and server logs in a new folder")
+    return parser
+
+
+def _terminate(*_):
+    raise SystemExit(143)  # so that `finally` still removes the container
+
+
+def main(argv=None):
+    args = _parser().parse_args(argv)
+    signal.signal(signal.SIGTERM, _terminate)
+    try:
+        return check(args)
+    except NoVerdict as error:
+        print(f"no verdict: {error}", file=sys.stderr)
+        return NO_VERDICT
+    except KeyboardInterrupt:
+        say("stopped")
+        return 130
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -6,14 +6,16 @@ dicts; only main() does I/O. Input validation is compare's, so bad data raises G
 import sys
 from collections import Counter
 
-from kmgym.compare import KNOWN_STATE_CHANGES, GradingError, _load, _validate
+from kmgym.compare import KNOWN_STATE_CHANGES, GradingError, _load, _timed_out, _validate
 
 
 def _usable_reference(reference):
     """The reference record every grader above G0 compares against, or None if it cannot be trusted.
 
-    Same rule as compare_runs: repeats must agree and the flow must have done something.
+    Same rule as compare_runs: every run must have ended, repeats must agree and the flow must have done something.
     """
+    if any(_timed_out(r) for r in reference):
+        return None
     if len({(r["outcome"], tuple(r.get("effects") or ())) for r in reference}) != 1:
         return None
     return reference[0] if reference[0].get("effects") else None

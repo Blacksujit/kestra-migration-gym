@@ -72,6 +72,12 @@ def _fired(negative):
     return bool(negative.get("effects")) or negative["outcome"] not in NEVER_RAN | {"NOT_TRIGGERED"}
 
 
+def _timed_out(record):
+    """The probe stopped waiting, so the record is incomplete. K2 joins several end states with '+'."""
+    outcomes = [record["outcome"], record.get("negative", {}).get("outcome", "")]
+    return any("TIMEOUT" in outcome.split("+") for outcome in outcomes)
+
+
 def _validate(old, new):
     if not isinstance(old, dict) or not isinstance(new, dict):
         raise GradingError("old and new must each be a JSON object of case/variant -> runs")
@@ -109,6 +115,10 @@ def compare_runs(old, new):
         case, variant = name.split("/")
         observed = bool(_OBSERVED.match(variant))
         reference = old[f"{case}/v1"]
+        if any(_timed_out(r) for r in [*reference, *runs]):
+            rows.append(f"| {case} | {variant} | time limit reached, no result | | | |")
+            broken = broken or not observed
+            continue
         if len({json.dumps([r["outcome"], r.get("effects")]) for r in reference}) != 1:
             rows.append(f"| {case} | {variant} | reference is not deterministic | | | |")
             broken = broken or not observed

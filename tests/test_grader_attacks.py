@@ -471,3 +471,27 @@ def test_a_harness_error_is_never_graded_as_different(broken):
     good = _k2()
     with pytest.raises(GradingError, match="harness error"):
         compare_runs({"c/v1": [good, good]}, {"c/v2_observed": [good, {**good, **broken}]})
+
+
+TIME_LIMIT_ROW = "| sequential_order | {} | time limit reached, no result | | | |"
+
+
+@pytest.mark.parametrize("ref, runs", [
+    ([_run("TIMEOUT")], [_run("TIMEOUT")]),
+    ([_run("TIMEOUT")], [_run()]),
+    ([_run()], [_run("TIMEOUT")]),
+    ([_run()], [_run(), _run("TIMEOUT")]),
+    ([_run()], [_run("SUCCESS+TIMEOUT")]),
+])
+def test_a_time_limit_is_never_a_verdict(ref, runs):
+    rows, broken = _grade(runs, variant="v2_observed", ref=ref)
+    assert (rows[2:], broken) == ([TIME_LIMIT_ROW.format("v2_observed")], False)
+    rows, broken = _grade(runs, ref=ref)
+    assert (rows[2:], broken) == ([TIME_LIMIT_ROW.format("v2_good")], True)
+
+
+def test_a_time_limit_in_the_negative_is_never_a_verdict():
+    quiet = {**_run(), "negative": {"outcome": "NOT_TRIGGERED", "effects": []}}
+    cut_off = {**_run(), "negative": {"outcome": "TIMEOUT", "effects": []}}
+    rows, broken = _grade([cut_off], variant="v2_observed", ref=[quiet])
+    assert (rows[2:], broken) == ([TIME_LIMIT_ROW.format("v2_observed")], False)

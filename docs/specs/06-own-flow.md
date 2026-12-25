@@ -1,6 +1,6 @@
 # Spec 06: check your own flow with one command
 
-Status: draft, waiting for approval. Nothing is built.
+Status: approved for build (2026-12-25).
 
 ## Question
 

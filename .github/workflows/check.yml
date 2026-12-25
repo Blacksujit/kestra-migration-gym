@@ -1,0 +1,58 @@
+name: check
+# Spec 06: `kmgym check` against real servers, installed the way a user installs it.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/kmgym/check.py"
+      - "src/kmgym/compare.py"
+      - "src/kmgym/probe.py"
+      - "tests/flows/**"
+      - "pyproject.toml"
+      - ".github/workflows/check.yml"
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install .
+      - name: Four flows with a known answer
+        run: |
+          expect() {
+            want=$1; shift
+            echo "::group::expect exit $want: $*"
+            rc=0
+            (cd /tmp && time kmgym check "$@") || rc=$?
+            echo "::endgroup::"
+            echo "exit $rc, expected $want"
+            [ "$rc" = "$want" ] && [ -z "$(docker ps -aq)" ]
+          }
+          C=$PWD/cases/nested_parents F=$PWD/tests/flows
+          expect 0 "$C/v1.yaml" "$C/v2_good.yaml" --out /tmp/kept
+          expect 1 "$C/v1.yaml" "$C/v2_bad_skill_mapping.yaml"
+          expect 0 "$F/orders_v1.yaml" "$F/orders_v2_ok.yaml"
+          expect 1 "$F/orders_v1.yaml" "$F/orders_v2_unbracketed.yaml"
+          # The migrated flow is not a valid 1.3 flow, and the time limit gives no verdict.
+          expect 2 "$F/orders_v2_ok.yaml" "$F/orders_v2_ok.yaml"
+          expect 2 "$PWD/cases/sequential_order/v1.yaml" "$PWD/cases/sequential_order/v2_good.yaml" --timeout 2
+      - name: The server is reachable from this machine only, and a stopped run removes it
+        run: |
+          kmgym check tests/flows/orders_v1.yaml tests/flows/orders_v2_ok.yaml & pid=$!
+          for _ in $(seq 60); do id=$(docker ps -q); [ -n "$id" ] && break; sleep 1; done
+          docker port "$id" | tee ports
+          grep -q "127.0.0.1:" ports
+          ! grep -v "127.0.0.1:" ports
+          sleep 5
+          kill -TERM "$pid"
+          rc=0; wait "$pid" || rc=$?
+          echo "exit $rc"
+          [ "$rc" = 143 ] && [ -z "$(docker ps -aq)" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kept, path: /tmp/kept }

@@ -47,6 +47,7 @@ MUTANTS = [
         "if False:",
     ),
     ("M12", "no harness-error check", 'if r["outcome"] == "ERROR" or "error" in r:', "if False:"),
+    ("M13", "no time-limit check", "if any(_timed_out(r) for r in [*reference, *runs]):", "if False:"),
 ]
 
 
