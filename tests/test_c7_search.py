@@ -43,3 +43,15 @@ def test_full_text_count_follows_the_rule():
     due = due_for_full_text()
     assert len(due) == 47 and "| 47 |" in README
     assert set(SCREEN["full_text_read"]) <= due
+
+
+def test_every_due_text_is_accounted_for_once():
+    searched, missing = SCREEN["full_text_searched"], SCREEN["full_text_not_obtained"]
+    noted_in_papers = [483, 488]
+    groups = [*SCREEN["full_text_read"], *map(int, searched), *map(int, missing), *noted_in_papers]
+    assert len(groups) == len(set(groups)) and set(groups) == due_for_full_text()
+    assert len(searched) == 28 and "not read in full | 28 |" in README
+    assert len(missing) == 15 and "not obtained | 15 |" in README
+    for v in searched.values():
+        assert len(v["A-E"]) == 5 and set(v["A-E"]) <= set("ypnu") and v["why"]
+        assert v["A-E"] != "yyyyy"
