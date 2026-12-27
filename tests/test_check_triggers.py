@@ -182,7 +182,7 @@ def test_without_silent_a_short_window_still_gets_its_wait_between_rounds(go):
 
 
 TWO = ALERT + TRIGGER.split("\n", 1)[1].replace("listen", "second")
-WITH_SCHEDULE = FLOW + "triggers:\n  - id: s\n    type: io.kestra.plugin.core.trigger.Schedule\n"
+WITH_SCHEDULE = FLOW + "triggers:\n  - id: s\n    type: io.kestra.plugin.core.trigger.Schedule\n    cron: '@daily'\n"
 
 
 @pytest.mark.parametrize("args, files, message", [
@@ -190,7 +190,7 @@ WITH_SCHEDULE = FLOW + "triggers:\n  - id: s\n    type: io.kestra.plugin.core.tr
     ([], {"fires": None}, "needs --fires FILE"),
     ([], {"old": FLOW, "new": FLOW}, "neither flow has one"),
     ([], {"old": TWO}, "only a single one"),
-    ([], {"new": WITH_SCHEDULE}, "only a single one"),
+    ([], {"new": WITH_SCHEDULE}, "has a Schedule trigger, so there is nothing to replay"),
     (["--input", "a=b"], {}, "--input cannot be used"),
     ([], {"silent": FIRES}, "same namespace and id"),
     ([], {"fires": FIRES.replace("id: up", "id: mine")}, "same namespace and id"),

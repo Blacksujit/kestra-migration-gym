@@ -7,8 +7,11 @@ on:
       - "src/kmgym/check.py"
       - "src/kmgym/compare.py"
       - "src/kmgym/probe.py"
+      - "src/kmgym/k3.py"
+      - "src/kmgym/schedules.py"
       - "tests/flows/**"
       - "corpus/k2/slack_failure_alert/**"
+      - "corpus/k3/**"
       - "pyproject.toml"
       - ".github/workflows/check.yml"
 permissions:
@@ -90,3 +93,31 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: kept-triggers, path: /tmp/kept }
+  schedules:  # spec 09, one job per flow because a check replays up to 200 dates five times
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: good, want: 0, old: schedule_workdays_not/v1, new: schedule_workdays_not/v2_good_not, from: "2025-12-01", to: "2026-02-01", shows: "original: 43 dates     migrated: 43 dates" }
+          - { name: extra-days, want: 1, old: schedule_workdays_not/v1, new: schedule_workdays_not/v2_observed_kestra_migrate, from: "2025-12-01", to: "2026-02-01", shows: "original: 43 dates     migrated: 62 dates" }
+          - { name: extra-hours, want: 1, old: schedule_condition_timebetween/v1, new: schedule_condition_timebetween/v2_observed_kestra_migrate, from: "2025-12-29T00:30Z", to: "2026-01-05T00:30Z", shows: "original: 56 dates     migrated: 63 dates" }
+          - { name: never, want: 2, old: schedule_condition_datetimebetween/v1, new: schedule_condition_datetimebetween/v2_observed_kestra_migrate, from: "2025-12-29", to: "2026-01-05", shows: "never starts between" }
+          - { name: too-many, want: 2, old: control_every_5_minutes/v1, new: control_every_5_minutes/v2_good, from: "2025-12-01", to: "2026-02-01", shows: "more than 200 dates" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install .
+      - name: A schedule with a known answer
+        run: |
+          C=$PWD/corpus/k3
+          cd /tmp
+          rc=0
+          time kmgym check "$C/${{ matrix.old }}.yaml" "$C/${{ matrix.new }}.yaml" \
+            --from ${{ matrix.from }} --to ${{ matrix.to }} --out /tmp/kept > shown 2>&1 || rc=$?
+          cat shown
+          echo "exit $rc, expected ${{ matrix.want }}"
+          [ "$rc" = "${{ matrix.want }}" ] && [ -z "$(docker ps -aq)" ] && grep -qF "${{ matrix.shows }}" shown
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "kept-schedules-${{ matrix.name }}", path: /tmp/kept }

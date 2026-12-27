@@ -234,7 +234,7 @@ BAD_FLOWS = [
     ("", "is not a Kestra flow"),
     ("id: x\ntasks: []\n", "needs a plain text 'namespace'"),
     ("id: ../x\nnamespace: a\n", "needs a plain text 'id'"),
-    (flow_with("triggers:\n  - id: t\n    type: io.kestra.plugin.core.trigger.Schedule\n"), "'triggers' are not supported"),
+    (flow_with("triggers:\n  - id: t\n    type: io.kestra.plugin.core.http.Webhook\n"), "'triggers' are not supported"),
     (flow_with("inputs:\n  - id: t\n    type: FILE\n"), "input 't' has type FILE"),
     (flow_with("inputs:\n  - id: t\n    type: SECRET\n"), "input 't' has type SECRET"),
     (flow_with("inputs:\n  - id: t\n    type: ARRAY\n    itemType: SECRET\n"), "input 't' has type SECRET"),
