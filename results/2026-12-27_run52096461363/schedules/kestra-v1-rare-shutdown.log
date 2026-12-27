@@ -1,0 +1,88 @@
+10:49:18.964 INFO  default-eventLoopGroup-1-4 io.kestra.webserver.access 2026-12-27T10:49:18.194Z | DELETE /api/v1/main/flows/company.team/schedule_date_range HTTP/1.1 | status: 204 | ip: 0:0:0:0:0:0:0:1 | length: - | duration: 9
+10:50:18.918 INFO  jdbc-queue-FlowInterface_0 i.kestra.core.contexts.KestraContext Kestra server - Shutdown initiated
+10:50:18.144 ERROR jdbc-queue-FlowInterface_0 io.kestra.jdbc.runner.JdbcQueue Fatal error while polling the 'io.kestra.core.models.flows.FlowInterface' queue. Initiating shutdown.
+org.jooq.exception.DataAccessException: SQL [delete from triggers where "key" = cast(? as varchar)]; Timeout trying to lock table "TRIGGERS"; SQL statement:
+delete from triggers where "key" = cast(? as varchar) [50200-240]
+	at org.jooq_3.20.11.H2.debug(Unknown Source)
+	at org.jooq.impl.Tools.translate(Tools.java:3709)
+	at org.jooq.impl.Tools.translate(Tools.java:3685)
+	at org.jooq.impl.DefaultExecuteContext.sqlException(DefaultExecuteContext.java:878)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:363)
+	at org.jooq.impl.AbstractDelegatingQuery.execute(AbstractDelegatingQuery.java:115)
+	at io.kestra.jdbc.AbstractJdbcRepository.delete(AbstractJdbcRepository.java:194)
+	at io.kestra.jdbc.AbstractJdbcRepository.lambda$delete$0(AbstractJdbcRepository.java:185)
+	at org.jooq.impl.DefaultDSLContext.lambda$transactionResult0$3(DefaultDSLContext.java:533)
+	at org.jooq.impl.Tools$3$1.block(Tools.java:6402)
+	at java.base/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at org.jooq.impl.Tools$3.get(Tools.java:6399)
+	at org.jooq.impl.DefaultDSLContext.transactionResult0(DefaultDSLContext.java:581)
+	at org.jooq.impl.DefaultDSLContext.transactionResult(DefaultDSLContext.java:504)
+	at io.kestra.jdbc.JooqDSLContextWrapper.lambda$transactionResult$0(JooqDSLContextWrapper.java:76)
+	at dev.failsafe.Functions.lambda$toCtxSupplier$11(Functions.java:243)
+	at dev.failsafe.Functions.lambda$get$0(Functions.java:46)
+	at dev.failsafe.internal.RetryPolicyExecutor.lambda$apply$0(RetryPolicyExecutor.java:74)
+	at dev.failsafe.internal.FallbackExecutor.lambda$apply$0(FallbackExecutor.java:51)
+	at dev.failsafe.SyncExecutionImpl.executeSync(SyncExecutionImpl.java:187)
+	at dev.failsafe.FailsafeExecutor.call(FailsafeExecutor.java:376)
+	at dev.failsafe.FailsafeExecutor.get(FailsafeExecutor.java:112)
+	at io.kestra.core.utils.RetryUtils$Instance.wrap(RetryUtils.java:147)
+	at io.kestra.core.utils.RetryUtils$Instance.runRetryIf(RetryUtils.java:106)
+	at io.kestra.jdbc.JooqDSLContextWrapper.transactionResult(JooqDSLContextWrapper.java:74)
+	at io.kestra.jdbc.AbstractJdbcRepository.delete(AbstractJdbcRepository.java:183)
+	at io.kestra.jdbc.repository.AbstractJdbcTriggerRepository.delete(AbstractJdbcTriggerRepository.java:159)
+	at io.kestra.jdbc.runner.JdbcScheduler.lambda$run$1(JdbcScheduler.java:54)
+	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	at io.kestra.jdbc.runner.JdbcScheduler.lambda$run$0(JdbcScheduler.java:54)
+	at io.kestra.core.runners.FlowListeners.lambda$notifyConsumersEach$0(FlowListeners.java:131)
+	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	at io.kestra.core.runners.FlowListeners.notifyConsumersEach(FlowListeners.java:131)
+	at io.kestra.core.runners.FlowListeners.lambda$run$0(FlowListeners.java:86)
+	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	at io.kestra.jdbc.runner.JdbcQueue.send(JdbcQueue.java:543)
+	at io.kestra.jdbc.runner.JdbcQueue.lambda$receive$2(JdbcQueue.java:344)
+	at io.micrometer.core.instrument.composite.CompositeTimer.record(CompositeTimer.java:93)
+	at io.kestra.jdbc.runner.JdbcQueue.lambda$receive$1(JdbcQueue.java:329)
+	at io.kestra.jdbc.runner.JdbcQueue.lambda$poll$0(JdbcQueue.java:468)
+	at io.micrometer.core.instrument.internal.TimedRunnable.run(TimedRunnable.java:49)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table "TRIGGERS"; SQL statement:
+delete from triggers where "key" = cast(? as varchar) [50200-240]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:572)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.mvstore.db.MVTable.convertException(MVTable.java:701)
+	at org.h2.mvstore.db.MVTable.convertLockException(MVTable.java:695)
+	at org.h2.mvstore.db.MVPrimaryIndex.lockRow(MVPrimaryIndex.java:228)
+	at org.h2.mvstore.db.MVPrimaryIndex.lockRow(MVPrimaryIndex.java:221)
+	at org.h2.mvstore.db.MVTable.lockRow(MVTable.java:557)
+	at org.h2.command.dml.DataChangeStatement.lockAndRecheckCondition(DataChangeStatement.java:95)
+	at org.h2.command.dml.FilteredDataChangeStatement.lockAndRecheckCondition(FilteredDataChangeStatement.java:100)
+	at org.h2.command.dml.Delete.update(Delete.java:59)
+	at org.h2.command.dml.DataChangeStatement.update(DataChangeStatement.java:77)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:139)
+	at org.h2.command.Command.executeUpdate(Command.java:306)
+	at org.h2.command.Command.executeUpdate(Command.java:250)
+	at org.h2.jdbc.JdbcPreparedStatement.execute(JdbcPreparedStatement.java:262)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at org.jooq.tools.jdbc.DefaultPreparedStatement.execute(DefaultPreparedStatement.java:219)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:459)
+	at org.jooq.impl.AbstractDMLQuery.execute(AbstractDMLQuery.java:1133)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:349)
+	... 40 common frames omitted
+Caused by: org.h2.mvstore.MVStoreException: Map entry <table.115> with key <6> and value ( /* key:6 */ 'main_company.team_schedule_date_range_schedule', '{"tenantId":"main","namespace":"company.team","flowId":"schedule_date_range","triggerId":"schedule","date":"2026-01-01T04:00:00.000Z","nextExecutionDate":"2026-12-27T10:45:00.000Z","disabled":false}', 'company.team', 'schedule_date_range', 'schedule', NULL, 'schedule_date_rangecompany.teamschedule', 'main', TIMESTAMP '2026-12-27 10:45:00', NULL, FALSE) 1/0 ( /* key:6 */ 'main_company.team_schedule_date_range_schedule', '{"tenantId":"main","namespace":"company.team","flowId":"schedule_date_range","triggerId":"schedule","date":"2026-01-01T04:00:00.000Z","nextExecutionDate":"2026-12-27T10:45:00.000Z","disabled":false}', 'company.team', 'schedule_date_range', 'schedule', NULL, 'schedule_date_rangecompany.teamschedule', 'main', TIMESTAMP '2026-12-27 10:45:00', NULL, FALSE) is locked by tx 1 and can not be updated by tx 3 within allocated time interval 30000 ms. [2.4.240/101]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:996)
+	at org.h2.mvstore.tx.TransactionMap.set(TransactionMap.java:383)
+	at org.h2.mvstore.tx.TransactionMap.lock(TransactionMap.java:329)
+	at org.h2.mvstore.db.MVPrimaryIndex.lockRow(MVPrimaryIndex.java:226)
+	... 56 common frames omitted
+10:50:19.210 INFO  default-eventLoopGroup-1-2 io.kestra.webserver.access 2026-12-27T10:50:19.678Z | GET /api/v1/main/triggers/company.team/schedule_date_range HTTP/1.1 | status: 200 | ip: 0:0:0:0:0:0:0:1 | length: 214 | duration: 2
+10:50:19.041 INFO  ForkJoinPool.commonPool-worker-3 io.kestra.worker.DefaultWorker All worker threads are terminated
+10:50:20.577 INFO  default-eventLoopGroup-1-3 io.kestra.webserver.access 2026-12-27T10:50:20.682Z | GET /api/v1/main/triggers/company.team/schedule_date_range HTTP/1.1 | status: 200 | ip: 0:0:0:0:0:0:0:1 | length: 214 | duration: 2
+10:50:21.191 INFO  default-eventLoopGroup-1-4 io.kestra.webserver.access 2026-12-27T10:50:21.687Z | GET /api/v1/main/triggers/company.team/schedule_date_range HTTP/1.1 | status: 200 | ip: 0:0:0:0:0:0:0:1 | length: 214 | duration: 2
+10:50:22.290 INFO  default-eventLoopGroup-1-1 io.kestra.webserver.access 2026-12-27T10:50:22.691Z | GET /api/v1/main/triggers/company.team/schedule_date_range HTTP/1.1 | status: 200 | ip: 0:0:0:0:0:0:0:1 | length: 214 | duration: 2
+10:50:23.803 INFO  default-eventLoopGroup-1-2 io.kestra.webserver.access 2026-12-27T10:50:23.696Z | GET /api/v1/main/triggers/company.team/schedule_date_range HTTP/1.1 | status: 200 | ip: 0:0:0:0:0:0:0:1 | length: 214 | duration: 2
+10:50:24.580 WARN  ForkJoinPool.commonPool-worker-1 io.kestra.core.utils.ExecutorsUtils Failed to shutdown the ScheduledThreadPoolExecutor during grace period, forcing it to shutdown now

@@ -1,0 +1,2024 @@
+{
+ "control": {
+  "expected": {
+   "overlaps": 0,
+   "outside": 0,
+   "not_ended": 0,
+   "other_date_in_call": 0,
+   "not_last_started": 0,
+   "dates": [
+    "2025-12-01T11:00:00Z",
+    "2025-12-02T11:00:00Z",
+    "2025-12-03T11:00:00Z"
+   ]
+  },
+  "repeats": [
+   {
+    "before": {
+     "executions": 0,
+     "trigger": [
+      200,
+      "{'results': [], 'total': 0}"
+     ],
+     "gone_s": 0.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "control",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.1,
+    "replay_s": 5.1,
+    "got": {
+     "count": 3,
+     "dates": [
+      "2025-12-01T11:00:00Z",
+      "2025-12-02T11:00:00Z",
+      "2025-12-03T11:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.7132289409637451,
+     "smallest_spare_s": 0.04163813591003418
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "37fqbIN6nDyJJb3O8qXTCN",
+       "date": "2025-12-01T11:00:00Z",
+       "created": 1798368214.887093,
+       "ended": 1798368215.171591,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "6Se1VwcRkzUBvGX899hjXN",
+       "date": "2025-12-02T11:00:00Z",
+       "created": 1798368215.88482,
+       "ended": 1798368216.002634,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5oYFxR2pRFTbnsC6fmolAX",
+       "date": "2025-12-03T11:00:00Z",
+       "created": 1798368216.885242,
+       "ended": 1798368216.971679,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "hello",
+      "body": "2025-12-01 11:00 every tick",
+      "at": 1798368215.0718298,
+      "execution": "37fqbIN6nDyJJb3O8qXTCN",
+      "flow": "control"
+     },
+     {
+      "m": "hello",
+      "body": "2025-12-02 11:00 every tick",
+      "at": 1798368215.9470656,
+      "execution": "6Se1VwcRkzUBvGX899hjXN",
+      "flow": "control"
+     },
+     {
+      "m": "hello",
+      "body": "2025-12-03 11:00 every tick",
+      "at": 1798368216.9300408,
+      "execution": "5oYFxR2pRFTbnsC6fmolAX",
+      "flow": "control"
+     }
+    ],
+    "seconds": 25.4
+   },
+   {
+    "before": {
+     "executions": 3,
+     "trigger": [
+      200,
+      "{'results': [{'tenantId': 'main', 'namespace': 'company.team', 'flowId': 'control', 'triggerId': 'schedule', 'date': '2025-12-03T11:00:00Z', 'nextExecutionDate': '2026-12-27T11:00:00Z', 'disabled': False}], 'total': 1}"
+     ],
+     "gone_s": 1.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "control",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 5.0,
+    "got": {
+     "count": 3,
+     "dates": [
+      "2025-12-01T11:00:00Z",
+      "2025-12-02T11:00:00Z",
+      "2025-12-03T11:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.8214678764343262,
+     "smallest_spare_s": 0.017522096633911133
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "4IqsocvSMy3BwrXcPTDby2",
+       "date": "2025-12-01T11:00:00Z",
+       "created": 1798368246.883566,
+       "ended": 1798368247.062263,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "16HRSERVgAgK8D1Ojft0Ob",
+       "date": "2025-12-02T11:00:00Z",
+       "created": 1798368247.883731,
+       "ended": 1798368247.944511,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "6swvCYWSyzA9nCNLb1mJrM",
+       "date": "2025-12-03T11:00:00Z",
+       "created": 1798368248.883165,
+       "ended": 1798368248.947832,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "hello",
+      "body": "2025-12-01 11:00 every tick",
+      "at": 1798368247.0206287,
+      "execution": "4IqsocvSMy3BwrXcPTDby2",
+      "flow": "control"
+     },
+     {
+      "m": "hello",
+      "body": "2025-12-02 11:00 every tick",
+      "at": 1798368247.9269888,
+      "execution": "16HRSERVgAgK8D1Ojft0Ob",
+      "flow": "control"
+     },
+     {
+      "m": "hello",
+      "body": "2025-12-03 11:00 every tick",
+      "at": 1798368248.913618,
+      "execution": "6swvCYWSyzA9nCNLb1mJrM",
+      "flow": "control"
+     }
+    ],
+    "seconds": 31.2
+   }
+  ]
+ },
+ "edges": {
+  "expected": {
+   "overlaps": 0,
+   "outside": 0,
+   "not_ended": 0,
+   "other_date_in_call": 0,
+   "not_last_started": 0,
+   "dates": [
+    "2025-12-29T00:00:00Z",
+    "2025-12-29T01:00:00Z",
+    "2025-12-29T02:00:00Z",
+    "2025-12-29T03:00:00Z",
+    "2025-12-29T04:00:00Z",
+    "2025-12-29T05:00:00Z"
+   ]
+  },
+  "repeats": [
+   {
+    "before": {
+     "executions": 0,
+     "trigger": [
+      200,
+      "{'results': [], 'total': 0}"
+     ],
+     "gone_s": 0.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-one-call",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 8.1,
+    "got": {
+     "count": 6,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.9055640697479248,
+     "smallest_spare_s": 0.006008148193359375
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "4T1eRYuhCJrTqUBPAMDMZo",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368271.884142,
+       "ended": 1798368271.977663,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2KIjKB934MGu0MN7ehBnTH",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368272.883227,
+       "ended": 1798368272.954369,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "852fJspwgGLQvl5ZpUkWU",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368273.883497,
+       "ended": 1798368273.95508,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4tfHL8KOKFR7MHaNo77vTT",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368274.88298,
+       "ended": 1798368274.956658,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2fgzBILE5HVPbNKawkdDF2",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368275.883555,
+       "ended": 1798368275.957036,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3UK6jyMaZBvhcaRf0UT6KV",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368276.883333,
+       "ended": 1798368276.933569,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "only",
+      "body": "2025-12-29 00:00 only",
+      "at": 1798368271.962538,
+      "execution": "4T1eRYuhCJrTqUBPAMDMZo",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 01:00 only",
+      "at": 1798368272.9202971,
+      "execution": "2KIjKB934MGu0MN7ehBnTH",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 02:00 only",
+      "at": 1798368273.928516,
+      "execution": "852fJspwgGLQvl5ZpUkWU",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 03:00 only",
+      "at": 1798368274.912456,
+      "execution": "4tfHL8KOKFR7MHaNo77vTT",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 04:00 only",
+      "at": 1798368275.9195397,
+      "execution": "2fgzBILE5HVPbNKawkdDF2",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 05:00 only",
+      "at": 1798368276.9275608,
+      "execution": "3UK6jyMaZBvhcaRf0UT6KV",
+      "flow": "schedules-one-call"
+     }
+    ],
+    "seconds": 28.2
+   },
+   {
+    "before": {
+     "executions": 6,
+     "trigger": [
+      200,
+      "{'results': [{'tenantId': 'main', 'namespace': 'company.team', 'flowId': 'schedules-one-call', 'triggerId': 'schedule', 'date': '2025-12-29T05:00:00Z', 'nextExecutionDate': '2026-12-27T11:00:00Z', 'disabled': False}], 'total': 1}"
+     ],
+     "gone_s": 1.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-one-call",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 8.0,
+    "got": {
+     "count": 6,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.7390420436859131,
+     "smallest_spare_s": 0.01684260368347168
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "74MabQqETGghBbnUFCOV6w",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368305.883153,
+       "ended": 1798368306.144443,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3CHfdFgOa3kc1mI1iXWtkl",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368306.883485,
+       "ended": 1798368306.969605,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5zCOpUAgqD4W2kZXVeV9tI",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368307.882978,
+       "ended": 1798368307.966451,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "6Yg84iiFObj4tJjHehEk27",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368308.883078,
+       "ended": 1798368308.970841,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4yBUFf6tz5Xom5Vx9701CK",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368309.882555,
+       "ended": 1798368309.945596,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7WgqQATCRJsxLYsPTQWjsl",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368310.883106,
+       "ended": 1798368310.968192,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "only",
+      "body": "2025-12-29 00:00 only",
+      "at": 1798368306.1108274,
+      "execution": "74MabQqETGghBbnUFCOV6w",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 01:00 only",
+      "at": 1798368306.943773,
+      "execution": "3CHfdFgOa3kc1mI1iXWtkl",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 02:00 only",
+      "at": 1798368307.930651,
+      "execution": "5zCOpUAgqD4W2kZXVeV9tI",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 03:00 only",
+      "at": 1798368308.9402254,
+      "execution": "6Yg84iiFObj4tJjHehEk27",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 04:00 only",
+      "at": 1798368309.8993976,
+      "execution": "4yBUFf6tz5Xom5Vx9701CK",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 05:00 only",
+      "at": 1798368310.9341557,
+      "execution": "7WgqQATCRJsxLYsPTQWjsl",
+      "flow": "schedules-one-call"
+     }
+    ],
+    "seconds": 34.2
+   }
+  ]
+ },
+ "edges_not_shifted": {
+  "expected": {
+   "overlaps": 0,
+   "outside": 0,
+   "not_ended": 0,
+   "other_date_in_call": 0,
+   "not_last_started": 0
+  },
+  "repeats": [
+   {
+    "before": {
+     "executions": 12,
+     "trigger": [
+      200,
+      "{'results': [{'tenantId': 'main', 'namespace': 'company.team', 'flowId': 'schedules-one-call', 'triggerId': 'schedule', 'date': '2025-12-29T05:00:00Z', 'nextExecutionDate': '2026-12-27T11:00:00Z', 'disabled': False}], 'total': 1}"
+     ],
+     "gone_s": 1.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-one-call",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 2.0,
+    "replay_s": 8.0,
+    "got": {
+     "count": 7,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z",
+      "2025-12-29T06:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.7287280559539795,
+     "smallest_spare_s": 0.02405834197998047
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "6SMU0retiG8KP5nQe47bhc",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368338.882892,
+       "ended": 1798368339.154121,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "lTAtwWZFMpRy49ARlhi8L",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368339.882849,
+       "ended": 1798368339.950385,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7Jd7kGDw2SmByg7pOHHUY",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368340.882644,
+       "ended": 1798368340.951087,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7AK49H5ayl1etqsifD3IgL",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368341.884971,
+       "ended": 1798368341.966641,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5OoA7dttg77zZi26ykda1i",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368342.883154,
+       "ended": 1798368342.964966,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7D9CjR3qgJDfD8cwHaw0Jy",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368343.882974,
+       "ended": 1798368343.961716,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3RsOhLT0Pllom1DKLBbTn8",
+       "date": "2025-12-29T06:00:00Z",
+       "created": 1798368344.883056,
+       "ended": 1798368344.957879,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "only",
+      "body": "2025-12-29 00:00 only",
+      "at": 1798368339.0144145,
+      "execution": "6SMU0retiG8KP5nQe47bhc",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 01:00 only",
+      "at": 1798368339.9218187,
+      "execution": "lTAtwWZFMpRy49ARlhi8L",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 02:00 only",
+      "at": 1798368340.9067023,
+      "execution": "7Jd7kGDw2SmByg7pOHHUY",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 03:00 only",
+      "at": 1798368341.9296,
+      "execution": "7AK49H5ayl1etqsifD3IgL",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 04:00 only",
+      "at": 1798368342.9366667,
+      "execution": "5OoA7dttg77zZi26ykda1i",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 05:00 only",
+      "at": 1798368343.9192493,
+      "execution": "7D9CjR3qgJDfD8cwHaw0Jy",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 06:00 only",
+      "at": 1798368344.9263213,
+      "execution": "3RsOhLT0Pllom1DKLBbTn8",
+      "flow": "schedules-one-call"
+     }
+    ],
+    "seconds": 34.2
+   },
+   {
+    "before": {
+     "executions": 19,
+     "trigger": [
+      200,
+      "{'results': [{'tenantId': 'main', 'namespace': 'company.team', 'flowId': 'schedules-one-call', 'triggerId': 'schedule', 'date': '2025-12-29T06:00:00Z', 'nextExecutionDate': '2026-12-27T11:00:00Z', 'disabled': False}], 'total': 1}"
+     ],
+     "gone_s": 1.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-one-call",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 8.0,
+    "got": {
+     "count": 7,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z",
+      "2025-12-29T06:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.8590090274810791,
+     "smallest_spare_s": 0.013208866119384766
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "1b0Xj12Rnl2AmWoiXxWiNl",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368373.882679,
+       "ended": 1798368374.023637,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3y3IOeU2EuoJiFmrjY4d6e",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368374.882646,
+       "ended": 1798368374.946234,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1GPvE4bVlkYZ3cUHa8QCnS",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368375.882974,
+       "ended": 1798368375.918517,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3731IisIjjtQO0vUBGkmTN",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368376.882777,
+       "ended": 1798368376.965535,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1HZ0S3kRnrBwZ405sQx1BS",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368377.882807,
+       "ended": 1798368377.965294,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "74wk1TZTycHwm2ICkbExTI",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368378.882551,
+       "ended": 1798368378.963362,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7S5jTmBZFmLeHOyChVsCH1",
+       "date": "2025-12-29T06:00:00Z",
+       "created": 1798368379.882595,
+       "ended": 1798368379.961366,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "only",
+      "body": "2025-12-29 00:00 only",
+      "at": 1798368374.0031013,
+      "execution": "1b0Xj12Rnl2AmWoiXxWiNl",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 01:00 only",
+      "at": 1798368374.9110675,
+      "execution": "3y3IOeU2EuoJiFmrjY4d6e",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 02:00 only",
+      "at": 1798368375.8961828,
+      "execution": "1GPvE4bVlkYZ3cUHa8QCnS",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 03:00 only",
+      "at": 1798368376.9307308,
+      "execution": "3731IisIjjtQO0vUBGkmTN",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 04:00 only",
+      "at": 1798368377.9403152,
+      "execution": "1HZ0S3kRnrBwZ405sQx1BS",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 05:00 only",
+      "at": 1798368378.924247,
+      "execution": "74wk1TZTycHwm2ICkbExTI",
+      "flow": "schedules-one-call"
+     },
+     {
+      "m": "only",
+      "body": "2025-12-29 06:00 only",
+      "at": 1798368379.932155,
+      "execution": "7S5jTmBZFmLeHOyChVsCH1",
+      "flow": "schedules-one-call"
+     }
+    ],
+    "seconds": 34.2
+   }
+  ]
+ },
+ "slow": {
+  "expected": {
+   "overlaps": 0,
+   "outside": 0,
+   "not_ended": 0,
+   "other_date_in_call": 0,
+   "not_last_started": 0,
+   "dates": [
+    "2025-12-29T00:00:00Z",
+    "2025-12-29T01:00:00Z",
+    "2025-12-29T02:00:00Z",
+    "2025-12-29T03:00:00Z",
+    "2025-12-29T04:00:00Z",
+    "2025-12-29T05:00:00Z"
+   ]
+  },
+  "repeats": [
+   {
+    "before": {
+     "executions": 0,
+     "trigger": [
+      200,
+      "{'results': [], 'total': 0}"
+     ],
+     "gone_s": 0.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-slow",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 18.1,
+    "got": {
+     "count": 6,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.7530958652496338,
+     "smallest_spare_s": 0.02323317527770996
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "4aRj1O2AVHmJJjE4wCqGZ5",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368402.882533,
+       "ended": 1798368405.129445,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5Z6l7bTjZmvNkI5SRlxAoH",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368405.882541,
+       "ended": 1798368408.037103,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2Ov24VFt2Us3uxag3AAccu",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368408.882434,
+       "ended": 1798368411.088711,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4dkQ5R01mMhz1mzCCgD2Z7",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368411.88446,
+       "ended": 1798368414.07887,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4CraWNOeK1j9ILWN0ZpyqT",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368414.882452,
+       "ended": 1798368417.036689,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7TlU0CF3jeosQxQCLxWkRk",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368417.882756,
+       "ended": 1798368420.042229,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "first",
+      "body": "2025-12-29 00:00 first",
+      "at": 1798368402.9791913,
+      "execution": "4aRj1O2AVHmJJjE4wCqGZ5",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 00:00 last",
+      "at": 1798368405.0998912,
+      "execution": "4aRj1O2AVHmJJjE4wCqGZ5",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 01:00 first",
+      "at": 1798368405.905774,
+      "execution": "5Z6l7bTjZmvNkI5SRlxAoH",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 01:00 last",
+      "at": 1798368407.9961684,
+      "execution": "5Z6l7bTjZmvNkI5SRlxAoH",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 02:00 first",
+      "at": 1798368408.9300034,
+      "execution": "2Ov24VFt2Us3uxag3AAccu",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 02:00 last",
+      "at": 1798368411.0576918,
+      "execution": "2Ov24VFt2Us3uxag3AAccu",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 03:00 first",
+      "at": 1798368411.9279828,
+      "execution": "4dkQ5R01mMhz1mzCCgD2Z7",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 03:00 last",
+      "at": 1798368414.0489216,
+      "execution": "4dkQ5R01mMhz1mzCCgD2Z7",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 04:00 first",
+      "at": 1798368414.9078016,
+      "execution": "4CraWNOeK1j9ILWN0ZpyqT",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 04:00 last",
+      "at": 1798368417.0057235,
+      "execution": "4CraWNOeK1j9ILWN0ZpyqT",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 05:00 first",
+      "at": 1798368417.9152727,
+      "execution": "7TlU0CF3jeosQxQCLxWkRk",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 05:00 last",
+      "at": 1798368420.0117643,
+      "execution": "7TlU0CF3jeosQxQCLxWkRk",
+      "flow": "schedules-slow"
+     }
+    ],
+    "seconds": 40.2
+   },
+   {
+    "before": {
+     "executions": 6,
+     "trigger": [
+      200,
+      "{'results': [{'tenantId': 'main', 'namespace': 'company.team', 'flowId': 'schedules-slow', 'triggerId': 'schedule', 'date': '2025-12-29T05:00:00Z', 'nextExecutionDate': '2026-12-27T11:00:00Z', 'disabled': False}], 'total': 1}"
+     ],
+     "gone_s": 1.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-slow",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 18.1,
+    "got": {
+     "count": 6,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.5392169952392578,
+     "smallest_spare_s": 0.009490728378295898
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "2xwjVzAJFYzDunUSoiO6cd",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368448.882294,
+       "ended": 1798368451.343224,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3tC5M5Rm0elackAclnHpum",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368451.882441,
+       "ended": 1798368454.050954,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "6yyphaf6pW30kR3SiOKVYy",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368454.882673,
+       "ended": 1798368457.048731,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2A3ZWXwTaXyfew0JhBqLLG",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368457.882535,
+       "ended": 1798368460.002347,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4nW0Wauw1OT29GE9w7JwIr",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368460.883066,
+       "ended": 1798368463.010875,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5myK9rsaNKNeNzfQaEiBPN",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368463.882459,
+       "ended": 1798368466.042398,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "first",
+      "body": "2025-12-29 00:00 first",
+      "at": 1798368449.0931396,
+      "execution": "2xwjVzAJFYzDunUSoiO6cd",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 00:00 last",
+      "at": 1798368451.3154736,
+      "execution": "2xwjVzAJFYzDunUSoiO6cd",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 01:00 first",
+      "at": 1798368451.921525,
+      "execution": "3tC5M5Rm0elackAclnHpum",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 01:00 last",
+      "at": 1798368454.0414634,
+      "execution": "3tC5M5Rm0elackAclnHpum",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 02:00 first",
+      "at": 1798368454.905121,
+      "execution": "6yyphaf6pW30kR3SiOKVYy",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 02:00 last",
+      "at": 1798368457.0202699,
+      "execution": "6yyphaf6pW30kR3SiOKVYy",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 03:00 first",
+      "at": 1798368457.90275,
+      "execution": "2A3ZWXwTaXyfew0JhBqLLG",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 03:00 last",
+      "at": 1798368459.9736543,
+      "execution": "2A3ZWXwTaXyfew0JhBqLLG",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 04:00 first",
+      "at": 1798368460.9080186,
+      "execution": "4nW0Wauw1OT29GE9w7JwIr",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 04:00 last",
+      "at": 1798368462.9778202,
+      "execution": "4nW0Wauw1OT29GE9w7JwIr",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 05:00 first",
+      "at": 1798368463.910608,
+      "execution": "5myK9rsaNKNeNzfQaEiBPN",
+      "flow": "schedules-slow"
+     },
+     {
+      "m": "last",
+      "body": "2025-12-29 05:00 last",
+      "at": 1798368466.0287433,
+      "execution": "5myK9rsaNKNeNzfQaEiBPN",
+      "flow": "schedules-slow"
+     }
+    ],
+    "seconds": 46.3
+   }
+  ]
+ },
+ "errors": {
+  "expected": {
+   "overlaps": 0,
+   "outside": 0,
+   "not_ended": 0,
+   "other_date_in_call": 0,
+   "not_last_started": 0,
+   "dates": [
+    "2025-12-29T00:00:00Z",
+    "2025-12-29T01:00:00Z",
+    "2025-12-29T02:00:00Z",
+    "2025-12-29T03:00:00Z",
+    "2025-12-29T04:00:00Z",
+    "2025-12-29T05:00:00Z"
+   ]
+  },
+  "repeats": [
+   {
+    "before": {
+     "executions": 0,
+     "trigger": [
+      200,
+      "{'results': [], 'total': 0}"
+     ],
+     "gone_s": 0.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-errors",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 18.1,
+    "got": {
+     "count": 6,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.6035270690917969,
+     "smallest_spare_s": 0.01249837875366211
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "FAILED"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "3Odq1glf1PtDa5cI4z9Lby",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368488.882526,
+       "ended": 1798368491.278852,
+       "state": "FAILED"
+      },
+      {
+       "id": "7WfyDi9bPZoGQ1mchFx3lV",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368491.882379,
+       "ended": 1798368494.062975,
+       "state": "FAILED"
+      },
+      {
+       "id": "1Bkvb6mdqWV5nAxtu1Ofax",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368494.882378,
+       "ended": 1798368497.076077,
+       "state": "FAILED"
+      },
+      {
+       "id": "2qTGGHIePuegpd3ufJ25DF",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368497.882374,
+       "ended": 1798368500.088657,
+       "state": "FAILED"
+      },
+      {
+       "id": "1fW5PChkV0i6RKr9IAYnXm",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368500.88253,
+       "ended": 1798368503.102243,
+       "state": "FAILED"
+      },
+      {
+       "id": "7cvj7C4WRzbiEB0nitV0El",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368503.882681,
+       "ended": 1798368506.118672,
+       "state": "FAILED"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "first",
+      "body": "2025-12-29 00:00 first",
+      "at": 1798368489.07524,
+      "execution": "3Odq1glf1PtDa5cI4z9Lby",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 00:00 handler",
+      "at": 1798368491.2475204,
+      "execution": "3Odq1glf1PtDa5cI4z9Lby",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 01:00 first",
+      "at": 1798368491.901962,
+      "execution": "7WfyDi9bPZoGQ1mchFx3lV",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 01:00 handler",
+      "at": 1798368494.0504766,
+      "execution": "7WfyDi9bPZoGQ1mchFx3lV",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 02:00 first",
+      "at": 1798368494.9336646,
+      "execution": "1Bkvb6mdqWV5nAxtu1Ofax",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 02:00 handler",
+      "at": 1798368497.0552435,
+      "execution": "1Bkvb6mdqWV5nAxtu1Ofax",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 03:00 first",
+      "at": 1798368497.9140937,
+      "execution": "2qTGGHIePuegpd3ufJ25DF",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 03:00 handler",
+      "at": 1798368500.059289,
+      "execution": "2qTGGHIePuegpd3ufJ25DF",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 04:00 first",
+      "at": 1798368500.9174159,
+      "execution": "1fW5PChkV0i6RKr9IAYnXm",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 04:00 handler",
+      "at": 1798368503.0628548,
+      "execution": "1fW5PChkV0i6RKr9IAYnXm",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 05:00 first",
+      "at": 1798368503.9201005,
+      "execution": "7cvj7C4WRzbiEB0nitV0El",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 05:00 handler",
+      "at": 1798368506.0878892,
+      "execution": "7cvj7C4WRzbiEB0nitV0El",
+      "flow": "schedules-errors"
+     }
+    ],
+    "seconds": 40.2
+   },
+   {
+    "before": {
+     "executions": 6,
+     "trigger": [
+      200,
+      "{'results': [], 'total': 0}"
+     ],
+     "gone_s": 0.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-errors",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 17.1,
+    "got": {
+     "count": 6,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 0.7073180675506592,
+     "smallest_spare_s": 0.014887809753417969
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "FAILED"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "6l6LQ3HtUTv0UnvSt27E6Z",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368528.883986,
+       "ended": 1798368531.175006,
+       "state": "FAILED"
+      },
+      {
+       "id": "9GnZ38L66YSHlPApOGi4Z",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368531.882324,
+       "ended": 1798368534.065055,
+       "state": "FAILED"
+      },
+      {
+       "id": "78gwfMDoQGHTmOWTktc7id",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368534.882349,
+       "ended": 1798368537.10162,
+       "state": "FAILED"
+      },
+      {
+       "id": "7Q6zwoXmaNhyW3hK1uTiwV",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368537.882709,
+       "ended": 1798368540.050757,
+       "state": "FAILED"
+      },
+      {
+       "id": "1H5BktnRxh0SY3KikAKAel",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368540.882273,
+       "ended": 1798368543.114786,
+       "state": "FAILED"
+      },
+      {
+       "id": "5lcSp5HuoeIvUJTw7FdyZC",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368543.88231,
+       "ended": 1798368546.081729,
+       "state": "FAILED"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "first",
+      "body": "2025-12-29 00:00 first",
+      "at": 1798368529.021862,
+      "execution": "6l6LQ3HtUTv0UnvSt27E6Z",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 00:00 handler",
+      "at": 1798368531.1413143,
+      "execution": "6l6LQ3HtUTv0UnvSt27E6Z",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 01:00 first",
+      "at": 1798368531.8972118,
+      "execution": "9GnZ38L66YSHlPApOGi4Z",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 01:00 handler",
+      "at": 1798368534.0425913,
+      "execution": "9GnZ38L66YSHlPApOGi4Z",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 02:00 first",
+      "at": 1798368534.92481,
+      "execution": "78gwfMDoQGHTmOWTktc7id",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 02:00 handler",
+      "at": 1798368537.0702055,
+      "execution": "78gwfMDoQGHTmOWTktc7id",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 03:00 first",
+      "at": 1798368537.9034297,
+      "execution": "7Q6zwoXmaNhyW3hK1uTiwV",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 03:00 handler",
+      "at": 1798368540.022683,
+      "execution": "7Q6zwoXmaNhyW3hK1uTiwV",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 04:00 first",
+      "at": 1798368540.9063506,
+      "execution": "1H5BktnRxh0SY3KikAKAel",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 04:00 handler",
+      "at": 1798368543.0771704,
+      "execution": "1H5BktnRxh0SY3KikAKAel",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 05:00 first",
+      "at": 1798368543.9352655,
+      "execution": "5lcSp5HuoeIvUJTw7FdyZC",
+      "flow": "schedules-errors"
+     },
+     {
+      "m": "handler",
+      "body": "2025-12-29 05:00 handler",
+      "at": 1798368546.0565677,
+      "execution": "5lcSp5HuoeIvUJTw7FdyZC",
+      "flow": "schedules-errors"
+     }
+    ],
+    "seconds": 40.2
+   }
+  ]
+ },
+ "after": {
+  "expected": {
+   "dates": [
+    "2025-12-29T00:00:00Z",
+    "2025-12-29T01:00:00Z",
+    "2025-12-29T02:00:00Z",
+    "2025-12-29T03:00:00Z",
+    "2025-12-29T04:00:00Z",
+    "2025-12-29T05:00:00Z"
+   ],
+   "overlaps": 0,
+   "not_ended": 0,
+   "other_date_in_call": 0,
+   "not_last_started": 0
+  },
+  "repeats": [
+   {
+    "before": {
+     "executions": 0,
+     "trigger": [
+      200,
+      "{'results': [], 'total': 0}"
+     ],
+     "gone_s": 0.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-after",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 18.1,
+    "got": {
+     "count": 6,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 6,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 2.8392460346221924,
+     "smallest_spare_s": 0.013586044311523438
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "2nkM36J07JOorXMDWY30rj",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368569.882804,
+       "ended": 1798368570.043232,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4a1h0ih7nST7YDArsceHOK",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368572.882478,
+       "ended": 1798368572.920236,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3pQsABtJpxbeNPHAwprkMJ",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368575.885068,
+       "ended": 1798368575.950662,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7GKuCp5tHFGfFVBSF0j8DA",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368578.882487,
+       "ended": 1798368578.955507,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "u9lrYv7Rw96r13PK1cYKL",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368581.882172,
+       "ended": 1798368581.957127,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2wR246P4ljuSEJZKEu3sl4",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368584.882564,
+       "ended": 1798368584.957393,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "first",
+      "body": "2025-12-29 00:00 first",
+      "at": 1798368569.9799597,
+      "execution": "2nkM36J07JOorXMDWY30rj",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 00:00 afterwards",
+      "at": 1798368572.1242476,
+      "execution": "2nkM36J07JOorXMDWY30rj",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 01:00 first",
+      "at": 1798368572.90665,
+      "execution": "4a1h0ih7nST7YDArsceHOK",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 01:00 afterwards",
+      "at": 1798368575.0006442,
+      "execution": "4a1h0ih7nST7YDArsceHOK",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 02:00 first",
+      "at": 1798368575.923183,
+      "execution": "3pQsABtJpxbeNPHAwprkMJ",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 02:00 afterwards",
+      "at": 1798368578.0149376,
+      "execution": "3pQsABtJpxbeNPHAwprkMJ",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 03:00 first",
+      "at": 1798368578.9231892,
+      "execution": "7GKuCp5tHFGfFVBSF0j8DA",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 03:00 afterwards",
+      "at": 1798368580.9943335,
+      "execution": "7GKuCp5tHFGfFVBSF0j8DA",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 04:00 first",
+      "at": 1798368581.9289384,
+      "execution": "u9lrYv7Rw96r13PK1cYKL",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 04:00 afterwards",
+      "at": 1798368584.0242095,
+      "execution": "u9lrYv7Rw96r13PK1cYKL",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 05:00 first",
+      "at": 1798368584.9318047,
+      "execution": "2wR246P4ljuSEJZKEu3sl4",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 05:00 afterwards",
+      "at": 1798368587.0257037,
+      "execution": "2wR246P4ljuSEJZKEu3sl4",
+      "flow": "schedules-after"
+     }
+    ],
+    "seconds": 40.2
+   },
+   {
+    "before": {
+     "executions": 6,
+     "trigger": [
+      200,
+      "{'results': [{'tenantId': 'main', 'namespace': 'company.team', 'flowId': 'schedules-after', 'triggerId': 'schedule', 'date': '2025-12-29T05:00:00Z', 'nextExecutionDate': '2026-12-27T11:00:00Z', 'disabled': False}], 'total': 1}"
+     ],
+     "gone_s": 1.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedules-after",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 3.0,
+    "replay_s": 18.1,
+    "got": {
+     "count": 6,
+     "dates": [
+      "2025-12-29T00:00:00Z",
+      "2025-12-29T01:00:00Z",
+      "2025-12-29T02:00:00Z",
+      "2025-12-29T03:00:00Z",
+      "2025-12-29T04:00:00Z",
+      "2025-12-29T05:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 6,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 2.8595948219299316,
+     "smallest_spare_s": 0.012918949127197266
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "1lA8Y1lf5g4mD5xbosP1CH",
+       "date": "2025-12-29T00:00:00Z",
+       "created": 1798368615.882513,
+       "ended": 1798368616.022802,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "35bCNVIj1tlAorM7tM32mT",
+       "date": "2025-12-29T01:00:00Z",
+       "created": 1798368618.882397,
+       "ended": 1798368618.94986,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "JXGwTwRkQt6Rffd1T8lBo",
+       "date": "2025-12-29T02:00:00Z",
+       "created": 1798368621.882622,
+       "ended": 1798368621.925737,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "coO5enqu9HJOVfQc7lmPd",
+       "date": "2025-12-29T03:00:00Z",
+       "created": 1798368624.88228,
+       "ended": 1798368624.953063,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2VIiPglKFKlHxqTKWIemxm",
+       "date": "2025-12-29T04:00:00Z",
+       "created": 1798368627.88241,
+       "ended": 1798368627.959263,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1MtAbEElK3DhWeHWphd23F",
+       "date": "2025-12-29T05:00:00Z",
+       "created": 1798368630.882972,
+       "ended": 1798368630.940246,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "first",
+      "body": "2025-12-29 00:00 first",
+      "at": 1798368615.9573286,
+      "execution": "1lA8Y1lf5g4mD5xbosP1CH",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 00:00 afterwards",
+      "at": 1798368618.0745897,
+      "execution": "1lA8Y1lf5g4mD5xbosP1CH",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 01:00 first",
+      "at": 1798368618.9082665,
+      "execution": "35bCNVIj1tlAorM7tM32mT",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 01:00 afterwards",
+      "at": 1798368621.028499,
+      "execution": "35bCNVIj1tlAorM7tM32mT",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 02:00 first",
+      "at": 1798368621.912818,
+      "execution": "JXGwTwRkQt6Rffd1T8lBo",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 02:00 afterwards",
+      "at": 1798368623.9820318,
+      "execution": "JXGwTwRkQt6Rffd1T8lBo",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 03:00 first",
+      "at": 1798368624.915712,
+      "execution": "coO5enqu9HJOVfQc7lmPd",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 03:00 afterwards",
+      "at": 1798368627.0094917,
+      "execution": "coO5enqu9HJOVfQc7lmPd",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 04:00 first",
+      "at": 1798368627.9207375,
+      "execution": "2VIiPglKFKlHxqTKWIemxm",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 04:00 afterwards",
+      "at": 1798368630.016061,
+      "execution": "2VIiPglKFKlHxqTKWIemxm",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "first",
+      "body": "2025-12-29 05:00 first",
+      "at": 1798368630.9240446,
+      "execution": "1MtAbEElK3DhWeHWphd23F",
+      "flow": "schedules-after"
+     },
+     {
+      "m": "afterwards",
+      "body": "2025-12-29 05:00 afterwards",
+      "at": 1798368632.9936287,
+      "execution": "1MtAbEElK3DhWeHWphd23F",
+      "flow": "schedules-after"
+     }
+    ],
+    "seconds": 46.2
+   }
+  ]
+ }
+}

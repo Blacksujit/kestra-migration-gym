@@ -1,6 +1,6 @@
 # Spec 09: flows with a Schedule trigger in `kmgym check`
 
-Status: approved (2026-12-27). The command is not built. `src/kmgym/schedules.py` ran the open questions on real servers once (2026-12-27), see [Answers](#answers-of-the-first-run). One rule was changed because of them, approved on 2026-12-27. The second run, with the corrected wait, has not happened yet.
+Status: approved (2026-12-27). The command is not built. `src/kmgym/schedules.py` ran the open questions on real servers twice (2026-12-27), see [Answers](#answers). Two things changed because of them: which date a call belongs to (approved on 2026-12-27), and each repeat now gets its own server, which is what question 1 said to do if the same id does not work.
 
 ## Question
 
@@ -24,11 +24,13 @@ kmgym check original.yaml migrated.yaml --from 2025-12-01 --to 2026-02-01
 
 ## One run
 
+Each run has its own server, because deleting a flow can shut down 1.3.52 (answer 1). The user's flow comes last and is not deleted: the server is removed instead.
+
 1. A control flow, daily and without conditions, is replayed over three fixed days. It must start on exactly those three dates. Otherwise "it did not start" proves nothing.
 2. On the old version only, if the original has conditions: a flow with the same cron and time zone, without the conditions, is replayed over the window. It gives the number of dates before conditions. It stops at 201.
 3. Save the user's flow, wait until its trigger is registered, and replay the window.
 4. The replay is over when the server says so and no new date came for 20 s. The limit is 1500 s, as in K3. `--timeout` stays the limit for one execution.
-5. Repeat 3 and 4 (`--repeats`, default 2).
+5. Repeat on a new server (`--repeats`, default 2). Step 2 is only done in the first run.
 
 The replay is Kestra's own backfill: `PUT /triggers` on 1.3, `PUT /triggers/backfill/create` on 2.x. It is requested from one second before `--from` to one second before `--to`. The two versions store the start of a backfill differently (`currentDate` is the start on 1.3.52, and one nanosecond earlier on 2.1.1), so a date exactly on the edge might be treated differently for a reason that has nothing to do with the migration.
 
@@ -38,7 +40,7 @@ For each date: the date, the end state, and the calls in their order. The date c
 
 - **Which calls belong to which date.** A trigger is locked until its execution has ended, on both versions, unless it sets `allowConcurrent: true` (source: `AbstractScheduler` at v1.3.52, `TriggerScheduler` at v2.1.1). So the executions do not overlap, and a call belongs to the execution that started last before it. This includes the calls of `afterExecution`, which arrive after the end of their execution. If two executions overlap, or a call arrives before the first one, the result is `no verdict`. Calls of `afterExecution` that come more than 20 s after the last date are missed, and the output says so for flows with this section.
 - **Times are compared.** For Flow triggers every timestamp in a call is replaced by `<time>`. Here that would hide a wrong `trigger.date`, so only execution ids are replaced. A flow that sends the current time gives a different result on each run, and that is `no verdict` already.
-- **Dates after `--to` on 2.x.** A backfill with a `when` runs on from its end to today ([kestra#22366](https://github.com/kestra-io/kestra/issues/22366), open on 2026-12-27). These dates are left out, and the output says so. Without a `when` the bug does not occur, so there they count as a difference. The flow is deleted as soon as the window is done.
+- **Dates after `--to` on 2.x.** A backfill with a `when` runs on from its end to today ([kestra#22366](https://github.com/kestra-io/kestra/issues/22366), open on 2026-12-27). These dates are left out, and the output says so. Without a `when` the bug does not occur, so there they count as a difference. The server is removed as soon as the window is done.
 - **Live dates.** An hourly flow can also start by itself while the check runs. Dates from the moment of saving are left out on both versions.
 
 ## Verdicts
@@ -91,19 +93,20 @@ Two more questions came up while the probe was written, before its first run. Th
 5. `afterExecution` tasks run when the execution already has its end state. Is the trigger still locked then? If not, their calls can fall into the next date, and "a call belongs to the one that was running" is wrong for flows that have this section.
 6. Step 2 of a run stops at 201 dates and deletes a flow while its replay runs. Does the server survive that? 1.3.52 once shut down when a flow was deleted while other replays ran (spec 04, amendment 11).
 
-## Answers of the first run
+## Answers
 
-CI run 52093608723 on 1.3.52 and 2.1.1, 26 replays on each. Raw records: `results/2026-12-27_run52093608723`, recounted by `tests/test_schedules.py`. All 26 gave an answer on 2.1.1, and 19 of 26 on 1.3.52. Every answer was as predicted.
+The first run is CI run 52093608723 on 1.3.52 and 2.1.1, 26 replays on each. Raw records: `results/2026-12-27_run52093608723`, recounted by `tests/test_schedules.py`. All 26 gave an answer on 2.1.1, and 19 of 26 on 1.3.52. The second is CI run 52096461363, the same 52 replays with a longer wait before each one: `results/2026-12-27_run52096461363`. 26 of 26 gave an answer on 2.1.1, and 24 of 26 on 1.3.52. Every answer of both runs was as predicted. Numbers below are from the first run unless they say otherwise.
 
-1. **The same id again: yes on 2.1.1. On 1.3.52 only after a wait.** The trigger of a deleted flow stays on the server for a while. In 11 of the 26 replays on 1.3.52 it was still there when the flow was saved again, and 7 of those 11 gave no answer: six backfills never started, one was refused because the table was locked. All 15 replays without an old trigger worked. On 2.1.1 the old trigger was there 6 times and did no harm.
-   The likely cause, from reading the source and not traced on a server: the scheduler removes the trigger in a listener, some time after the request to delete the flow has returned. We took the old trigger for the new one and requested the backfill too early. This is a fault of our test, not of a migration. The probe now waits until the old trigger has been gone for 5 s. Whether that is enough is a question for the second run.
+1. **The same id again: yes on 2.1.1. Not reliably on 1.3.52, so each repeat gets a new server.** The trigger of a deleted flow stays on the server for a while. In 11 of the 26 replays on 1.3.52 it was still there when the flow was saved again, and 7 of those 11 gave no answer: six backfills never started, one was refused because the table was locked. All 15 replays without an old trigger worked. On 2.1.1 the old trigger was there 6 times and did no harm.
+   The likely cause, from reading the source and not traced on a server: the scheduler removes the trigger in a listener, some time after the request to delete the flow has returned. We took the old trigger for the new one and requested the backfill too early. This is a fault of our test, not of a migration. The probe now waits until the old trigger has been gone for 5 s.
+   In the second run this wait worked in all 10 replays on 1.3.52 where the old trigger went away. In another one it never did: 60 s after `schedule_date_range` was deleted, the server gave up waiting for a lock on the row of that trigger, treated this as a fatal error and shut down (`kestra-v1-rare-shutdown.log`). What held the lock was not traced. It is a frequent cron with a rare condition, the slow case of question 4. K3 saw the same kind of shutdown once (spec 04, amendment 11). No wait on our side can prevent it, so the command does not delete the user's flow.
 2. **No overlap: yes.** 0 overlaps in 45 replays with an answer. Without `afterExecution`, every call arrived inside its own execution, but the smallest distance to an edge was only about 4 ms.
-3. **Shifted edges: yes on both.** Without the shift, 2.1.1 also runs the date on `--to`. There is no answer for 1.3.52 without the shift, because both replays fell under point 1. The command always shifts, so it does not need one.
-4. **Time.** About 1 s per date, plus 20 s of waiting at the end: 43 dates took 65 s on 1.3.52, 62 dates 85 to 89 s on 2.1.1, 96 dates about 2 minutes on both. The slow case is a frequent cron with a rare condition: `schedule_date_range` took 355 s on 1.3.52 (once) and 72 to 79 s on 2.1.1.
-5. **`afterExecution`: the trigger stays locked.** The calls of `afterExecution` arrived about 2 s after the end of their execution, and the next date started only after them. Measured once on 1.3.52 and twice on 2.1.1, with 6 dates each.
-6. **Stopping at 201 dates: the server survives.** Twice on each version, and the control flow still gave its three dates afterwards.
+3. **Shifted edges: yes on both.** Without the shift, 2.1.1 also runs the date on `--to`. The second run shows the same for 1.3.52, where both replays had no answer in the first one. So the shift is needed on both versions.
+4. **Time.** About 1 s per date, plus 20 s of waiting at the end: 43 dates took 65 s on 1.3.52, 62 dates 85 to 89 s on 2.1.1, 96 dates about 2 minutes on both. The slow case is a frequent cron with a rare condition: `schedule_date_range` took 355 s and 374 s on 1.3.52 (once in each run) and 71 to 80 s on 2.1.1 (both runs).
+5. **`afterExecution`: the trigger stays locked.** The calls of `afterExecution` arrived about 2 s after the end of their execution, and the next date started only after them. Measured three times on 1.3.52 and four times on 2.1.1 in both runs together, with 6 dates each.
+6. **Stopping at 201 dates: the server survives.** Four times on each version in both runs together, and the control flow still gave its three dates afterwards. One of the four on 1.3.52 has no answer in the second run: an execution ended in the second in which the flow was deleted, and the search did not return it. The command stops there with `no verdict` and does not read the executions, so this cannot happen to it.
 
-**Changed after this run, approved on 2026-12-27.** The first version of this spec said that a call belongs to the execution that was running, and that a call between two executions is `no verdict`. That would refuse every flow whose `afterExecution` sends something. Now a call belongs to the execution that started last before it. This was right for all 2,042 calls of the run.
+**Changed after this run, approved on 2026-12-27.** The first version of this spec said that a call belongs to the execution that was running, and that a call between two executions is `no verdict`. That would refuse every flow whose `afterExecution` sends something. Now a call belongs to the execution that started last before it. This was right for all 3,966 calls of both runs.
 
 ## Code
 

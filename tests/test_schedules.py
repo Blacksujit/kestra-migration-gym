@@ -218,12 +218,13 @@ def test_a_call_of_an_unknown_execution_gives_no_answer(monkeypatch):
     assert record["got"] is None and "ghost" in record["error"] and server.deleted == 1
 
 
-RESULTS = pathlib.Path(__file__).parents[1] / "results/2026-12-27_run52093608723/schedules"
+RESULTS = pathlib.Path(__file__).parents[1] / "results"
+FIRST, SECOND = "2026-12-27_run52093608723", "2026-12-27_run52096461363"
 
 
-def _recorded():
-    """Every repeat of the first run: version, name of the case, number of the repeat, record."""
-    for path in sorted(RESULTS.glob("schedules-*.json")):
+def _recorded(run=FIRST):
+    """Every repeat of a run: version, name of the case, number of the repeat, record."""
+    for path in sorted((RESULTS / run / "schedules").glob("schedules-*.json")):
         for name, case in json.loads(path.read_text(encoding="utf-8")).items():
             for n, record in enumerate(case["repeats"], 1):
                 yield path.stem.split("-")[1], name, n, record
@@ -273,3 +274,40 @@ def test_the_server_works_after_a_replay_was_cut_off():
             assert record["cut_off_at"] == 201
     controls = [r["got"]["dates"] for m, name, _, r in _recorded() if name == "control" and r["got"]]
     assert controls == [schedules.THREE] * 7
+
+
+def test_the_second_run_answered_all_but_two_replays_on_1_3():
+    failed = {(major, name, n): record["error"] for major, name, n, record in _recorded(SECOND) if not record["got"]}
+    assert len(list(_recorded(SECOND))) == 52
+    assert failed.keys() == {("v1", "cut_off", 1), ("v1", "date_range", 2)}
+    # The server shut down while it removed the trigger of the deleted flow, so no wait can help.
+    assert failed["v1", "date_range", 2] == "Remote end closed connection without response"
+    log = (RESULTS / SECOND / "schedules/kestra-v1-rare-shutdown.log").read_text(encoding="utf-8")
+    assert 'delete from triggers where "key"' in log and 'Timeout trying to lock table "TRIGGERS"' in log
+    assert "Initiating shutdown" in log
+    # An execution that ended while the flow was being deleted.
+    assert "the search does not return" in failed["v1", "cut_off", 1]
+
+
+def test_the_wait_for_an_old_trigger_worked_whenever_the_server_survived():
+    waited = [record for major, _, _, record in _recorded(SECOND)
+              if major == "v1" and "'triggerId'" in record["before"]["trigger"][1] and "gone_s" in record["before"]]
+    assert len(waited) == 10 and all(record["got"] for record in waited)
+
+
+def test_the_second_run_confirms_the_first():
+    answered = [(name, record) for _, name, _, record in _recorded(SECOND) if record["got"]]
+    calls = 0
+    for name, record in answered:
+        got = _judged(record)
+        assert got == record["got"]
+        assert (got["overlaps"], got["not_ended"], got["other_date_in_call"], got["not_last_started"]) == (0, 0, 0, 0)
+        assert (got["outside"], got["in_another_run"]) == (6 if name == "after" else 0, 0)
+        calls += len(record["calls"])
+    assert (len(answered), calls) == (50, 1924)
+
+
+def test_both_versions_include_the_end_of_a_window_that_is_not_shifted():
+    dates = {(major, n): record["got"]["dates"] for major, name, n, record in _recorded(SECOND)
+             if name == "edges_not_shifted"}
+    assert dates == {(major, n): [*schedules.SIX, EDGES.end] for major in ("v1", "v2") for n in (1, 2)}

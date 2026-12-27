@@ -1,0 +1,815 @@
+{
+ "date_range": {
+  "expected": {
+   "overlaps": 0,
+   "outside": 0,
+   "not_ended": 0,
+   "other_date_in_call": 0,
+   "not_last_started": 0,
+   "count": 49
+  },
+  "repeats": [
+   {
+    "before": {
+     "executions": 0,
+     "trigger": [
+      200,
+      "{'results': [], 'total': 0}"
+     ],
+     "gone_s": 0.0
+    },
+    "validate": [
+     200,
+     [
+      {
+       "index": 0,
+       "namespace": "company.team",
+       "flow": "schedule_date_range",
+       "outdated": false,
+       "deprecationPaths": [],
+       "warnings": [],
+       "infos": []
+      }
+     ]
+    ],
+    "save_status": 200,
+    "first_call_s": 94.8,
+    "replay_s": 353.2,
+    "got": {
+     "count": 49,
+     "dates": [
+      "2026-01-01T00:00:00Z",
+      "2026-01-01T00:05:00Z",
+      "2026-01-01T00:10:00Z",
+      "2026-01-01T00:15:00Z",
+      "2026-01-01T00:20:00Z",
+      "2026-01-01T00:25:00Z",
+      "2026-01-01T00:30:00Z",
+      "2026-01-01T00:35:00Z",
+      "2026-01-01T00:40:00Z",
+      "2026-01-01T00:45:00Z",
+      "2026-01-01T00:50:00Z",
+      "2026-01-01T00:55:00Z",
+      "2026-01-01T01:00:00Z",
+      "2026-01-01T01:05:00Z",
+      "2026-01-01T01:10:00Z",
+      "2026-01-01T01:15:00Z",
+      "2026-01-01T01:20:00Z",
+      "2026-01-01T01:25:00Z",
+      "2026-01-01T01:30:00Z",
+      "2026-01-01T01:35:00Z",
+      "2026-01-01T01:40:00Z",
+      "2026-01-01T01:45:00Z",
+      "2026-01-01T01:50:00Z",
+      "2026-01-01T01:55:00Z",
+      "2026-01-01T02:00:00Z",
+      "2026-01-01T02:05:00Z",
+      "2026-01-01T02:10:00Z",
+      "2026-01-01T02:15:00Z",
+      "2026-01-01T02:20:00Z",
+      "2026-01-01T02:25:00Z",
+      "2026-01-01T02:30:00Z",
+      "2026-01-01T02:35:00Z",
+      "2026-01-01T02:40:00Z",
+      "2026-01-01T02:45:00Z",
+      "2026-01-01T02:50:00Z",
+      "2026-01-01T02:55:00Z",
+      "2026-01-01T03:00:00Z",
+      "2026-01-01T03:05:00Z",
+      "2026-01-01T03:10:00Z",
+      "2026-01-01T03:15:00Z",
+      "2026-01-01T03:20:00Z",
+      "2026-01-01T03:25:00Z",
+      "2026-01-01T03:30:00Z",
+      "2026-01-01T03:35:00Z",
+      "2026-01-01T03:40:00Z",
+      "2026-01-01T03:45:00Z",
+      "2026-01-01T03:50:00Z",
+      "2026-01-01T03:55:00Z",
+      "2026-01-01T04:00:00Z"
+     ],
+     "overlaps": 0,
+     "outside": 0,
+     "in_another_run": 0,
+     "not_last_started": 0,
+     "not_ended": 0,
+     "other_date_in_call": 0,
+     "smallest_gap_s": 4.883855104446411,
+     "smallest_spare_s": 0.015394449234008789
+    },
+    "after_end": 0,
+    "live": 0,
+    "states": [
+     "SUCCESS"
+    ],
+    "runs": {
+     "window": [
+      {
+       "id": "2uP83g2EQPRWLm880pO6aO",
+       "date": "2026-01-01T00:00:00Z",
+       "created": 1798368278.720168,
+       "ended": 1798368279.61415,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2WBQxqqyGX2jZynnOBW1rf",
+       "date": "2026-01-01T00:05:00Z",
+       "created": 1798368284.794791,
+       "ended": 1798368284.839869,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "6pBgJp06G4Ym2D5qJpIsxj",
+       "date": "2026-01-01T00:10:00Z",
+       "created": 1798368289.794077,
+       "ended": 1798368289.910596,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5ykzxxW4Q7UTtUeLa3I6XJ",
+       "date": "2026-01-01T00:15:00Z",
+       "created": 1798368294.794451,
+       "ended": 1798368294.882178,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7UX2kZxMsvj30yjCXzP1sY",
+       "date": "2026-01-01T00:20:00Z",
+       "created": 1798368299.79428,
+       "ended": 1798368299.90806,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5vqGAqqVI4RL7gb1Xk1oEI",
+       "date": "2026-01-01T00:25:00Z",
+       "created": 1798368304.793424,
+       "ended": 1798368304.851025,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1MSGu0J9JRw1dSaRJaHjzT",
+       "date": "2026-01-01T00:30:00Z",
+       "created": 1798368309.793771,
+       "ended": 1798368309.844831,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "jGntJUa84fOi3Cvv5EzwK",
+       "date": "2026-01-01T00:35:00Z",
+       "created": 1798368314.793951,
+       "ended": 1798368314.871252,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1hF1ieHXrVzXviblcC8Yut",
+       "date": "2026-01-01T00:40:00Z",
+       "created": 1798368319.79417,
+       "ended": 1798368319.862859,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7T5yIqf4ywxEMuRZ40koyQ",
+       "date": "2026-01-01T00:45:00Z",
+       "created": 1798368324.794246,
+       "ended": 1798368324.876904,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "qMMt1weFey6XJdw35KFqN",
+       "date": "2026-01-01T00:50:00Z",
+       "created": 1798368329.794005,
+       "ended": 1798368329.87709,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1ymd0kMlfmWCXatUYnxNVp",
+       "date": "2026-01-01T00:55:00Z",
+       "created": 1798368334.794592,
+       "ended": 1798368334.8766,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3CTgaZxsOxRLhYPeymNse1",
+       "date": "2026-01-01T01:00:00Z",
+       "created": 1798368339.794412,
+       "ended": 1798368339.893495,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "58W1Nx3Fu3TkasLVOxymKt",
+       "date": "2026-01-01T01:05:00Z",
+       "created": 1798368344.794357,
+       "ended": 1798368344.865558,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4Y2KS6qwuRv1az9I7eNyA9",
+       "date": "2026-01-01T01:10:00Z",
+       "created": 1798368349.793745,
+       "ended": 1798368349.872442,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1D5Nnyq0g1TFTu7eAEhGY2",
+       "date": "2026-01-01T01:15:00Z",
+       "created": 1798368354.793886,
+       "ended": 1798368354.89059,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "hprbGZG4PRBl6J8SSC0lp",
+       "date": "2026-01-01T01:20:00Z",
+       "created": 1798368359.7939,
+       "ended": 1798368359.892856,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "nSe2RE3nc41xSKfw2xmGg",
+       "date": "2026-01-01T01:25:00Z",
+       "created": 1798368365.794796,
+       "ended": 1798368365.882701,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3inK14wgoVtx4acLe1oxlJ",
+       "date": "2026-01-01T01:30:00Z",
+       "created": 1798368371.794233,
+       "ended": 1798368371.856332,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5IgLguVS9b1kwjUlLxq1al",
+       "date": "2026-01-01T01:35:00Z",
+       "created": 1798368376.793926,
+       "ended": 1798368376.904793,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1c0a2LTPXsP7x0aC4jj5Fq",
+       "date": "2026-01-01T01:40:00Z",
+       "created": 1798368382.793979,
+       "ended": 1798368382.899182,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4XmLtc5EyMRDkIZDP2R1aM",
+       "date": "2026-01-01T01:45:00Z",
+       "created": 1798368388.793955,
+       "ended": 1798368388.866031,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5nptHMIQbhjFD2ygZ83isn",
+       "date": "2026-01-01T01:50:00Z",
+       "created": 1798368393.794165,
+       "ended": 1798368393.873314,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "7KHPu5pegqtT1IGyYp2GPI",
+       "date": "2026-01-01T01:55:00Z",
+       "created": 1798368399.794683,
+       "ended": 1798368399.864645,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1UmGcaQr5mNFc9x8HYY9kU",
+       "date": "2026-01-01T02:00:00Z",
+       "created": 1798368404.794013,
+       "ended": 1798368404.891197,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "VeI39kfNKudq5EnIprXtm",
+       "date": "2026-01-01T02:05:00Z",
+       "created": 1798368410.793816,
+       "ended": 1798368410.878992,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1pr3lTJ96v4GrDJTlwxsLV",
+       "date": "2026-01-01T02:10:00Z",
+       "created": 1798368415.793872,
+       "ended": 1798368415.864101,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5PGmfVOs8YSGfdzARL3cB1",
+       "date": "2026-01-01T02:15:00Z",
+       "created": 1798368421.794247,
+       "ended": 1798368421.900777,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5ZxjlJtFx33wwyJ5NNmQTs",
+       "date": "2026-01-01T02:20:00Z",
+       "created": 1798368426.793341,
+       "ended": 1798368426.876191,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "63qHKC6qY8YMpssoy2WvfQ",
+       "date": "2026-01-01T02:25:00Z",
+       "created": 1798368431.793897,
+       "ended": 1798368431.872177,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2bwqGPZ3NsH1FvVLdCA6cD",
+       "date": "2026-01-01T02:30:00Z",
+       "created": 1798368436.793696,
+       "ended": 1798368436.867356,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "35AhSYxbPCLQZ6hAhl3Ikg",
+       "date": "2026-01-01T02:35:00Z",
+       "created": 1798368441.793736,
+       "ended": 1798368441.903563,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4M1gRyr9cYco6Vwgyt3MmF",
+       "date": "2026-01-01T02:40:00Z",
+       "created": 1798368447.793636,
+       "ended": 1798368447.858575,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "JiDmoqeV8teTplDRYGKPi",
+       "date": "2026-01-01T02:45:00Z",
+       "created": 1798368452.793512,
+       "ended": 1798368452.867641,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "65FG4wvY2TrbiX0YHFJkUo",
+       "date": "2026-01-01T02:50:00Z",
+       "created": 1798368458.793926,
+       "ended": 1798368458.874401,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2eVI5y4tjWhdX5qQMHoUAG",
+       "date": "2026-01-01T02:55:00Z",
+       "created": 1798368463.79384,
+       "ended": 1798368463.868489,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3orqpPAAnzmnzqlO6V7lr3",
+       "date": "2026-01-01T03:00:00Z",
+       "created": 1798368468.793713,
+       "ended": 1798368468.868136,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "P3ilEgtZjsTaIVSPu5d1j",
+       "date": "2026-01-01T03:05:00Z",
+       "created": 1798368473.79368,
+       "ended": 1798368473.895558,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3Rij9tnujzCr040P9MtqJb",
+       "date": "2026-01-01T03:10:00Z",
+       "created": 1798368479.796061,
+       "ended": 1798368479.863639,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "2RfE4dblTAmreKYTnyEVbr",
+       "date": "2026-01-01T03:15:00Z",
+       "created": 1798368485.794178,
+       "ended": 1798368485.877624,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "3KIUbLBXpmPqNDo2h0HdbY",
+       "date": "2026-01-01T03:20:00Z",
+       "created": 1798368491.793586,
+       "ended": 1798368491.843129,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "1BWzEOwkLwWj1LjJ5puIJs",
+       "date": "2026-01-01T03:25:00Z",
+       "created": 1798368496.794275,
+       "ended": 1798368496.85675,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "6od3D5zn6TIPmGTW1Gmnzj",
+       "date": "2026-01-01T03:30:00Z",
+       "created": 1798368502.793798,
+       "ended": 1798368502.876507,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "5xgNCGnT21a5onIunV75KR",
+       "date": "2026-01-01T03:35:00Z",
+       "created": 1798368508.793943,
+       "ended": 1798368508.856179,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "6eE8jwNFMMybovQ07YasgS",
+       "date": "2026-01-01T03:40:00Z",
+       "created": 1798368513.793614,
+       "ended": 1798368513.875598,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "4Lz3NzD0mPcgWWI4F0QH53",
+       "date": "2026-01-01T03:45:00Z",
+       "created": 1798368519.796935,
+       "ended": 1798368519.868752,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "NIeFHs86rLxy8otCq05P3",
+       "date": "2026-01-01T03:50:00Z",
+       "created": 1798368525.793766,
+       "ended": 1798368525.873813,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "IaEtmGr6bzuaT9bctapWo",
+       "date": "2026-01-01T03:55:00Z",
+       "created": 1798368531.793587,
+       "ended": 1798368531.882973,
+       "state": "SUCCESS"
+      },
+      {
+       "id": "cDJo9FAKrsH45nodb8udi",
+       "date": "2026-01-01T04:00:00Z",
+       "created": 1798368537.793456,
+       "ended": 1798368537.859514,
+       "state": "SUCCESS"
+      }
+     ],
+     "after_end": [],
+     "live": []
+    },
+    "calls": [
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:00 This will execute only within the defined date range!",
+      "at": 1798368279.5628843,
+      "execution": "2uP83g2EQPRWLm880pO6aO",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:05 This will execute only within the defined date range!",
+      "at": 1798368284.8244746,
+      "execution": "2WBQxqqyGX2jZynnOBW1rf",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:10 This will execute only within the defined date range!",
+      "at": 1798368289.8648942,
+      "execution": "6pBgJp06G4Ym2D5qJpIsxj",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:15 This will execute only within the defined date range!",
+      "at": 1798368294.842413,
+      "execution": "5ykzxxW4Q7UTtUeLa3I6XJ",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:20 This will execute only within the defined date range!",
+      "at": 1798368299.8585458,
+      "execution": "7UX2kZxMsvj30yjCXzP1sY",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:25 This will execute only within the defined date range!",
+      "at": 1798368304.8332405,
+      "execution": "5vqGAqqVI4RL7gb1Xk1oEI",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:30 This will execute only within the defined date range!",
+      "at": 1798368309.8198485,
+      "execution": "1MSGu0J9JRw1dSaRJaHjzT",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:35 This will execute only within the defined date range!",
+      "at": 1798368314.8305566,
+      "execution": "jGntJUa84fOi3Cvv5EzwK",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:40 This will execute only within the defined date range!",
+      "at": 1798368319.8176482,
+      "execution": "1hF1ieHXrVzXviblcC8Yut",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:45 This will execute only within the defined date range!",
+      "at": 1798368324.8346965,
+      "execution": "7T5yIqf4ywxEMuRZ40koyQ",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:50 This will execute only within the defined date range!",
+      "at": 1798368329.84549,
+      "execution": "qMMt1weFey6XJdw35KFqN",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 00:55 This will execute only within the defined date range!",
+      "at": 1798368334.8288581,
+      "execution": "1ymd0kMlfmWCXatUYnxNVp",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:00 This will execute only within the defined date range!",
+      "at": 1798368339.8473897,
+      "execution": "3CTgaZxsOxRLhYPeymNse1",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:05 This will execute only within the defined date range!",
+      "at": 1798368344.8311484,
+      "execution": "58W1Nx3Fu3TkasLVOxymKt",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:10 This will execute only within the defined date range!",
+      "at": 1798368349.8263135,
+      "execution": "4Y2KS6qwuRv1az9I7eNyA9",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:15 This will execute only within the defined date range!",
+      "at": 1798368354.8452284,
+      "execution": "1D5Nnyq0g1TFTu7eAEhGY2",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:20 This will execute only within the defined date range!",
+      "at": 1798368359.8372653,
+      "execution": "hprbGZG4PRBl6J8SSC0lp",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:25 This will execute only within the defined date range!",
+      "at": 1798368365.8343718,
+      "execution": "nSe2RE3nc41xSKfw2xmGg",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:30 This will execute only within the defined date range!",
+      "at": 1798368371.8342328,
+      "execution": "3inK14wgoVtx4acLe1oxlJ",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:35 This will execute only within the defined date range!",
+      "at": 1798368376.8564515,
+      "execution": "5IgLguVS9b1kwjUlLxq1al",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:40 This will execute only within the defined date range!",
+      "at": 1798368382.8518105,
+      "execution": "1c0a2LTPXsP7x0aC4jj5Fq",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:45 This will execute only within the defined date range!",
+      "at": 1798368388.8239493,
+      "execution": "4XmLtc5EyMRDkIZDP2R1aM",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:50 This will execute only within the defined date range!",
+      "at": 1798368393.84532,
+      "execution": "5nptHMIQbhjFD2ygZ83isn",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 01:55 This will execute only within the defined date range!",
+      "at": 1798368399.830473,
+      "execution": "7KHPu5pegqtT1IGyYp2GPI",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:00 This will execute only within the defined date range!",
+      "at": 1798368404.8408046,
+      "execution": "1UmGcaQr5mNFc9x8HYY9kU",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:05 This will execute only within the defined date range!",
+      "at": 1798368410.8366332,
+      "execution": "VeI39kfNKudq5EnIprXtm",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:10 This will execute only within the defined date range!",
+      "at": 1798368415.8278039,
+      "execution": "1pr3lTJ96v4GrDJTlwxsLV",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:15 This will execute only within the defined date range!",
+      "at": 1798368421.8542397,
+      "execution": "5PGmfVOs8YSGfdzARL3cB1",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:20 This will execute only within the defined date range!",
+      "at": 1798368426.8420053,
+      "execution": "5ZxjlJtFx33wwyJ5NNmQTs",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:25 This will execute only within the defined date range!",
+      "at": 1798368431.8317363,
+      "execution": "63qHKC6qY8YMpssoy2WvfQ",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:30 This will execute only within the defined date range!",
+      "at": 1798368436.8303208,
+      "execution": "2bwqGPZ3NsH1FvVLdCA6cD",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:35 This will execute only within the defined date range!",
+      "at": 1798368441.849089,
+      "execution": "35AhSYxbPCLQZ6hAhl3Ikg",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:40 This will execute only within the defined date range!",
+      "at": 1798368447.8109334,
+      "execution": "4M1gRyr9cYco6Vwgyt3MmF",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:45 This will execute only within the defined date range!",
+      "at": 1798368452.836669,
+      "execution": "JiDmoqeV8teTplDRYGKPi",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:50 This will execute only within the defined date range!",
+      "at": 1798368458.8295863,
+      "execution": "65FG4wvY2TrbiX0YHFJkUo",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 02:55 This will execute only within the defined date range!",
+      "at": 1798368463.83335,
+      "execution": "2eVI5y4tjWhdX5qQMHoUAG",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:00 This will execute only within the defined date range!",
+      "at": 1798368468.825128,
+      "execution": "3orqpPAAnzmnzqlO6V7lr3",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:05 This will execute only within the defined date range!",
+      "at": 1798368473.8469265,
+      "execution": "P3ilEgtZjsTaIVSPu5d1j",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:10 This will execute only within the defined date range!",
+      "at": 1798368479.815103,
+      "execution": "3Rij9tnujzCr040P9MtqJb",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:15 This will execute only within the defined date range!",
+      "at": 1798368485.8358974,
+      "execution": "2RfE4dblTAmreKYTnyEVbr",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:20 This will execute only within the defined date range!",
+      "at": 1798368491.8208878,
+      "execution": "3KIUbLBXpmPqNDo2h0HdbY",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:25 This will execute only within the defined date range!",
+      "at": 1798368496.8196833,
+      "execution": "1BWzEOwkLwWj1LjJ5puIJs",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:30 This will execute only within the defined date range!",
+      "at": 1798368502.8507717,
+      "execution": "6od3D5zn6TIPmGTW1Gmnzj",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:35 This will execute only within the defined date range!",
+      "at": 1798368508.8160305,
+      "execution": "5xgNCGnT21a5onIunV75KR",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:40 This will execute only within the defined date range!",
+      "at": 1798368513.8334987,
+      "execution": "6eE8jwNFMMybovQ07YasgS",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:45 This will execute only within the defined date range!",
+      "at": 1798368519.8283172,
+      "execution": "4Lz3NzD0mPcgWWI4F0QH53",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:50 This will execute only within the defined date range!",
+      "at": 1798368525.8405812,
+      "execution": "NIeFHs86rLxy8otCq05P3",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 03:55 This will execute only within the defined date range!",
+      "at": 1798368531.8317115,
+      "execution": "IaEtmGr6bzuaT9bctapWo",
+      "flow": "schedule_date_range"
+     },
+     {
+      "m": "hello",
+      "body": "2026-01-01 04:00 This will execute only within the defined date range!",
+      "at": 1798368537.8255916,
+      "execution": "cDJo9FAKrsH45nodb8udi",
+      "flow": "schedule_date_range"
+     }
+    ],
+    "seconds": 373.7
+   },
+   {
+    "before": {
+     "executions": 49,
+     "trigger": [
+      200,
+      "{'results': [{'tenantId': 'main', 'namespace': 'company.team', 'flowId': 'schedule_date_range', 'triggerId': 'schedule', 'date': '2026-01-01T04:00:00Z', 'nextExecutionDate': '2026-12-27T10:45:00Z', 'disabled': False}], 'total': 1}"
+     ]
+    },
+    "got": null,
+    "error": "Remote end closed connection without response",
+    "seconds": 66.5
+   }
+  ]
+ }
+}
