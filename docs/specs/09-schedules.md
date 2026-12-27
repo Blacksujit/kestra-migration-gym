@@ -1,6 +1,6 @@
 # Spec 09: flows with a Schedule trigger in `kmgym check`
 
-Status: approved (2026-12-27). The command is not built. `src/kmgym/schedules.py` ran the open questions on real servers twice (2026-12-27), see [Answers](#answers). Two things changed because of them: which date a call belongs to (approved on 2026-12-27), and each repeat now gets its own server, which is what question 1 said to do if the same id does not work.
+Status: approved (2026-12-27). The command is not built. `src/kmgym/schedules.py` ran the open questions on real servers twice (2026-12-27), see [Answers](#answers). Two things changed because of them: which date a call belongs to, and each repeat now gets its own server, which is what question 1 said to do if the same id does not work. The first of these changed once more before the build: calls are matched by execution id (approved on 2026-12-27), see [Calls are matched by id](#calls-are-matched-by-id).
 
 ## Question
 
@@ -38,7 +38,7 @@ The replay is Kestra's own backfill: `PUT /triggers` on 1.3, `PUT /triggers/back
 
 For each date: the date, the end state, and the calls in their order. The date comes from the trigger data of the execution, in UTC and to the second.
 
-- **Which calls belong to which date.** A trigger is locked until its execution has ended, on both versions, unless it sets `allowConcurrent: true` (source: `AbstractScheduler` at v1.3.52, `TriggerScheduler` at v2.1.1). So the executions do not overlap, and a call belongs to the execution that started last before it. This includes the calls of `afterExecution`, which arrive after the end of their execution. If two executions overlap, or a call arrives before the first one, the result is `no verdict`. Calls of `afterExecution` that come more than 20 s after the last date are missed, and the output says so for flows with this section.
+- **Which calls belong to which date.** A trigger is locked until its execution has ended, on both versions, unless it sets `allowConcurrent: true` (source: `AbstractScheduler` at v1.3.52, `TriggerScheduler` at v2.1.1). So the executions do not overlap. A call of an `http.Request` task carries the id of its execution and belongs to that one. This includes the calls of `afterExecution`, which arrive after the end of their execution. A call without an id, which only a task type given with `--allow-task` can send, belongs to the execution that started last before it. If two executions overlap, a call has an id that the server does not know, or a call without an id arrives before the first execution, the result is `no verdict`. Calls of `afterExecution` that come more than 20 s after the last date are missed, and the output says so for flows with this section.
 - **Times are compared.** For Flow triggers every timestamp in a call is replaced by `<time>`. Here that would hide a wrong `trigger.date`, so only execution ids are replaced. A flow that sends the current time gives a different result on each run, and that is `no verdict` already.
 - **Dates after `--to` on 2.x.** A backfill with a `when` runs on from its end to today ([kestra#22366](https://github.com/kestra-io/kestra/issues/22366), open on 2026-12-27). These dates are left out, and the output says so. Without a `when` the bug does not occur, so there they count as a difference. The server is removed as soon as the window is done.
 - **Live dates.** An hourly flow can also start by itself while the check runs. Dates from the moment of saving are left out on both versions.
@@ -108,13 +108,21 @@ The first run is CI run 52093608723 on 1.3.52 and 2.1.1, 26 replays on each. Raw
 
 **Changed after this run, approved on 2026-12-27.** The first version of this spec said that a call belongs to the execution that was running, and that a call between two executions is `no verdict`. That would refuse every flow whose `afterExecution` sends something. Now a call belongs to the execution that started last before it. This was right for all 3,966 calls of both runs.
 
+### Calls are matched by id
+
+Approved on 2026-12-27, before the command was built. The time rule compares two clocks: that of the recorder, on the user's machine, and that of the server, in the container. On Linux they are the same clock, and that is all the two runs show. Docker Desktop on Windows and macOS runs containers in a virtual machine with its own clock. In the 3,966 calls of both runs, the closest call arrived 6 ms after the start of its execution (median 29 ms). If the clock of the container is ahead by more than that, a call goes to the date before, and the command could say `different` for a correct migration. We have not seen this happen, and have not tested on Docker Desktop.
+
+So the command puts `{{ execution.id }}` into the recorder address of every `http.Request` `uri` that it sends to the server, and the recorder takes it out again. The user's files, the output and the records do not show it. The command already requires these addresses to start with the literal `http://localhost:9000`, so the id never ends up inside another expression. That both versions fill in the id at this place has to be shown by the CI run.
+
+Calls without an id keep the time rule, and with it the limit above. The output says so when there are any.
+
 ## Code
 
 In `check.py`, next to the Flow trigger code. The parts of `k3.Backfill` that request, follow and page through a replay are reused; where K3 needs its own recorder format or fixed windows, they are split off, and the K3 records must still give the same report. `compare.py` does not change: a record holds one line per date with its end state, followed by the calls of that date.
 
 ## Tests
 
-- **Without Docker**: each row of the table; a date on each edge; dates after the end with and without a `when`; a live date; 200 and 201 dates; an overlap; a call of `afterExecution` between two executions; a call before the first execution; a wrong `trigger.date` in a call is found; `--to` before `--from`, in the future, or not a date; every refusal happens before Docker is used; flows without a Schedule behave as today.
+- **Without Docker**: each row of the table; a date on each edge; dates after the end with and without a `when`; a live date; 200 and 201 dates; an overlap; a call of `afterExecution` between two executions; a call without an id before the first execution; a clock of the container that is seconds ahead or behind changes nothing for calls with an id; a call with an unknown id; the id does not show up in the output or the records; a wrong `trigger.date` in a call is found; `--to` before `--from`, in the future, or not a date; every refusal happens before Docker is used; flows without a Schedule behave as today.
 - **Real servers, in CI**, with flows from `corpus/k3`. The expected dates are those of run 51326006321:
 
 | original | migrated | window | expected |
