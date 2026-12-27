@@ -1,0 +1,42 @@
+name: schedules
+# Spec 09: how both versions replay past dates of one flow, checked before `kmgym check` uses it.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["src/kmgym/schedules.py", ".github/workflows/schedules.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        major: [v1, v2]
+        group: [replay, time, rare, cut_off]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Kestra
+        run: |
+          docker run -d --name kestra --network host -e KESTRA_CONFIGURATION='
+          kestra:
+            server:
+              basic-auth:
+                username: admin@kestra.io
+                password: Admin1234!
+          ' ${{ matrix.major == 'v1' && 'kestra/kestra:v1.3.52' || 'kestra/kestra:v2.1.1' }} server local
+      - run: pip install -e .
+      - run: python -m kmgym.schedules --major ${{ matrix.major }} --group ${{ matrix.group }} --out schedules-${{ matrix.major }}-${{ matrix.group }}.json
+      - if: always()
+        run: |
+          docker inspect -f 'running: {{.State.Running}}, exit code: {{.State.ExitCode}}' kestra
+          docker logs kestra > "kestra-schedules-${{ matrix.major }}-${{ matrix.group }}.log" 2>&1
+          tail -80 "kestra-schedules-${{ matrix.major }}-${{ matrix.group }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "schedules-${{ matrix.major }}-${{ matrix.group }}"
+          path: |
+            schedules-${{ matrix.major }}-${{ matrix.group }}.json
+            kestra-schedules-${{ matrix.major }}-${{ matrix.group }}.log

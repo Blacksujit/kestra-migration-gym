@@ -1,6 +1,6 @@
 # Spec 09: flows with a Schedule trigger in `kmgym check`
 
-Status: approved (2026-12-27). Nothing is built. The open questions below are answered on real servers first.
+Status: approved (2026-12-27). The command is not built. The open questions below are answered on real servers first, by `src/kmgym/schedules.py`. It has not run yet.
 
 ## Question
 
@@ -85,6 +85,11 @@ If the original has conditions and ran on every date before conditions, they nev
 4. How long does one flow take alone? K3 ran 8 flows on each server. On 1.3.52 a frequent cron with a rare condition was slow: about 160 s before the first date.
 
 Predictions: 1 yes, 2 yes, 3 yes on both. No prediction for 4.
+
+Two more questions came up while the probe was written, before its first run. There is no prediction for them:
+
+5. `afterExecution` tasks run when the execution already has its end state. Is the trigger still locked then? If not, their calls can fall into the next date, and "a call belongs to the one that was running" is wrong for flows that have this section.
+6. Step 2 of a run stops at 201 dates and deletes a flow while its replay runs. Does the server survive that? 1.3.52 once shut down when a flow was deleted while other replays ran (spec 04, amendment 11).
 
 ## Code
 
