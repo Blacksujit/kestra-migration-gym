@@ -18,6 +18,7 @@ from kmgym import k3, probe
 
 REPEATS = 2  # with the same flow id, which is question 1
 MAX_DATES = 200  # of the spec; a replay that reaches one more is cut off
+GONE_S = 5  # the trigger of a deleted flow must be away this long, because the scheduler can write it once more
 SECOND = "%Y-%m-%dT%H:%M:%SZ"
 
 FLOW = """\
@@ -68,7 +69,8 @@ class Case(NamedTuple):
     limit: int | None = None  # stop and delete the flow when it has started on this many dates
 
 
-CLEAN = {"overlaps": 0, "outside": 0, "not_ended": 0, "other_date_in_call": 0}  # questions 1 and 2
+CLEAN = {"overlaps": 0, "outside": 0, "not_ended": 0, "other_date_in_call": 0,  # questions 1 and 2
+         "not_last_started": 0}
 SIX = [f"2025-12-29T{hour:02}:00:00Z" for hour in range(6)]
 THREE = [f"2025-12-0{day}T11:00:00Z" for day in (1, 2, 3)]
 DAILY, HOURLY, MINUTES = (k3.WINDOWS[name] for name in ("daily", "hourly", "every_5_minutes"))
@@ -103,7 +105,8 @@ GROUPS = {
         "slow": _hand("slow", {**CLEAN, "dates": SIX}),
         "errors": _hand("errors", {**CLEAN, "dates": SIX}),
         # Question 5: `afterExecution` runs when the execution has its end state. Is the trigger still locked then?
-        "after": _hand("after", {"dates": SIX, "not_ended": 0, "other_date_in_call": 0}),
+        "after": _hand("after", {"dates": SIX, "overlaps": 0, "not_ended": 0, "other_date_in_call": 0,
+                                "not_last_started": 0}),
     },
     # Question 4. The flows of the CI table in the spec, and the slowest one of K3.
     "time": {
@@ -178,16 +181,19 @@ def judge(runs, calls):
     ended = [run for run in ordered if run["ended"] is not None]
     gaps = [after["created"] - before["ended"] for before, after in zip(ordered, ordered[1:])
             if before["ended"] is not None]
-    outside, wrong, spare = 0, 0, []
+    outside, wrong, not_last, spare = 0, 0, 0, []
     for call in calls:
         owners = [run for run in ended if run["created"] <= call["at"] <= run["ended"]]
         own = [run for run in owners if run["id"] == call["execution"]]
         outside += not own
+        started = [run["id"] for run in ordered if run["created"] <= call["at"]]
+        not_last += started[-1:] != [call["execution"]]
         wrong += any(run["id"] != call["execution"] for run in owners)
         spare += [min(call["at"] - run["created"], run["ended"] - call["at"]) for run in own]
     dates = {run["id"]: run["date"][:16].replace("T", " ") for run in runs}
     return {"count": len(runs), "dates": sorted(run["date"] for run in runs),
             "overlaps": sum(gap < 0 for gap in gaps), "outside": outside, "in_another_run": wrong,
+            "not_last_started": not_last,
             "not_ended": len(runs) - len(ended),
             "other_date_in_call": sum(dates.get(call["execution"]) != call["body"][:16] for call in calls),
             "smallest_gap_s": min(gaps, default=None), "smallest_spare_s": min(spare, default=None)}
@@ -206,6 +212,23 @@ class Replay(k3.Backfill):
         self.older = k3._executions(self.namespace, self.flow_id)
         status, reply = probe.call("GET", f"/triggers/{self.namespace}/{self.flow_id}")
         self.record["before"] = {"executions": len(self.older), "trigger": [status, str(reply)[:1000]]}
+
+    def wait_until_gone(self):
+        """1.3.52 removes the trigger some time after the flow. A new flow with the same id is then taken for registered
+        too early, and loses its backfill when the old trigger goes (run 52093608723)."""
+        began, seen, gone_at = time.time(), False, None
+        while True:
+            now = time.time()
+            if self._state() is not None:
+                seen, gone_at = True, None
+            elif gone_at is None:
+                gone_at = now
+            if gone_at is not None and (not seen or now - gone_at >= GONE_S):
+                break
+            if now - began > k3.BEGIN_S:
+                raise probe.HarnessError(f"the server still has the trigger of the deleted flow after {k3.BEGIN_S} s")
+            time.sleep(1)
+        self.record["before"]["gone_s"] = round(gone_at - began, 1)
 
     def _sent(self):
         return {kind: [e for e in sent if e["execution"] not in self.older] for kind, sent in super()._sent().items()}
@@ -252,6 +275,7 @@ def replay(case, major):
                   major, case.limit)
     try:
         unit.look_before()
+        unit.wait_until_gone()
         unit.start()
         while not unit.poll():
             time.sleep(1)

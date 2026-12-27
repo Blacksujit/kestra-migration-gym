@@ -1,6 +1,6 @@
 # Spec 09: flows with a Schedule trigger in `kmgym check`
 
-Status: approved (2026-12-27). The command is not built. The open questions below are answered on real servers first, by `src/kmgym/schedules.py`. It has not run yet.
+Status: approved (2026-12-27). The command is not built. `src/kmgym/schedules.py` ran the open questions on real servers once (2026-12-27), see [Answers](#answers-of-the-first-run). One change to the approved text is proposed there and not decided. The second run, with the corrected wait, has not happened yet.
 
 ## Question
 
@@ -90,6 +90,20 @@ Two more questions came up while the probe was written, before its first run. Th
 
 5. `afterExecution` tasks run when the execution already has its end state. Is the trigger still locked then? If not, their calls can fall into the next date, and "a call belongs to the one that was running" is wrong for flows that have this section.
 6. Step 2 of a run stops at 201 dates and deletes a flow while its replay runs. Does the server survive that? 1.3.52 once shut down when a flow was deleted while other replays ran (spec 04, amendment 11).
+
+## Answers of the first run
+
+CI run 52093608723 on 1.3.52 and 2.1.1, 26 replays on each. Raw records: `results/2026-12-27_run52093608723`, recounted by `tests/test_schedules.py`. All 26 gave an answer on 2.1.1, and 19 of 26 on 1.3.52. Every answer was as predicted.
+
+1. **The same id again: yes on 2.1.1. On 1.3.52 only after a wait.** The trigger of a deleted flow stays on the server for a while. In 11 of the 26 replays on 1.3.52 it was still there when the flow was saved again, and 7 of those 11 gave no answer: six backfills never started, one was refused because the table was locked. All 15 replays without an old trigger worked. On 2.1.1 the old trigger was there 6 times and did no harm.
+   The likely cause, from reading the source and not traced on a server: the scheduler removes the trigger in a listener, some time after the request to delete the flow has returned. We took the old trigger for the new one and requested the backfill too early. This is a fault of our test, not of a migration. The probe now waits until the old trigger has been gone for 5 s. Whether that is enough is a question for the second run.
+2. **No overlap: yes.** 0 overlaps in 45 replays with an answer. Without `afterExecution`, every call arrived inside its own execution, but the smallest distance to an edge was only about 4 ms.
+3. **Shifted edges: yes on both.** Without the shift, 2.1.1 also runs the date on `--to`. There is no answer for 1.3.52 without the shift, because both replays fell under point 1. The command always shifts, so it does not need one.
+4. **Time.** About 1 s per date, plus 20 s of waiting at the end: 43 dates took 65 s on 1.3.52, 62 dates 85 to 89 s on 2.1.1, 96 dates about 2 minutes on both. The slow case is a frequent cron with a rare condition: `schedule_date_range` took 355 s on 1.3.52 (once) and 72 to 79 s on 2.1.1.
+5. **`afterExecution`: the trigger stays locked.** The calls of `afterExecution` arrived about 2 s after the end of their execution, and the next date started only after them. Measured once on 1.3.52 and twice on 2.1.1, with 6 dates each.
+6. **Stopping at 201 dates: the server survives.** Twice on each version, and the control flow still gave its three dates afterwards.
+
+**Proposed change, not decided.** The approved text says that a call belongs to the execution that was running, and that a call between two executions is `no verdict`. That would refuse every flow whose `afterExecution` sends something. Better: a call belongs to the execution that started last before it. This was right for all 2,042 calls of the run. Two executions that overlap stay `no verdict`. One limit remains: calls of `afterExecution` that come more than 20 s after the last date are missed, and the output has to say so for flows with this section.
 
 ## Code
 

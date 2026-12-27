@@ -77,17 +77,28 @@ def test_what_time_alone_would_get_wrong_is_counted(runs, calls, wrong):
     assert not schedules.as_expected(got, schedules.CLEAN)
 
 
+def test_a_call_after_the_end_belongs_to_the_run_that_started_last():
+    runs = [_run("a", 10, 12, 0), _run("b", 15, 17, 1)]
+    assert schedules.judge(runs, [_call("a", 14, 0), _call("b", 19, 1)])["not_last_started"] == 0
+    assert schedules.judge(runs, [_call("a", 15.5, 0)])["not_last_started"] == 1
+    assert schedules.judge(runs, [_call("a", 9, 0)])["not_last_started"] == 1
+
+
 def test_no_answer_is_never_as_expected():
     assert not schedules.as_expected(None, {})
 
 
 class FakeKestra:
-    """A server whose clock only moves when the probe sleeps. It keeps the executions of deleted flows."""
+    """A server whose clock only moves when the probe sleeps. It keeps the executions of deleted flows.
+
+    `lag`: the trigger of a deleted flow goes this many seconds later, and takes the backfill of a new flow with it.
+    """
 
     def __init__(self, monkeypatch, dates=("2025-12-29T00:00:00Z", "2025-12-29T01:00:00Z"), after_end=(), save=200,
-                 search=200):
+                 search=200, lag=0):
         self.now, self.dates, self.after_end, self.save, self.search = NOW, dates, after_end, save, search
         self.rows, self.queue, self.windows, self.deleted, self.running = {}, [], [], 0, False
+        self.lag, self.exists, self.old_until = lag, False, None
         monkeypatch.setattr(probe, "RAW", [])
         monkeypatch.setattr(probe, "call", self.call)
         clock = types.SimpleNamespace(time=lambda: self.now, sleep=self.sleep)
@@ -96,6 +107,8 @@ class FakeKestra:
 
     def sleep(self, seconds):
         self.now += seconds
+        if self.old_until is not None and self.now >= self.old_until:
+            self.old_until, self.queue = None, []
         if not self.queue:
             self.running = False
             return
@@ -108,16 +121,19 @@ class FakeKestra:
         if path == "/flows/validate":
             return 200, []
         if method == "POST":
-            self.flow_id = yaml.safe_load(body)["id"]
+            self.flow_id, self.exists = yaml.safe_load(body)["id"], self.save < 300
             return self.save, {}
         if method == "PUT":
             self.windows.append(json.loads(body)["backfill"])
             self.queue, self.running = [*self.dates, *self.after_end], True
             return 200, {}
         if method == "DELETE":
-            self.deleted, self.queue = self.deleted + 1, []
+            self.deleted, self.queue, self.exists = self.deleted + 1, [], False
+            self.old_until = self.now + self.lag if self.lag else None
             return 200, {}
         if path.startswith("/triggers/"):
+            if not self.exists and self.old_until is None:
+                return 200, {"results": []}
             return 200, {"results": [{"triggerId": "schedule", "backfill": {} if not self.running else {"start": "x"}}]}
         if path.startswith("/executions?"):
             page = int(path.split("page=")[1].split("&")[0])
@@ -140,6 +156,22 @@ def test_the_second_repeat_has_the_same_id_and_does_not_count_the_first(monkeypa
     assert all(schedules.as_expected(r["got"], schedules.CLEAN) for r in records)
     assert [r["before"]["executions"] for r in records] == [0, 2]
     assert server.deleted == 2
+
+
+@pytest.mark.parametrize("lag", [1, 7])
+def test_a_flow_is_saved_again_only_when_its_old_trigger_is_gone(monkeypatch, lag):
+    FakeKestra(monkeypatch, lag=lag)
+    records = [schedules.replay(EDGES, "v1") for _ in range(2)]
+    assert all(schedules.as_expected(r["got"], schedules.CLEAN) for r in records), records[1].get("error")
+    assert [r["before"]["gone_s"] for r in records] == [0, lag]
+
+
+def test_an_old_trigger_that_never_goes_gives_no_answer(monkeypatch):
+    server = FakeKestra(monkeypatch, lag=10_000)
+    schedules.replay(EDGES, "v1")
+    record = schedules.replay(EDGES, "v1")
+    assert record["got"] is None and "still has the trigger" in record["error"]
+    assert len(server.windows) == 1
 
 
 def test_both_edges_are_requested_one_second_earlier_unless_the_case_says_no(monkeypatch):
@@ -184,3 +216,60 @@ def test_a_call_of_an_unknown_execution_gives_no_answer(monkeypatch):
     probe.RAW.append(stray)
     record = schedules.replay(EDGES, "v2")
     assert record["got"] is None and "ghost" in record["error"] and server.deleted == 1
+
+
+RESULTS = pathlib.Path(__file__).parents[1] / "results/2026-12-27_run52093608723/schedules"
+
+
+def _recorded():
+    """Every repeat of the first run: version, name of the case, number of the repeat, record."""
+    for path in sorted(RESULTS.glob("schedules-*.json")):
+        for name, case in json.loads(path.read_text(encoding="utf-8")).items():
+            for n, record in enumerate(case["repeats"], 1):
+                yield path.stem.split("-")[1], name, n, record
+
+
+def _judged(record):
+    """Judged again from the raw records, because a key was added after the run."""
+    ids = {run["id"] for run in record["runs"]["window"]}
+    return schedules.judge(record["runs"]["window"], [c for c in record["calls"] if c["execution"] in ids])
+
+
+def test_the_first_run_failed_only_where_an_old_trigger_was_left_on_1_3():
+    found = {}
+    for major, _, _, record in _recorded():
+        left = bool(record["before"]["trigger"][1].count("'triggerId'"))
+        found.setdefault((major, left), []).append(record["got"] is not None)
+    count = {key: (sum(answers), len(answers)) for key, answers in found.items()}
+    assert count == {("v1", False): (15, 15), ("v1", True): (4, 11), ("v2", False): (20, 20), ("v2", True): (6, 6)}
+
+
+def test_the_first_run_had_no_overlap_and_the_last_started_run_always_sent_the_call():
+    answered = [(name, record) for _, name, _, record in _recorded() if record["got"]]
+    assert len(answered) == 45
+    calls = 0
+    for name, record in answered:
+        got = _judged(record)
+        assert {key: got[key] for key in record["got"]} == record["got"]
+        assert (got["overlaps"], got["not_ended"], got["other_date_in_call"], got["not_last_started"]) == (0, 0, 0, 0)
+        # Question 5: only the calls of `afterExecution` come after the end, and never in the next run.
+        assert (got["outside"], got["in_another_run"]) == (6 if name == "after" else 0, 0)
+        calls += len(record["calls"])
+    assert calls == 2042
+
+
+def test_the_end_of_a_window_is_included_on_2_1_when_it_is_not_shifted():
+    dates = {(major, name, n): record["got"] and record["got"]["dates"] for major, name, n, record in _recorded()
+             if name.startswith("edges")}
+    assert dates["v1", "edges", 1] == dates["v1", "edges", 2] == schedules.SIX
+    assert dates["v2", "edges", 1] == dates["v2", "edges", 2] == schedules.SIX
+    assert dates["v2", "edges_not_shifted", 1] == dates["v2", "edges_not_shifted", 2] == [*schedules.SIX, EDGES.end]
+    assert dates["v1", "edges_not_shifted", 1] is dates["v1", "edges_not_shifted", 2] is None
+
+
+def test_the_server_works_after_a_replay_was_cut_off():
+    for major, name, _, record in _recorded():
+        if name == "cut_off":
+            assert record["cut_off_at"] == 201
+    controls = [r["got"]["dates"] for m, name, _, r in _recorded() if name == "control" and r["got"]]
+    assert controls == [schedules.THREE] * 7
