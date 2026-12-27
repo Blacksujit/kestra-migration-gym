@@ -337,7 +337,8 @@ class Backfill:
             return False
         sent = self._sent()
         running = bool(state and state.get("backfill"))
-        self.seen = self.seen or running or bool(sent["window"])
+        # If every date fails the `when`, 2.1.1 runs the first one after the end and is done, too fast to see `running`.
+        self.seen = self.seen or running or bool(sent["window"] or sent["after_end"])
         if not self.seen:
             if now - self.quiet_since > BEGIN_S:
                 raise probe.HarnessError("the backfill never started")
@@ -362,6 +363,7 @@ class Backfill:
         if status >= 300:
             raise probe.HarnessError(f"the backfill was refused: {status} {str(reply)[:300]}")
         self.requested, self.quiet_since = True, time.time()
+        return reply
 
     def _collect(self):
         deadline = time.time() + EXECUTIONS_END_S

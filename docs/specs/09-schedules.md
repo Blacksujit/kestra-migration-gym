@@ -137,18 +137,23 @@ Decided during the build:
 - With `afterExecution`, the command waits 20 s after the last date has ended, otherwise 1 s. The control flow does not wait once its three dates are there.
 - A migrated flow with more than 200 dates is `no verdict`, even if the original had fewer.
 
-Known limits: if a replay has only one or two dates and all fail their conditions, it can be over before the command sees it start. The result is then `no verdict` instead of an answer. This was not measured. Docker Desktop is not tested.
+Known limit: Docker Desktop is not tested.
 
 ### Short windows
 
-Not run yet. Four CI cases replay one or two weekend dates, and the migrated flow runs only on workdays. In `skipped-one` and `skipped-two` the original runs every day, so the expected answer is `different`. In `never-one` and `never-two` the original also runs only on workdays, so it is `no verdict` with "never starts between".
+Four CI cases replay one or two weekend dates, and the migrated flow runs only on workdays. In `skipped-one` and `skipped-two` the original runs every day, so the expected answer is `different`. In `never-one` and `never-two` the original also runs only on workdays, so it is `no verdict` with "never starts between".
 
 Predictions, written before the first run and based on reading the source of 1.3.52:
 
 - `skipped-one` and `skipped-two`: as expected. With a `when`, 2.1.1 runs on after the end, so the command sees the replay.
 - `never-one` and `never-two`: may fail with "the backfill never started". On 1.3.52 a replay in which every date fails its conditions ends in the first round of the scheduler, however many dates it has. The command reads the trigger every 0.2 s and can miss that. The exit code would still be 2, only the explanation would be wrong.
 
-Each case gives two replays per version at most, so green runs do not prove that it never happens.
+The first run, 52162242343 on commit 9c8b575, showed that the first prediction was wrong:
+
+- `skipped-one` and `skipped-two` failed on 2.1.1 with "the backfill never started", so the command gave no verdict on a migrated flow that never runs. 2.1.1 does run on, but only once: it started the first workday after the window (2025-12-08) and was done. The command ignored that date.
+- `never-one` failed with the same message on 1.3.52, as predicted, and `never-two` passed.
+
+Two changes in the code since then. A date after the end now also proves that the replay ran. And 1.3.52 answers the request with the first date that passes the conditions, so if that is after the end, the command knows that the window has no dates.
 
 ## Code
 

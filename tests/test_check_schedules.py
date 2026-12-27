@@ -162,6 +162,37 @@ def test_no_verdict(go, world, message):
     assert (code, out) == (2, "") and message in err
 
 
+class Brief(Schedules):
+    """The replay of the user's flow is over before anyone can see it running (CI run 52162242343)."""
+    reply = {}
+
+    def call(self, method, path, body=None, content_type=None):
+        status, answer = super().call(method, path, body, content_type)
+        if method == "PUT" and self.active == "mine":
+            self.sleep(1)  # the first date has started before the first look
+            return status, self.reply
+        if path.startswith("/triggers/") and path.endswith("/mine"):
+            return 200, {"results": [{"backfill": None}]}
+        return status, answer
+
+
+def test_a_migrated_flow_that_only_starts_after_the_end_is_different(go):
+    code, out, err = go(Brief(new=[on("2025-12-08T11:00:00Z")]), new=WHEN)
+    assert code == 1 and "original: 6 dates     migrated: 0 dates\n" in out and "Left out: 1 dates" in out, err
+
+
+@pytest.mark.parametrize("first, message", [
+    ("2025-12-08T11:00:00Z", "never starts between --from and --to"),
+    ("2025-12-06T11:00:00Z", "the backfill never started"),
+    (None, "the backfill never started"),
+])
+def test_1_3_says_itself_that_no_date_passes_the_conditions(go, first, message):
+    world = Brief(old=[[]])
+    world.reply = {"nextExecutionDate": first}
+    code, out, err = go(world, old=CONDITIONS, new=WHEN)
+    assert (code, out) == (2, "") and message in err
+
+
 def test_an_id_that_is_not_filled_in_is_no_verdict(go):
     world = Schedules()
     world.render = False

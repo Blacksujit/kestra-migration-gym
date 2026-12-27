@@ -725,6 +725,14 @@ class Replay(k3.Backfill):
             by_kind[run["kind"]].append(run)
         return by_kind
 
+    def _request(self):
+        reply = super()._request()
+        # 1.3 answers with the first date that passes the conditions. If that is after the end, the replay has no dates
+        # and is over within a second, so it may never be seen running.
+        first = reply.get("nextExecutionDate") if self.major == "v1" and isinstance(reply, dict) else None
+        if first and schedules.moment(first) > schedules.moment(self.window.end):
+            self.seen = True
+
     def _finished(self):
         over = super()._finished()
         if self.count > MAX_DATES:
