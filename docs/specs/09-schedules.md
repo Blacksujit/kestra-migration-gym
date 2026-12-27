@@ -150,10 +150,12 @@ Predictions, written before the first run and based on reading the source of 1.3
 
 The first run, 52162242343 on commit 9c8b575, showed that the first prediction was wrong:
 
-- `skipped-one` and `skipped-two` failed on 2.1.1 with "the backfill never started", so the command gave no verdict on a migrated flow that never runs. 2.1.1 does run on, but only once: it started the first workday after the window (2025-12-08) and was done. The command ignored that date.
+- `skipped-one` and `skipped-two` failed on 2.1.1 with "the backfill never started", so the command gave no verdict on a migrated flow that never runs. 2.1.1 does run on: it started a workday about every second, 91 of them from 2025-12-08 on, until the command gave up after 90 s. But the trigger did not show a backfill in that time, and the command ignored dates after the end.
 - `never-one` failed with the same message on 1.3.52, as predicted, and `never-two` passed.
 
 Two changes in the code since then. A date after the end now also proves that the replay ran. And 1.3.52 answers the request with the first date that passes the conditions, so if that is after the end, the command knows that the window has no dates.
+
+With these changes all four cases gave the expected answer in run 52164694043 on commit a22e8b6. In `never-one` the server log shows that the reply made the difference: in both repeats the trigger never showed a backfill, and the command went on without waiting for one. (The message of commit a22e8b6 says that 2.1.1 runs one date after the end. That is wrong, see above.)
 
 ## Code
 
