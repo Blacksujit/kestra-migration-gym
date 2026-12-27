@@ -436,6 +436,11 @@ class Recorder(ThreadingHTTPServer):
             raise NoVerdict(self.problem)
         return calls
 
+    def forget(self):
+        """Drop what came after the last `take_calls`: the late calls of a server that is gone."""
+        with self.lock:
+            self.calls, self.problem = [], None
+
     def take(self):
         return [call.text for call in self.take_calls()]
 
@@ -565,6 +570,7 @@ def _execute(namespace, flow_id, timeout, inputs=()):
 
 def _check_connection(recorder):
     """Before the flow runs: the executor works and the container can reach the recorder."""
+    recorder.forget()
     source = (f"id: ready\nnamespace: kmgym.ready\ntasks:\n  - id: call\n    type: {HTTP_REQUEST}\n"
               f"    uri: \"{recorder.url}/ready\"\n")
     status, body = probe.call("POST", "/flows", source.encode(), "application/x-yaml")

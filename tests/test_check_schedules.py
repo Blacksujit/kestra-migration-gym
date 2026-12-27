@@ -193,6 +193,24 @@ def test_1_3_says_itself_that_no_date_passes_the_conditions(go, first, message):
     assert (code, out) == (2, "") and message in err
 
 
+@pytest.mark.parametrize("late", ["call", "broken call"])
+def test_a_late_call_of_the_previous_server_is_ignored(go, monkeypatch, late):
+    """2.1.1 runs on after the end, so a call can still be on its way when the server is removed (CI run 52167304216)."""
+    world = Schedules()
+    docker = world.docker
+
+    def remove_during_a_call(command, **more):
+        if command[1] == "rm":
+            if late == "call":
+                world.send("-id999x/e?m=late")
+            else:
+                world.recorder.problem = "a call could not be recorded: timed out"
+        return docker(command, **more)
+    monkeypatch.setattr(world, "docker", remove_during_a_call)
+    code, out, err = go(world)
+    assert code == 0 and "late" not in out, err
+
+
 def test_an_id_that_is_not_filled_in_is_no_verdict(go):
     world = Schedules()
     world.render = False
