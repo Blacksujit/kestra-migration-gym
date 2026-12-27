@@ -1,0 +1,799 @@
+[
+  {
+    "save_status": 200,
+    "outcome": "SUCCESS",
+    "effects": [
+      "2025-12-01T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-01 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-02T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-02 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-03T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-03 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-04T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-04 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-05T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-05 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-08T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-08 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-09T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-09 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-10T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-10 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-11T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-11 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-12T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-12 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-15T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-15 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-16T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-16 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-17T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-17 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-18T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-18 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-19T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-19 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-22T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-22 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-23T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-23 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-24T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-24 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-26T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-26 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-29T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-29 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-30T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-30 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-31T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-31 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-02T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-02 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-05T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-05 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-06T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-06 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-07T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-07 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-08T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-08 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-09T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-09 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-12T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-12 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-13T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-13 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-14T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-14 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-15T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-15 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-16T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-16 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-19T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-19 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-20T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-20 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-21T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-21 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-22T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-22 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-23T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-23 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-26T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-26 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-27T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-27 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-28T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-28 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-29T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-29 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-30T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-30 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+    ],
+    "dates": [
+      {
+        "date": "2025-12-01T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-01 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-02T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-02 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-03T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-03 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-04T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-04 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-05T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-05 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-08T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-08 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-09T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-09 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-10T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-10 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-11T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-11 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-12T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-12 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-15T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-15 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-16T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-16 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-17T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-17 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-18T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-18 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-19T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-19 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-22T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-22 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-23T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-23 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-24T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-24 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-26T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-26 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-29T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-29 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-30T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-30 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-31T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-31 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-02T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-02 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-05T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-05 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-06T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-06 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-07T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-07 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-08T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-08 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-09T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-09 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-12T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-12 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-13T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-13 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-14T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-14 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-15T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-15 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-16T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-16 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-19T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-19 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-20T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-20 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-21T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-21 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-22T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-22 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-23T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-23 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-26T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-26 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-27T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-27 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-28T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-28 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-29T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-29 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-30T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-30 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      }
+    ],
+    "after_end": 0,
+    "live": 0,
+    "by_time": 0,
+    "before_conditions": 62
+  },
+  {
+    "save_status": 200,
+    "outcome": "SUCCESS",
+    "effects": [
+      "2025-12-01T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-01 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-02T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-02 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-03T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-03 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-04T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-04 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-05T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-05 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-08T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-08 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-09T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-09 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-10T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-10 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-11T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-11 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-12T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-12 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-15T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-15 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-16T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-16 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-17T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-17 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-18T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-18 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-19T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-19 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-22T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-22 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-23T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-23 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-24T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-24 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-26T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-26 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-29T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-29 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-30T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-30 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2025-12-31T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-31 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-02T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-02 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-05T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-05 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-06T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-06 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-07T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-07 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-08T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-08 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-09T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-09 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-12T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-12 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-13T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-13 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-14T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-14 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-15T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-15 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-16T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-16 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-19T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-19 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-20T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-20 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-21T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-21 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-22T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-22 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-23T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-23 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-26T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-26 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-27T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-27 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-28T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-28 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-29T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-29 11:00 This will execute only on workdays (not weekend, not public holiday)!",
+      "2026-01-30T11:00:00Z SUCCESS",
+      "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-30 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+    ],
+    "dates": [
+      {
+        "date": "2025-12-01T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-01 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-02T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-02 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-03T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-03 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-04T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-04 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-05T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-05 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-08T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-08 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-09T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-09 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-10T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-10 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-11T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-11 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-12T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-12 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-15T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-15 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-16T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-16 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-17T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-17 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-18T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-18 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-19T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-19 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-22T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-22 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-23T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-23 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-24T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-24 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-26T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-26 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-29T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-29 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-30T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-30 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2025-12-31T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2025-12-31 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-02T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-02 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-05T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-05 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-06T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-06 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-07T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-07 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-08T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-08 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-09T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-09 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-12T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-12 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-13T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-13 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-14T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-14 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-15T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-15 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-16T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-16 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-19T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-19 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-20T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-20 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-21T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-21 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-22T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-22 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-23T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-23 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-26T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-26 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-27T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-27 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-28T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-28 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-29T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-29 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      },
+      {
+        "date": "2026-01-30T11:00:00Z",
+        "outcome": "SUCCESS",
+        "effects": [
+          "POST /e?m=hello&f=schedule_workdays_not&x=<execution> 2026-01-30 11:00 This will execute only on workdays (not weekend, not public holiday)!"
+        ]
+      }
+    ],
+    "after_end": 0,
+    "live": 0,
+    "by_time": 0
+  }
+]

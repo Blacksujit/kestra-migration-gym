@@ -62,7 +62,31 @@ The migrated flow never started after --fires.
 verdict: different
 ```
 
-This takes about two and a half minutes, or four and a half if the migrated flow never starts. A trigger with a window under 150 seconds takes longer. `--silent` is optional. Other triggers, and flows with more than one trigger, are not supported yet.
+This takes about two and a half minutes, or four and a half if the migrated flow never starts. A trigger with a window under 150 seconds takes longer. `--silent` is optional.
+
+If the flow runs on a schedule (a Schedule trigger), choose a period in the past. Both versions then replay the dates in it:
+
+```
+kmgym check original.yaml migrated.yaml --from 2025-12-01 --to 2026-02-01
+```
+
+This is a real result for a flow that should skip weekends and public holidays, migrated by `kestra-migrate` 2.6.14:
+
+```
+dates before conditions: 62
+original: 43 dates     migrated: 62 dates
+! Sat 2025-12-06 11:00 UTC   only migrated
+! Sun 2025-12-07 11:00 UTC   only migrated
+...
+! Thu 2025-12-25 11:00 UTC   only migrated
+...
+
+verdict: different
+```
+
+The period decides what is tested, so choose one with dates on which the flow should not run, such as a holiday. It can hold up to 200 dates of the cron, `--from` is included, `--to` is not, and both are in UTC. In our CI this took 9 to 12 minutes for 43 to 63 dates, with the download of both images.
+
+Other triggers, and flows with more than one trigger, are not supported yet.
 
 **No Docker?** Replay the stored records of a CI run instead, or open [notebook 01](notebooks/01_the_problem.ipynb):
 

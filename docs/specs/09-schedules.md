@@ -1,6 +1,6 @@
 # Spec 09: flows with a Schedule trigger in `kmgym check`
 
-Status: approved (2026-12-27). The command is not built. `src/kmgym/schedules.py` ran the open questions on real servers twice (2026-12-27), see [Answers](#answers). Two things changed because of them: which date a call belongs to, and each repeat now gets its own server, which is what question 1 said to do if the same id does not work. The first of these changed once more before the build: calls are matched by execution id (approved on 2026-12-27), see [Calls are matched by id](#calls-are-matched-by-id).
+Status: approved (2026-12-27). The command is built (`check.py`), and its five CI cases gave the expected exit codes in run 52127566313, see [The command on real servers](#the-command-on-real-servers). Before that, `src/kmgym/schedules.py` ran the open questions on real servers twice (2026-12-27), see [Answers](#answers). Two things changed because of them: which date a call belongs to, and each repeat now gets its own server, which is what question 1 said to do if the same id does not work. The first of these changed once more before the build: calls are matched by execution id (approved on 2026-12-27), see [Calls are matched by id](#calls-are-matched-by-id).
 
 ## Question
 
@@ -8,7 +8,7 @@ Can someone check that a migrated flow still runs on the same dates, and does th
 
 ## Why
 
-`kmgym check` refuses every flow with a Schedule trigger. In our test of `kestra-migrate`, 3 of 26 scheduled flows ran on extra dates after the migration, with no warning ([#75](https://github.com/kestra-io/kestra2-flow-migration/issues/75), [#76](https://github.com/kestra-io/kestra2-flow-migration/issues/76)). Three more ran on the right dates and sent different text. An extra run on a holiday is easy to miss: the flow is green, only the day is wrong.
+Before this spec, `kmgym check` refused every flow with a Schedule trigger. In our test of `kestra-migrate`, 3 of 26 scheduled flows ran on extra dates after the migration, with no warning ([#75](https://github.com/kestra-io/kestra2-flow-migration/issues/75), [#76](https://github.com/kestra-io/kestra2-flow-migration/issues/76)). Three more ran on the right dates and sent different text. An extra run on a holiday is easy to miss: the flow is green, only the day is wrong.
 
 The K3 test (spec 04, amendment 11) already replays past dates on both versions. This spec brings that into the command, for a flow we have not seen before.
 
@@ -73,8 +73,9 @@ If the original has conditions and ran on every date before conditions, they nev
 
 - More than one trigger, or a Schedule next to another trigger: refused, as today.
 - Only one of the two files has a Schedule trigger: refused before Docker is used, because there is nothing to replay on one side.
-- `allowConcurrent: true`: refused, with the advice to remove it in both files.
-- `--input`: refused, because the trigger supplies the inputs.
+- `allowConcurrent` with any value but `false`: refused, with the advice to remove it in both files.
+- A flow or trigger with `disabled`, and a trigger without a text `id` or `cron`: refused. Added during the build.
+- `--input`: refused, because the trigger supplies the inputs. `--fires` and `--silent`: refused, they are for Flow triggers.
 - Time zones of the server. Without `timezone`, 2.1.1 reads the cron in the time zone of the server and 1.3.52 in UTC (source reading, spec 04). The containers run in UTC, so this difference is not found. The output says so when the trigger has no `timezone`.
 - What happens after downtime (`recoverMissedSchedules`) and `lateMaximumDelay`. A replay tests which dates match, not how late they start.
 - Choosing the window for the user.
@@ -112,9 +113,31 @@ The first run is CI run 52093608723 on 1.3.52 and 2.1.1, 26 replays on each. Raw
 
 Approved on 2026-12-27, before the command was built. The time rule compares two clocks: that of the recorder, on the user's machine, and that of the server, in the container. On Linux they are the same clock, and that is all the two runs show. Docker Desktop on Windows and macOS runs containers in a virtual machine with its own clock. In the 3,966 calls of both runs, the closest call arrived 6 ms after the start of its execution (median 29 ms). If the clock of the container is ahead by more than that, a call goes to the date before, and the command could say `different` for a correct migration. We have not seen this happen, and have not tested on Docker Desktop.
 
-So the command puts `{{ execution.id }}` into the recorder address of every `http.Request` `uri` that it sends to the server, and the recorder takes it out again. The user's files, the output and the records do not show it. The command already requires these addresses to start with the literal `http://localhost:9000`, so the id never ends up inside another expression. That both versions fill in the id at this place has to be shown by the CI run.
+So the command puts `{{ execution.id }}` into the recorder address of every `http.Request` `uri` that it sends to the server, and the recorder takes it out again. The user's files, the output and the records do not show it. The command already requires these addresses to start with the literal `http://localhost:9000`, so the id never ends up inside another expression. Both versions fill in the id at this place: the control flow sends it too, and the command gives `no verdict` if it is missing.
 
 Calls without an id keep the time rule, and with it the limit above. The output says so when there are any.
+
+### The command on real servers
+
+CI run 52127566313 on commit 091c1ca, 1.3.52 and 2.1.1, two servers per version. The records are in `results/2026-12-27_run52127566313`, and `tests/test_check_schedules.py` computes the verdicts from them again. `too-many` stops before there is a record. The times are for the whole command, with the download of the images.
+
+| case | exit code | output | time |
+|---|---|---|---|
+| good | 0 | 62 dates before conditions, 43 original, 43 migrated | 8 min 58 s |
+| extra-days | 1 | 62 before conditions, 43 original, 62 migrated | 9 min 54 s |
+| extra-hours | 1 | 168 before conditions, 56 original, 63 migrated | 12 min 3 s |
+| never | 2 | the original never starts in the window | 3 min 8 s |
+| too-many | 2 | more than 200 dates | 4 min 42 s |
+
+On 2.1.1 the replay ran on after `--to` in all three cases that reached it, and 20 or 21 dates were left out. Every call had an id, so none was assigned by time.
+
+Decided during the build:
+
+- The id is placed by the position of each `uri` in the YAML, and only if the parsed flow is otherwise unchanged. Where that is not possible (an escaped address, or an alias that is also used elsewhere), those calls go by time and the output says so.
+- With `afterExecution`, the command waits 20 s after the last date has ended, otherwise 1 s. The control flow does not wait once its three dates are there.
+- A migrated flow with more than 200 dates is `no verdict`, even if the original had fewer.
+
+Known limits: if a replay has only one or two dates and all fail their conditions, it can be over before the command sees it start. The result is then `no verdict` instead of an answer. This was not measured. Docker Desktop is not tested.
 
 ## Code
 

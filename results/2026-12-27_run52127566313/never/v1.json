@@ -1,0 +1,21 @@
+[
+  {
+    "save_status": 200,
+    "outcome": "NOT_TRIGGERED",
+    "effects": [],
+    "dates": [],
+    "after_end": 0,
+    "live": 0,
+    "by_time": 0,
+    "before_conditions": 7
+  },
+  {
+    "save_status": 200,
+    "outcome": "NOT_TRIGGERED",
+    "effects": [],
+    "dates": [],
+    "after_end": 0,
+    "live": 0,
+    "by_time": 0
+  }
+]

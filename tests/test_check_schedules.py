@@ -1,6 +1,7 @@
 """kmgym check for flows with a Schedule trigger (spec 09), without Docker. The fakes of test_check.py, plus a replay."""
 import datetime as dt
 import json
+import pathlib
 import re
 import types
 import urllib.request
@@ -265,3 +266,39 @@ def test_the_id_goes_only_into_the_address_of_a_request(source, tags):
     tagged = check.tag_requests(source, "http://r:1/t")
     assert tagged.count(check.ID_TAG) == tags and "localhost:9000" not in tagged
     assert yaml.safe_load(tagged.replace(check.ID_TAG, "")) == yaml.safe_load(check.RECORDER_URL.sub("http://r:1/t", source))
+
+
+# --- the records of CI run 52127566313 --------------------------------------------------------------
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RUN = ROOT / "results" / "2026-12-27_run52127566313"
+
+
+def recorded(case):
+    return [json.loads((RUN / case / f"{major}.json").read_text(encoding="utf-8")) for major in ("v1", "v2")]
+
+
+@pytest.mark.parametrize("case, same, before, original, migrated, after_end", [
+    ("good", True, 62, 43, 43, 21), ("extra-days", False, 62, 43, 62, 20), ("extra-hours", False, 168, 56, 63, 21)])
+def test_the_recorded_run_gives_the_same_verdict_again(case, same, before, original, migrated, after_end):
+    old, new = recorded(case)
+    check.check_schedule_reference(old)
+    found, lines = check.schedule_verdict(old, new)
+    assert found is same
+    assert lines[:2] == [f"dates before conditions: {before}", f"original: {original} dates     migrated: {migrated} dates"]
+    assert max(record["after_end"] for record in new) == after_end
+    assert [record["by_time"] for record in old + new] == [0] * 4
+
+
+def test_the_recorded_original_that_never_starts():
+    with pytest.raises(check.NoVerdict, match="never starts between"):
+        check.check_schedule_reference(json.loads((RUN / "never" / "v1.json").read_text(encoding="utf-8")))
+
+
+def test_the_schedule_example_in_the_readme_is_the_recorded_output():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    example = next(block for block in readme.split("```") if "dates before conditions" in block)
+    shown = [line for line in example.strip().splitlines() if line not in ("", "...")]
+    same, lines = check.schedule_verdict(*recorded("extra-days"))
+    assert not same and shown.pop() == "verdict: different"
+    assert len(shown) == 5 and shown == [line for line in lines if line in shown]
