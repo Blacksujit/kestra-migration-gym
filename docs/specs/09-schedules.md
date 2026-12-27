@@ -1,6 +1,6 @@
 # Spec 09: flows with a Schedule trigger in `kmgym check`
 
-Status: approved (2026-12-27). The command is not built. `src/kmgym/schedules.py` ran the open questions on real servers once (2026-12-27), see [Answers](#answers-of-the-first-run). One change to the approved text is proposed there and not decided. The second run, with the corrected wait, has not happened yet.
+Status: approved (2026-12-27). The command is not built. `src/kmgym/schedules.py` ran the open questions on real servers once (2026-12-27), see [Answers](#answers-of-the-first-run). One rule was changed because of them, approved on 2026-12-27. The second run, with the corrected wait, has not happened yet.
 
 ## Question
 
@@ -36,7 +36,7 @@ The replay is Kestra's own backfill: `PUT /triggers` on 1.3, `PUT /triggers/back
 
 For each date: the date, the end state, and the calls in their order. The date comes from the trigger data of the execution, in UTC and to the second.
 
-- **Which calls belong to which date.** A trigger is locked until its execution has ended, on both versions, unless it sets `allowConcurrent: true` (source: `AbstractScheduler` at v1.3.52, `TriggerScheduler` at v2.1.1). So the executions do not overlap, and a call belongs to the one that was running. If two do overlap, or a call falls between two, the result is `no verdict`.
+- **Which calls belong to which date.** A trigger is locked until its execution has ended, on both versions, unless it sets `allowConcurrent: true` (source: `AbstractScheduler` at v1.3.52, `TriggerScheduler` at v2.1.1). So the executions do not overlap, and a call belongs to the execution that started last before it. This includes the calls of `afterExecution`, which arrive after the end of their execution. If two executions overlap, or a call arrives before the first one, the result is `no verdict`. Calls of `afterExecution` that come more than 20 s after the last date are missed, and the output says so for flows with this section.
 - **Times are compared.** For Flow triggers every timestamp in a call is replaced by `<time>`. Here that would hide a wrong `trigger.date`, so only execution ids are replaced. A flow that sends the current time gives a different result on each run, and that is `no verdict` already.
 - **Dates after `--to` on 2.x.** A backfill with a `when` runs on from its end to today ([kestra#22366](https://github.com/kestra-io/kestra/issues/22366), open on 2026-12-27). These dates are left out, and the output says so. Without a `when` the bug does not occur, so there they count as a difference. The flow is deleted as soon as the window is done.
 - **Live dates.** An hourly flow can also start by itself while the check runs. Dates from the moment of saving are left out on both versions.
@@ -103,7 +103,7 @@ CI run 52093608723 on 1.3.52 and 2.1.1, 26 replays on each. Raw records: `result
 5. **`afterExecution`: the trigger stays locked.** The calls of `afterExecution` arrived about 2 s after the end of their execution, and the next date started only after them. Measured once on 1.3.52 and twice on 2.1.1, with 6 dates each.
 6. **Stopping at 201 dates: the server survives.** Twice on each version, and the control flow still gave its three dates afterwards.
 
-**Proposed change, not decided.** The approved text says that a call belongs to the execution that was running, and that a call between two executions is `no verdict`. That would refuse every flow whose `afterExecution` sends something. Better: a call belongs to the execution that started last before it. This was right for all 2,042 calls of the run. Two executions that overlap stay `no verdict`. One limit remains: calls of `afterExecution` that come more than 20 s after the last date are missed, and the output has to say so for flows with this section.
+**Changed after this run, approved on 2026-12-27.** The first version of this spec said that a call belongs to the execution that was running, and that a call between two executions is `no verdict`. That would refuse every flow whose `afterExecution` sends something. Now a call belongs to the execution that started last before it. This was right for all 2,042 calls of the run.
 
 ## Code
 
@@ -111,7 +111,7 @@ In `check.py`, next to the Flow trigger code. The parts of `k3.Backfill` that re
 
 ## Tests
 
-- **Without Docker**: each row of the table; a date on each edge; dates after the end with and without a `when`; a live date; 200 and 201 dates; an overlap; a call between two executions; a wrong `trigger.date` in a call is found; `--to` before `--from`, in the future, or not a date; every refusal happens before Docker is used; flows without a Schedule behave as today.
+- **Without Docker**: each row of the table; a date on each edge; dates after the end with and without a `when`; a live date; 200 and 201 dates; an overlap; a call of `afterExecution` between two executions; a call before the first execution; a wrong `trigger.date` in a call is found; `--to` before `--from`, in the future, or not a date; every refusal happens before Docker is used; flows without a Schedule behave as today.
 - **Real servers, in CI**, with flows from `corpus/k3`. The expected dates are those of run 51326006321:
 
 | original | migrated | window | expected |
