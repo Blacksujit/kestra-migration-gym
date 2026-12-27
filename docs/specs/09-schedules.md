@@ -1,6 +1,6 @@
 # Spec 09: flows with a Schedule trigger in `kmgym check`
 
-Status: draft (2026-12-27), not approved. Nothing is built.
+Status: approved (2026-12-27). Nothing is built. The open questions below are answered on real servers first.
 
 ## Question
 
