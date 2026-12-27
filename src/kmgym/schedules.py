@@ -16,7 +16,7 @@ from typing import NamedTuple
 
 from kmgym import k3, probe
 
-REPEATS = 2  # with the same flow id, which is question 1
+REPEATS = 2  # with the same flow id on one server, which is question 1
 MAX_DATES = 200  # of the spec; a replay that reaches one more is cut off
 GONE_S = 5  # the trigger of a deleted flow must be away this long, because the scheduler can write it once more
 SECOND = "%Y-%m-%dT%H:%M:%SZ"
@@ -297,6 +297,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--major", choices=["v1", "v2"], required=True)
     parser.add_argument("--group", choices=list(GROUPS), required=True)
+    parser.add_argument("--repeats", type=int, choices=range(1, REPEATS + 1), default=REPEATS)
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 9000), Recorder).serve_forever, daemon=True).start()
@@ -306,7 +307,7 @@ def main():
     for name, case in GROUPS[args.group].items():
         expected = case.expected[args.major]
         records[name] = {"expected": expected, "repeats": []}
-        for n in range(REPEATS):
+        for n in range(args.repeats):
             record = replay(case, args.major)
             records[name]["repeats"].append(record)
             if not as_expected(record["got"], expected):

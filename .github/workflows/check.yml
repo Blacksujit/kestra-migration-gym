@@ -105,6 +105,11 @@ jobs:
           - { name: extra-hours, want: 1, old: schedule_condition_timebetween/v1, new: schedule_condition_timebetween/v2_observed_kestra_migrate, from: "2025-12-29T00:30Z", to: "2026-01-05T00:30Z", shows: "original: 56 dates     migrated: 63 dates" }
           - { name: never, want: 2, old: schedule_condition_datetimebetween/v1, new: schedule_condition_datetimebetween/v2_observed_kestra_migrate, from: "2025-12-29", to: "2026-01-05", shows: "never starts between" }
           - { name: too-many, want: 2, old: control_every_5_minutes/v1, new: control_every_5_minutes/v2_good, from: "2025-12-01", to: "2026-02-01", shows: "more than 200 dates" }
+          # A weekend, so every date fails the conditions of the workdays flow (spec 09, short windows).
+          - { name: skipped-one, want: 1, old: control_daily/v1, new: schedule_workdays_not/v2_good_not, from: "2025-12-06", to: "2025-12-07", shows: "original: 1 dates     migrated: 0 dates" }
+          - { name: skipped-two, want: 1, old: control_daily/v1, new: schedule_workdays_not/v2_good_not, from: "2025-12-06", to: "2025-12-08", shows: "original: 2 dates     migrated: 0 dates" }
+          - { name: never-one, want: 2, old: schedule_workdays_not/v1, new: schedule_workdays_not/v2_good_not, from: "2025-12-06", to: "2025-12-07", shows: "never starts between" }
+          - { name: never-two, want: 2, old: schedule_workdays_not/v1, new: schedule_workdays_not/v2_good_not, from: "2025-12-06", to: "2025-12-08", shows: "never starts between" }
     steps:
       - uses: actions/checkout@v4
       - run: pip install .

@@ -35,7 +35,15 @@ def test_the_hand_written_flows_have_a_date_on_each_edge():
 def test_the_workflow_runs_every_group_on_both_versions():
     path = pathlib.Path(__file__).parents[1] / ".github/workflows/schedules.yml"
     matrix = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"]["run"]["strategy"]["matrix"]
-    assert matrix == {"major": ["v1", "v2"], "group": list(schedules.GROUPS)}
+    assert matrix.keys() == {"major", "run"} and matrix["major"] == ["v1", "v2"]
+    repeats = {}
+    for job in matrix["run"]:
+        repeats.setdefault(job["group"], []).append(job["repeats"])
+    both = [schedules.REPEATS]
+    # One server per repeat for `rare`: 1.3.52 can shut down after its flow was deleted.
+    assert repeats == {"replay": both, "time": both, "rare": [1] * schedules.REPEATS, "cut_off": both}
+    assert repeats.keys() == schedules.GROUPS.keys()
+    assert len({job["name"] for job in matrix["run"]}) == len(matrix["run"])  # the names of the artifacts
 
 
 @pytest.mark.parametrize("text", ["2025-12-29T01:00:00Z", "2025-12-29T02:00:00+01:00[Europe/Paris]",

@@ -100,7 +100,7 @@ The first run is CI run 52093608723 on 1.3.52 and 2.1.1, 26 replays on each. Raw
 
 1. **The same id again: yes on 2.1.1. Not reliably on 1.3.52, so each repeat gets a new server.** The trigger of a deleted flow stays on the server for a while. In 11 of the 26 replays on 1.3.52 it was still there when the flow was saved again, and 7 of those 11 gave no answer: six backfills never started, one was refused because the table was locked. All 15 replays without an old trigger worked. On 2.1.1 the old trigger was there 6 times and did no harm.
    The likely cause, from reading the source and not traced on a server: the scheduler removes the trigger in a listener, some time after the request to delete the flow has returned. We took the old trigger for the new one and requested the backfill too early. This is a fault of our test, not of a migration. The probe now waits until the old trigger has been gone for 5 s.
-   In the second run this wait worked in all 10 replays on 1.3.52 where the old trigger went away. In another one it never did: 60 s after `schedule_date_range` was deleted, the server gave up waiting for a lock on the row of that trigger, treated this as a fatal error and shut down (`kestra-v1-rare-shutdown.log`). What held the lock was not traced. It is a frequent cron with a rare condition, the slow case of question 4. K3 saw the same kind of shutdown once (spec 04, amendment 11). No wait on our side can prevent it, so the command does not delete the user's flow.
+   In the second run this wait worked in all 10 replays on 1.3.52 where the old trigger went away. In another one it never did: 60 s after `schedule_date_range` was deleted, the server gave up waiting for a lock on the row of that trigger, treated this as a fatal error and shut down (`kestra-v1-rare-shutdown.log`). What held the lock was not traced. It is a frequent cron with a rare condition, the slow case of question 4. K3 saw the same kind of shutdown once (spec 04, amendment 11). No wait on our side can prevent it, so the command does not delete the user's flow. The same shutdown came back in run 52132034038, so the probe now also uses a new server for each repeat of this flow.
 2. **No overlap: yes.** 0 overlaps in 45 replays with an answer. Without `afterExecution`, every call arrived inside its own execution, but the smallest distance to an edge was only about 4 ms.
 3. **Shifted edges: yes on both.** Without the shift, 2.1.1 also runs the date on `--to`. The second run shows the same for 1.3.52, where both replays had no answer in the first one. So the shift is needed on both versions.
 4. **Time.** About 1 s per date, plus 20 s of waiting at the end: 43 dates took 65 s on 1.3.52, 62 dates 85 to 89 s on 2.1.1, 96 dates about 2 minutes on both. The slow case is a frequent cron with a rare condition: `schedule_date_range` took 355 s and 374 s on 1.3.52 (once in each run) and 71 to 80 s on 2.1.1 (both runs).
@@ -138,6 +138,17 @@ Decided during the build:
 - A migrated flow with more than 200 dates is `no verdict`, even if the original had fewer.
 
 Known limits: if a replay has only one or two dates and all fail their conditions, it can be over before the command sees it start. The result is then `no verdict` instead of an answer. This was not measured. Docker Desktop is not tested.
+
+### Short windows
+
+Not run yet. Four CI cases replay one or two weekend dates, and the migrated flow runs only on workdays. In `skipped-one` and `skipped-two` the original runs every day, so the expected answer is `different`. In `never-one` and `never-two` the original also runs only on workdays, so it is `no verdict` with "never starts between".
+
+Predictions, written before the first run and based on reading the source of 1.3.52:
+
+- `skipped-one` and `skipped-two`: as expected. With a `when`, 2.1.1 runs on after the end, so the command sees the replay.
+- `never-one` and `never-two`: may fail with "the backfill never started". On 1.3.52 a replay in which every date fails its conditions ends in the first round of the scheduler, however many dates it has. The command reads the trigger every 0.2 s and can miss that. The exit code would still be 2, only the explanation would be wrong.
+
+Each case gives two replays per version at most, so green runs do not prove that it never happens.
 
 ## Code
 
