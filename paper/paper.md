@@ -147,6 +147,8 @@ Kestra provides a migration tool, `kestra-migrate`. We tested release 2.6.14 on 
 
 We first checked validation alone. Of the 126 rewritten flows, 2.1.1 accepts 105 and rejects 17, and 4 were left out because their originals are already invalid on our 1.3.52 server. The tool itself warns about all 17 rejected flows [C11(a)]. So on these flows, validation told us nothing that the tool had not already said.
 
+We also sent the original flows to 2.1.1 without migrating them. For 108 of the 122 flows that the tool rewrites and that save on 1.3.52, the original cannot be saved on 2.1.1. The step that changes only the engine does not exist for them [C16].
+
 We then ran the flows we could test with a recorder. Flows that need a real outside service were left out. Every exclusion in the groups below is listed with its reason in the repository.
 
 ![Of 413 test flows the tool rewrites 126. Check 1: 105 accepted, 17 rejected, 4 left out. Check 2, same behaviour: 16 of 17 started by hand, 16 of 36 with a Flow trigger, 20 of 26 on a schedule, 1 of 1 by webhook.](figures/figure2.png)
