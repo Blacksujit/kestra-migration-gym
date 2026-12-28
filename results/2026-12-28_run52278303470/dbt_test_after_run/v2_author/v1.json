@@ -1,0 +1,24 @@
+[
+  {
+    "save_status": 200,
+    "outcome": "SUCCESS",
+    "effects": [
+      "POST /e?m=run_dbt_tests&x=<execution> dbt test"
+    ],
+    "negative": {
+      "outcome": "NOT_TRIGGERED",
+      "effects": []
+    }
+  },
+  {
+    "save_status": 200,
+    "outcome": "SUCCESS",
+    "effects": [
+      "POST /e?m=run_dbt_tests&x=<execution> dbt test"
+    ],
+    "negative": {
+      "outcome": "NOT_TRIGGERED",
+      "effects": []
+    }
+  }
+]

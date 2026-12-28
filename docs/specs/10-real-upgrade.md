@@ -1,6 +1,6 @@
 # Spec 10: a flow from a real upgrade
 
-Status: built (2026-12-28), not yet run on a Kestra server. The files are in `corpus/real/dbt_test_after_run/`, the two cases in the `triggers` job of `check.yml`.
+Status: done (2026-12-28). All predictions held in CI run 52278303470, see [Result](#result). The files are in `corpus/real/dbt_test_after_run/`, the two cases in the `triggers` job of `check.yml`.
 
 ## Question
 
@@ -48,3 +48,17 @@ The open fix kestra2-flow-migration#15 changes the names the tool generates itse
 The text matters: a flow that 2.1.1 refuses also gives exit code 1, and that is not the prediction.
 
 If v1 does not start on 1.3.52, the case is dropped and recorded. One flow says nothing about how common this is.
+
+## Result
+
+CI run 52278303470 on commit e8299c4, job `triggers`. Two repeats per version and command, and v1 is part of both commands. The records are in `results/2026-12-28_run52278303470`, and `tests/test_check_triggers.py` computes the verdicts from them again.
+
+| file | version | after output 'true' | after output 'false' | exit code |
+|---|---|---|---|---|
+| v1 | 1.3.52 | started, 4 of 4 | did not start, 0 of 4 | |
+| v2_author | 2.1.1 | started, 2 of 2 | did not start, 0 of 2 | 0, `verdict: same` |
+| v2_observed_kestra_migrate | 2.1.1 | never started, 0 of 2 | did not start, 0 of 2 | 1, `The migrated flow never started after --fires.` |
+
+The migrated flow was saved without an error, and the server log shows that the upstream flow ended in SUCCESS each time. For a flow that never starts, the 'false' column shows nothing.
+
+The two v2 files differ only in the expression and in the order of the keys, so the expression makes the difference. Why 2.1.1 does not match it is still read from the source: the server log has no message about it.

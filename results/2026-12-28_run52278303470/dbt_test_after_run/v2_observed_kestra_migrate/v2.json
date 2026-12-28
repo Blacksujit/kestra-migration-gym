@@ -1,0 +1,20 @@
+[
+  {
+    "save_status": 200,
+    "outcome": "NOT_TRIGGERED",
+    "effects": [],
+    "negative": {
+      "outcome": "NOT_TRIGGERED",
+      "effects": []
+    }
+  },
+  {
+    "save_status": 200,
+    "outcome": "NOT_TRIGGERED",
+    "effects": [],
+    "negative": {
+      "outcome": "NOT_TRIGGERED",
+      "effects": []
+    }
+  }
+]

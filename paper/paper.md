@@ -174,6 +174,8 @@ Many of these flows are close copies of each other, so causes say more than coun
 
 **Webhook.** The migrated flow starts for the same calls as the original. A call that does not match is answered with status 409 on 1.3.52 and 204 on 2.1.1. This comes from Kestra, not from the tool, and we do not count it as a difference [C11(b)-K4].
 
+**One flow from a real upgrade.** Outside the tool's test flows, we took one flow that its author had upgraded by hand. It starts after another flow, if an output of that flow is `'true'`. The author's version starts in the same cases as the original. The tool's version never starts: it copies `trigger.outputs` into the new condition, where 2.x expects `execution.outputs`, and prints no warning [C15]. This is one flow, not a rate.
+
 ### 4.3 An operator that changed meaning
 
 Kestra 2.x reads `a ?? b | f` as `a ?? (b | f)`, while 1.3.52 reads it as `(a ?? b) | f`. When `a` exists, the filter `f` is applied on 1.3.52 and skipped on 2.x. The flow saves and succeeds on both. `~` and `+` are affected in the same way. Brackets around `a ?? b` give the 1.3.52 value on both versions.
@@ -242,7 +244,7 @@ We searched arXiv and OpenAlex with eight queries, under a protocol fixed before
 
 This is a weak "not found". The queries returned only 2 of 5 papers we already knew, 15 of the 47 papers due for full reading could not be obtained, and 25 were searched by keyword only. A language model did the screening.
 
-**Running old and new and comparing something is not new.** da Gião et al. [1] migrate CircleCI pipelines to GitHub Actions, run both, and compare cleaned logs and artifacts on five projects. Kukkuhalli [2] compares the output data of Ab Initio pipelines and their Spark versions. Soveizi et al. [3] turn scientific programs into workflows and compare output files for two applications. Saito et al. [4] replay customer queries on two versions of a query engine and compare checksums of the results. The idea of comparing the sequence of writes also exists: Josey and Poosala [5] propose it for dependency upgrades, as a design that they have not yet tested.
+**Running old and new and comparing something is not new.** Zhu et al. [14] run two versions of an application on the same requests and compare the responses and the database states. Gulzar et al. [15] study how differential testing is used at Google. Our search missed both; we found them later. da Gião et al. [1] migrate CircleCI pipelines to GitHub Actions, run both, and compare cleaned logs and artifacts on five projects. Kukkuhalli [2] compares the output data of Ab Initio pipelines and their Spark versions. Soveizi et al. [3] turn scientific programs into workflows and compare output files for two applications. Saito et al. [4] replay customer queries on two versions of a query engine and compare checksums of the results. The idea of comparing the sequence of writes also exists: Josey and Poosala [5] propose it for dependency upgrades, as a design that they have not yet tested.
 
 **Known techniques we build on.** Running two versions on the same input and comparing them is differential testing [12]. Removing parts of a program to see whether the tests notice is mutation analysis [13]. We did not invent either. We apply them to migrated workflows and to the grader itself.
 
@@ -255,7 +257,7 @@ What we add is the combination, for workflows: outside effects, their order and 
 ## 7. Limits
 
 - **One engine, one version jump.** We tested only Kestra 1.3.52 to 2.1.1.
-- **Not user flows.** The flows in section 4 are the maintainers' test flows, chosen by them to exercise the tool. The counts are not a failure rate.
+- **Almost no user flows.** Except for one [C15], the flows in section 4 are the maintainers' test flows, chosen by them to exercise the tool. The counts are not a failure rate.
 - **Few hand-made cases.** Section 3 shows that such failures exist and that the checks can catch them. Four broken migrations cannot show how common they are, and two of the four are our own inventions.
 - **Replaced tasks.** Tasks that call real services become recorder calls. Errors inside those tasks are not seen.
 - **Effects only.** A difference that causes no recorded call, no change in order and no change of end state is missed. The webhook status is an example that we recorded but do not grade.
@@ -286,6 +288,7 @@ Live runs use the workflows in `.github/workflows/`, on the images `kestra/kestr
 | schedules | 51326006321 |
 | webhook | 51359736616 |
 | operator precedence | 51333716967 |
+| one flow from a real upgrade | 52278303470 |
 
 The mutation test of section 3.2 is `scripts/mutation.py`.
 
@@ -312,3 +315,5 @@ AI tools were used to help write the code and the text; the author is responsibl
 11. Y. Zhong et al. Chat2Workflow: A Benchmark for Generating Executable Visual Workflows with Natural Language. arXiv:2604.19667, 2026.
 12. W. M. McKeeman. Differential Testing for Software. Digital Technical Journal 10(1), 100-107, 1998.
 13. R. A. DeMillo, R. J. Lipton, F. G. Sayward. Hints on Test Data Selection: Help for the Practicing Programmer. Computer 11(4), 1978. doi:10.1109/C-M.1978.218136.
+14. K. Zhu, M. Whittaker, S. Petrovic, R. Grandl, S. Ghemawat. Vive la Différence: Practical Diff Testing of Stateful Applications. Proceedings of the VLDB Endowment 18(7), 2018-2030, 2025. doi:10.14778/3734839.3734841.
+15. M. A. Gulzar, Y. Zhu, X. Han. Perception and Practices of Differential Testing. ICSE-SEIP 2019, 71-80. doi:10.1109/ICSE-SEIP.2019.00016. We read only the abstract.

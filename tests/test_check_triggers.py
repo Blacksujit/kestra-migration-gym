@@ -1,5 +1,6 @@
 """kmgym check for flows with a Flow trigger (spec 08), without Docker. The fakes of test_check.py, plus triggers."""
 import json
+import pathlib
 import re
 
 import pytest
@@ -271,3 +272,20 @@ def test_window_seconds(text, seconds):
 def test_the_wait_and_the_loop_fit():
     assert check.WINDOW_GONE_S > 60 and check.SHORT_WINDOW_S == 150
     assert re.fullmatch(r"\d+", str(check.WINDOW_GONE_S))
+
+
+# --- the records of CI run 52278303470 (spec 10) ----------------------------------------------------
+
+RUN = pathlib.Path(__file__).resolve().parent.parent / "results" / "2026-12-28_run52278303470" / "dbt_test_after_run"
+
+
+@pytest.mark.parametrize("migrated, same, last_line", [
+    ("v2_author", True, "  ended SUCCESS                           ended SUCCESS"),
+    ("v2_observed_kestra_migrate", False, "The migrated flow never started after --fires.")])
+def test_the_real_upgrade_gives_the_same_verdict_again(migrated, same, last_line):
+    old, new = (json.loads((RUN / migrated / f"{v}.json").read_text(encoding="utf-8")) for v in ("v1", "v2"))
+    check.check_reference(old)
+    found, lines = check.verdict(old, new)
+    assert (found, lines[-1]) == (same, last_line)
+    assert [len(old), len(new)] == [2, 2]
+    assert {r["negative"]["outcome"] for r in old + new} == {"NOT_TRIGGERED"}
