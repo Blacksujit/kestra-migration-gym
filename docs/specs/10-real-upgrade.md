@@ -1,6 +1,6 @@
 # Spec 10: a flow from a real upgrade
 
-Status: draft (2026-12-28), not approved. The files are in `corpus/real/dbt_test_after_run/`. Nothing here was run on a Kestra server yet.
+Status: approved for build (2026-12-28). The files are in `corpus/real/dbt_test_after_run/`. Nothing here was run on a Kestra server yet.
 
 ## Question
 
@@ -36,7 +36,7 @@ The open fix kestra2-flow-migration#15 changes the names the tool generates itse
 
 ## What the check needs first
 
-`upstream.yaml` and `upstream_neg.yaml` are the same flow with a different output, so they have the same namespace and id. `kmgym check` refuses that today. Proposed: accept it when the two files differ, and save each one again just before it runs, as `_save_upstream` in `probe.py` already does with PUT. `--fires` or `--silent` with the id of the user's own flow stays refused.
+`upstream.yaml` and `upstream_neg.yaml` are the same flow with a different output, so they have the same namespace and id. `kmgym check` refuses that today. Decided: accept it when the two files differ, and save each one again just before it runs, as `_save_upstream` in `probe.py` already does with PUT. `--fires` or `--silent` with the id of the user's own flow stays refused.
 
 ## Expected exit codes in CI
 
