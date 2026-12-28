@@ -1,6 +1,6 @@
 # Validated is not equivalent: grading workflow migrations by their recorded effects on real servers
 
-Sujit Nirmal. Version 1, December 2026. Code and data: <https://github.com/Blacksujit/kestra-migration-gym>
+Sujit Nirmal. Version 2, December 2026. Code and data: <https://github.com/Blacksujit/kestra-migration-gym>
 
 Marks such as [C1] point to rows of the claims ledger, [`CLAIMS.md`](CLAIMS.md). Each row holds the evidence, the CI run, the sample size and the limits of one claim.
 
@@ -8,7 +8,7 @@ Marks such as [C1] point to rows of the claims ledger, [`CLAIMS.md`](CLAIMS.md).
 
 When a workflow engine changes its language between major versions, users have to migrate their workflows. The usual checks are that the new version accepts the migrated file and that a run ends in success. We show that both can hold while the workflow does something different. We built a harness that runs the original workflow on the old server and the migrated one on the new server, records the calls each makes to the outside, and compares the calls, their order and the end state. We apply it to Kestra 1.3.52 and 2.1.1.
 
-On four broken and five correct migrations, checking only that the new version accepts the flow catches none of the four broken ones. Adding the end state catches one, and adding the recorded calls and their order catches all four. We then ran the output of Kestra's official migration tool on the tool's own test flows. Behaviour was the same for 16 of 17 flows started by hand, 16 of 36 flows with a Flow trigger, 20 of 26 scheduled flows, and the one webhook flow. We traced most of the differences to a small number of causes. One was already known to the maintainers. We reported three others and an operator precedence change. A separate error in Kestra's own migration instructions for coding agents was fixed after our report. The flows are the maintainers' test flows, so these counts are not a failure rate for user workflows.
+On four broken and five correct migrations, checking only that the new version accepts the flow catches none of the four broken ones. Adding the end state catches one, and adding the recorded calls and their order catches all four. We then ran the output of Kestra's official migration tool on the tool's own test flows. Of 80 flows, 53 behaved like the originals and 27 did not: behaviour was the same for 16 of 17 flows started by hand, 16 of 36 flows with a Flow trigger, 20 of 26 scheduled flows, and the one webhook flow. The 20 flows with a Flow trigger that differ were saved but never started. We traced most of the differences to a small number of causes. One was already known to the maintainers. We reported three others and an operator precedence change. A separate error in Kestra's own migration instructions for coding agents was fixed after our report. The flows are the maintainers' test flows, so these counts are not a failure rate for user workflows. In the one flow we took from a real upgrade, the tool's output also never started, without a warning.
 
 ## 1. Problem
 
@@ -23,16 +23,17 @@ Neither signal says that the flow still does the same thing. In one of our cases
 | original on 1.3.52 | `SUCCESS` | `A-m1-x` `A-m1-y` `A-m2-x` `A-m2-y` ... |
 | migrated on 2.1.1 | `SUCCESS` | `m1-A-x` `m1-A-y` `m2-A-x` `m2-A-y` ... |
 
-We ask two questions:
+We ask three questions:
 
 1. Which checks does a grader need to tell correct migrations from broken ones?
-2. What does such a grader find in the output of the official migration tool?
+2. What does the official migration tool change in the behaviour of flows, and why?
+3. Does such a change also occur in a flow from a real upgrade?
 
 This paper contributes:
 
 - a harness that runs both versions of a flow on real servers and compares their recorded effects (section 2);
 - a test of which checks matter, on nine migrations and by mutation of the grader (section 3);
-- a study of the official tool on its own test flows, with the cause of most differences (section 4);
+- a study of the official tool on its own test flows, with the cause of most differences, and of one flow from a real upgrade (section 4);
 - a record of what failed on the way, in our approach and in our harness, and what we changed (section 5).
 
 ## 2. Method
@@ -56,6 +57,8 @@ The original's runs are the reference. A migration counts as the same when, in e
 1. the new server saves it;
 2. it ends in the reference state, or in a different state that we have pinned by name as a known version change;
 3. it makes the same calls in the same order.
+
+This is a statement about the tested runs, not a proof that the two flows are equivalent.
 
 The reference is checked too. If its repeats disagree, or if it made no calls, the case is not graded as a pass. An error in the harness is reported as an error, never as a difference. A run that hits the time limit gives no result.
 
@@ -99,17 +102,24 @@ Many flows are started by an event, so we also test whether they start when they
 | grader ablation (3.1) | which checks separate good from broken? | 9 migrations of 4 flows | 2 | broken caught, correct rejected |
 | grader mutation (3.2) | is every check needed? | 13 weakened graders | 1 | weakened graders detected |
 | validation (4.1) | does validation find what the tool misses? | 126 flows rewritten by the tool | 1 | rejected without a warning |
-| started by hand (4.2) | same behaviour? | 17 flows | 10, one flow 60 | calls, order, end state |
+| started by hand (4.2) | same behaviour? | 17 flows | at least 10, one flow 120 over two CI runs | calls, order, end state |
 | Flow trigger (4.2) | does it start when it should, and only then? | 36 flows | 2 | started or not, message text |
 | schedule (4.2) | same dates, same text? | 26 flows | 2 | dates and text |
 | webhook (4.2) | same calls accepted? | 1 flow, 5 kinds of call | 5 | started or not |
+| one real upgrade (4.2) | does it start when it should, and only then? | 1 flow, 2 migrations | 2 | started or not |
 | operators (4.3) | same value? | 17 expressions | 1 | rendered value |
 
 ### 2.5 Keeping the results honest
 
-Predictions for the schedule, webhook and operator tests were written down before their first run. Wrong predictions and dropped cases are recorded in the repository. Raw records are committed, and tests recompute the published counts from them.
+Predictions for the schedule, webhook and operator tests, the flows started by hand and the flow from a real upgrade were written down before the first run. For the Flow triggers, the validation counts and the count of flows that can be saved, there was no written prediction. Wrong predictions and dropped cases are recorded in the repository. Raw records are committed, and tests recompute the published counts from them.
 
 Runs in which the harness failed are not used as evidence. Section 5 lists them.
+
+### 2.6 Use of AI tools
+
+An AI coding assistant (Claude Code, Anthropic) was used throughout this study. It searched for and screened related work, proposed cases and specifications, wrote most of the harness and test code, started runs, helped to read the results, drafted the text and checked its numbers against the ledger. The author made the architectural decisions and chose the approaches, often between alternatives that the assistant proposed, and is responsible for the content.
+
+No language model takes part in the grading: verdicts come from a deterministic program. This, the predictions, the ledger and the automated tests limit the effect of wrong output. They do not protect against a badly chosen case, or a wrong idea shared by the specification and the code.
 
 ## 3. Which checks matter
 
@@ -178,7 +188,7 @@ Many of these flows are close copies of each other, so causes say more than coun
 
 **Webhook.** The migrated flow starts for the same calls as the original. A call that does not match is answered with status 409 on 1.3.52 and 204 on 2.1.1. This comes from Kestra, not from the tool, and we do not count it as a difference [C11(b)-K4].
 
-**One flow from a real upgrade.** Outside the tool's test flows, we took one flow that its author had upgraded by hand. It starts after another flow, if an output of that flow is `'true'`. The author's version starts in the same cases as the original. The tool's version never starts: it copies `trigger.outputs` into the new condition, where 2.x expects `execution.outputs`, and prints no warning [C15]. This is one flow, not a rate.
+**One flow from a real upgrade.** Outside the tool's test flows, we took one flow that its author had upgraded by hand. It starts after another flow, if an output of that flow is `'true'`. The author's version starts in the same cases as the original. The tool's version never starts: it copies `trigger.outputs` into the new condition, where 2.x expects `execution.outputs`, and prints no warning. We predicted this before the run [C15]. This is one flow, not a rate.
 
 ### 4.3 An operator that changed meaning
 
@@ -188,7 +198,7 @@ The tool leaves such expressions unchanged. Four of its test flows contain one, 
 
 ### 4.4 What happened upstream
 
-The loop mapping in the agent skill was fixed by the maintainers after our report ([agent-skills#80](https://github.com/kestra-io/agent-skills/issues/80), [#81](https://github.com/kestra-io/agent-skills/pull/81)) [C8]. A Kestra maintainer reproduced #73 on 1.3.52 and 2.1.1 and agreed with the direction of the fix. As of 25 December 2026, pull request #74 has not been reviewed, and issues #75, #76 and #77 are open without a reply, so those three findings are not confirmed by the maintainers.
+The loop mapping in the agent skill was fixed by the maintainers after our report ([agent-skills#80](https://github.com/kestra-io/agent-skills/issues/80), [#81](https://github.com/kestra-io/agent-skills/pull/81)) [C8]. A Kestra maintainer reproduced #73 on 1.3.52 and 2.1.1 and agreed with the direction of the fix. As of 29 December 2026, pull request #74 has not been reviewed, and issues #75, #76 and #77 are open without a reply, so those three findings are not confirmed by the maintainers.
 
 ### 4.5 What we looked for and did not find
 
@@ -219,14 +229,14 @@ We tried four sources before we had enough cases:
 
 ### 5.2 The harness
 
-A harness that runs real servers can produce differences of its own. These did, and each one would have looked like a finding:
+A harness that runs real servers can produce differences of its own. These did. Most would have looked like a finding, and one hid a test that showed nothing:
 
 | what we saw | cause | what we changed |
 |---|---|---|
 | a trigger was missed in the first run on a fresh server | the flow was saved just before the server's executor had started; the API already answered | run one plain flow to its end before saving any case |
 | the first event came about 40 ms after the flow was saved | a trigger that is not registered yet cannot fire, so "did not fire" proved nothing | wait 10 s after saving; the earlier negative results are not used |
 | a search reported one execution but returned an empty list | most likely an index that lagged behind; not reproduced on its own | repeat the search up to 5 times, then report a harness error, never "did not fire" |
-| schedule runs hit the time limit, then the server shut down | very slow ticks on 1.3.52, then a database lock timeout while deleting a flow | at most 8 flows per server, delete at the end on 1.3.52, a longer limit |
+| schedule runs hit the time limit, then the server shut down | very slow ticks on 1.3.52, whose cause we did not isolate, then a database lock timeout while deleting a flow | at most 8 flows per server, delete at the end on 1.3.52, a longer limit |
 | a flow failed on both versions and the job still passed | a namespace that the flow needs did not exist | create it, and fail the job when an original never reaches its end |
 | our own corrected schedule gave 35 dates instead of 56 | Kestra reads a number with a leading zero as octal | rewrite the expression in our control; predictions unchanged |
 
@@ -248,13 +258,15 @@ We searched arXiv and OpenAlex with eight queries, under a protocol fixed before
 
 This is a weak "not found". The queries returned only 2 of 5 papers we already knew, 15 of the 47 papers due for full reading could not be obtained, and 25 were searched by keyword only. A language model did the screening.
 
-**Running old and new and comparing something is not new.** Zhu et al. [14] run two versions of an application on the same requests and compare the responses and the database states. Gulzar et al. [15] study how differential testing is used at Google. Our search missed both; we found them later. da Gião et al. [1] migrate CircleCI pipelines to GitHub Actions, run both, and compare cleaned logs and artifacts on five projects. Kukkuhalli [2] compares the output data of Ab Initio pipelines and their Spark versions. Soveizi et al. [3] turn scientific programs into workflows and compare output files for two applications. Saito et al. [4] replay customer queries on two versions of a query engine and compare checksums of the results. The idea of comparing the sequence of writes also exists: Josey and Poosala [5] propose it for dependency upgrades, as a design that they have not yet tested.
+**Running old and new and comparing something is not new.** Zhu et al. [14] run two versions of an application on the same requests and compare the responses and the database states. Gulzar et al. [15] study how differential testing is used at Google. Godefroid et al. [16] compare the responses of 17 versions of Azure networking APIs and find 14 regressions. They change the client or the service, one at a time, and advise against comparing old with old to new with new directly. They consider versions that are meant to be compatible. For most flows that the tool rewrites, the old flow cannot be saved on the new engine [C16], so only the direct comparison is left. Our search missed all three; we found them later. da Gião et al. [1] migrate CircleCI pipelines to GitHub Actions, run both, and compare cleaned logs and artifacts on five projects. Kukkuhalli [2] compares the output data of Ab Initio pipelines and their Spark versions. Soveizi et al. [3] turn scientific programs into workflows and compare output files for two applications. Saito et al. [4] replay customer queries on two versions of a query engine and compare checksums of the results. The idea of comparing the sequence of writes also exists: Josey and Poosala [5] propose it for dependency upgrades, as a design that they have not yet tested.
 
 **Known techniques we build on.** Running two versions on the same input and comparing them is differential testing [12]. Removing parts of a program to see whether the tests notice is mutation analysis [13]. We did not invent either. We apply them to migrated workflows and to the grader itself.
 
 **Code migration benchmarks run the code.** SWE Refactor Bench [6] is the closest: it records the behaviour of the original repository and checks the migrated one against it. T2J-Bench [7] compares migrated programs with outputs frozen from the original. RepoMod-Bench [8] runs hidden tests that pass on the original. MigrationBench [9] relies on builds and tests. CodePivot [10] uses output comparison as a training reward.
 
 **Workflow generation.** Chat2Workflow [11] imports generated workflows into a real platform and runs them, but there is no earlier version to compare with.
+
+**Upgrades.** Zhang et al. [17] study 123 upgrade failures in distributed systems, most with symptoms that are easy to see. We look at failures without such symptoms. Maraschi and Collina [18] predict whether a workflow run that is already in flight may continue on new code, without executing it. We test fresh runs of a finished rewrite, so the two complement each other.
 
 What we add is the combination, for workflows: outside effects, their order and the end state, compared automatically over repeated runs on both real servers.
 
@@ -296,8 +308,6 @@ Live runs use the workflows in `.github/workflows/`, on the images `kestra/kestr
 
 The mutation test of section 3.2 is `scripts/mutation.py`.
 
-AI tools were used to help write the code and the text; the author is responsible for the content.
-
 ## 9. Future work
 
 - **More real migrations.** Pairs of flows from actual upgrades are what this study lacks most.
@@ -320,4 +330,7 @@ AI tools were used to help write the code and the text; the author is responsibl
 12. W. M. McKeeman. Differential Testing for Software. Digital Technical Journal 10(1), 100-107, 1998.
 13. R. A. DeMillo, R. J. Lipton, F. G. Sayward. Hints on Test Data Selection: Help for the Practicing Programmer. Computer 11(4), 1978. doi:10.1109/C-M.1978.218136.
 14. K. Zhu, M. Whittaker, S. Petrovic, R. Grandl, S. Ghemawat. Vive la Différence: Practical Diff Testing of Stateful Applications. Proceedings of the VLDB Endowment 18(7), 2018-2030, 2025. doi:10.14778/3734839.3734841.
-15. M. A. Gulzar, Y. Zhu, X. Han. Perception and Practices of Differential Testing. ICSE-SEIP 2019, 71-80. doi:10.1109/ICSE-SEIP.2019.00016. We read only the abstract.
+15. M. A. Gulzar, Y. Zhu, X. Han. Perception and Practices of Differential Testing. ICSE-SEIP 2019, 71-80. doi:10.1109/ICSE-SEIP.2019.00016.
+16. P. Godefroid, D. Lehmann, M. Polishchuk. Differential Regression Testing for REST APIs. ISSTA 2020, 312-323. doi:10.1145/3395363.3397374.
+17. Y. Zhang et al. Understanding and Detecting Software Upgrade Failures in Distributed Systems. SOSP 2021, 116-131. doi:10.1145/3477132.3483577. We read sections 1 to 3.2 and parts of 3.3 and 6.1.
+18. L. Maraschi, M. Collina. A Telemetry-Driven Model for Quantifying Upgrade Risk in Durable Workflow Execution. arXiv:2607.13617, 2026. We read sections 1 to 3, 12, 13 and the limitations.
