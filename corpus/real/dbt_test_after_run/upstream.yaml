@@ -1,0 +1,13 @@
+# stock_pipeline.02_dbt_run, SUCCESS, flow output emit_downstream_trigger = 'true'
+id: 02_dbt_run
+namespace: stock_pipeline
+
+tasks:
+  - id: trigger_state
+    type: io.kestra.plugin.core.debug.Return
+    format: "true"
+
+outputs:
+  - id: emit_downstream_trigger
+    type: STRING
+    value: "{{ outputs.trigger_state.value }}"

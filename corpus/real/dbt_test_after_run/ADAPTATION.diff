@@ -1,0 +1,39 @@
+--- original/03_dbt_test.yml
++++ adapted/v1.yaml
+@@ -4,31 +4,11 @@
+ 
+ tasks:
+   - id: run_dbt_tests
+-    type: io.kestra.plugin.scripts.shell.Commands
+-    containerImage: stock_pipeline-dbt:latest
+-    taskRunner:
+-      type: io.kestra.plugin.scripts.runner.docker.Docker
+-      networkMode: stock_pipeline_net
+-      pullPolicy: NEVER
+-    env:
+-      DBT_HOST: postgres
+-      DBT_PORT: "5432"
+-      POSTGRES_USER: "{{ envs.postgres_user }}"
+-      POSTGRES_PASSWORD: "{{ envs.postgres_password }}"
+-      POSTGRES_DB: "{{ envs.postgres_db }}"
+-      DBT_PROFILES_DIR: /app/dbt_project
+-    commands:
+-      - |
+-        cd /app/dbt_project
+-        dbt test --project-dir /app/dbt_project --profiles-dir /app/dbt_project > /tmp/dbt_test.log 2>&1
+-        status=$?
+-        cat /tmp/dbt_test.log
+-        if [ "$status" -ne 0 ]; then
+-          echo "dbt test failed. Failed tests:"
+-          grep -E "Failure in test|FAIL [0-9]+" /tmp/dbt_test.log || echo "Unable to parse failed tests from dbt output."
+-          exit "$status"
+-        fi
+-        echo "dbt test completed successfully."
++    type: io.kestra.plugin.core.http.Request
++    method: POST
++    uri: "http://localhost:9000/e?m=run_dbt_tests&x={{ execution.id }}"
++    contentType: text/plain
++    body: "dbt test"
+ 
+ triggers:
+   - id: after_dbt_run_success

@@ -1,0 +1,13 @@
+# differs in the flow output: 'false' instead of 'true'
+id: 02_dbt_run
+namespace: stock_pipeline
+
+tasks:
+  - id: trigger_state
+    type: io.kestra.plugin.core.debug.Return
+    format: "false"
+
+outputs:
+  - id: emit_downstream_trigger
+    type: STRING
+    value: "{{ outputs.trigger_state.value }}"
