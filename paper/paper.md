@@ -135,6 +135,8 @@ We graded the same recorded runs with five graders, each stricter than the one b
 
 Three of the four broken migrations are saved, end in the same state as the original, and make different calls [C1]. Only G4 catches the loop that lost its sequential setting: it makes the right calls in the wrong order. Checking the end state without the pinned change is worse than it looks, because it rejects two correct migrations.
 
+In one case (`allow_failure`) we changed our own labels after seeing results: a migration first labelled correct was relabelled broken and then correct again, and we pinned the change of end state from `WARNING` to `SUCCESS`. The result that an end-state check rejects two correct migrations depends on that decision [C3].
+
 ### 3.2 Removing one check at a time
 
 We also removed each check from the grader in turn, thirteen in total, and ran a set of attack tests against each weakened version. The tests imitate wrong or malformed results, such as missing calls, swapped order, or one bad repeat among good ones. Every one of the thirteen weakened graders failed at least one test [C5]. We wrote the attacks by hand, so this shows that each check does some work, not that the grader cannot be fooled.
