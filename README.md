@@ -64,6 +64,8 @@ verdict: different
 
 This takes about two and a half minutes, or four and a half if the migrated flow never starts. A trigger with a window under 150 seconds takes longer. `--silent` is optional.
 
+If the trigger looks at an output or a label of the other flow, both files can have the same id and namespace and differ only in that value.
+
 If the flow runs on a schedule (a Schedule trigger), choose a period in the past. Both versions then replay the dates in it:
 
 ```

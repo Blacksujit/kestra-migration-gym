@@ -18,6 +18,7 @@ TRIGGER = """triggers:
 ALERT = FLOW + TRIGGER
 FIRES = "id: up\nnamespace: team.a\ntasks:\n  - id: fail\n    type: io.kestra.plugin.core.execution.Fail\n"
 SILENT = FIRES.replace("team.a", "team.b")
+SAME_ID = FIRES.replace("id: fail", "id: quiet")  # a silent file that differs from FIRES only in its content
 ONCE = [("SUCCESS", ["alert-{up}"])]
 
 
@@ -30,15 +31,20 @@ class Triggers(World):
                        NEW: {"team.a/up": list(new), "team.b/up": list(new_silent)}}
         self.executions, self.control, self.search, self.started_at = {}, True, 200, []
         self.save_file, self.owner, self.n, self.deleted = (200, {}), None, 0, []
+        self.update, self.upstreams, self.saves = (200, {}), {}, []
 
     def call(self, method, path, body=None, content_type=None):
         if (method, path) == ("POST", "/flows"):
             source = body.decode()
-            if "id: control" in source or "id: up" in source:
-                return (200, {}) if "id: control" in source else self.save_file
+            if "id: control" in source:
+                return 200, {}
+            if "id: up" in source:
+                return self.save_upstream(method, "team.b/up" if "team.b" in source else "team.a/up", source)
             if "id: ready" in source:
-                self.executions = {}  # a new server
+                self.executions, self.upstreams = {}, {}  # a new server
             return super().call(method, path, body, content_type)
+        if method == "PUT":
+            return self.save_upstream(method, path.removeprefix("/flows/"), body.decode())
         if method == "DELETE":
             self.deleted.append(path)
             return 200, {}
@@ -57,7 +63,7 @@ class Triggers(World):
             up, flow = f"up{self.n}x", path.removeprefix("/executions/")
             self.started_at.append((self.image, flow, self.now))
             self.states[up] = "FAILED"
-            rounds = self.starts[self.image][flow]
+            rounds = self.starts[self.image]["team.b/up" if "id: quiet" in self.upstreams[flow] else flow]
             for i, (state, calls, *delay) in enumerate(rounds.pop(0) if len(rounds) > 1 else rounds[0]):
                 run_id = f"{up}-run{i}"
                 self.states[run_id] = state
@@ -70,6 +76,16 @@ class Triggers(World):
             return 200, {"state": {"current": self.states[execution]},
                          "trigger": {"variables": {"executionId": self.executions[execution]["up"]}}}
         return super().call(method, path, body, content_type)
+
+    def save_upstream(self, method, key, source):
+        """Like Kestra: POST refuses an id that exists, PUT one that does not."""
+        self.saves.append((self.image, method, source))
+        if (method == "POST") == (key in self.upstreams):
+            return 422, {"message": f"wrong method {method}"}
+        answer = self.save_file if method == "POST" else self.update
+        if answer[0] < 300:
+            self.upstreams[key] = source
+        return answer
 
     def arrive(self):
         for execution in self.executions.values():
@@ -157,6 +173,39 @@ def test_the_control_flow_is_deleted_before_the_flow_is_saved(go):
     assert world.deleted == ["/flows/kmgym.ready/control"] * 2
 
 
+@pytest.mark.parametrize("repeats", [2, 3])
+def test_two_files_with_one_id_are_saved_again_before_each_run(go, repeats):
+    world = Triggers()
+    code, out, _ = go(world, "--repeats", str(repeats), silent=SAME_ID)
+    assert code == 0 and out.endswith("verdict: same\n")
+    for image in (OLD, NEW):
+        assert [save[1:] for save in world.saves if save[0] == image] == [
+            ("POST", FIRES), *[("PUT", SAME_ID), ("PUT", FIRES)] * repeats]
+
+
+@pytest.mark.parametrize("world, code, message", [
+    (Triggers(new_silent=[ONCE]), 1, "started after --silent"),
+    (Triggers(new=[[]]), 1, "never started after --fires"),
+    (Triggers(old_silent=[ONCE]), 2, "the original flow starts after --silent"),
+])
+def test_two_files_with_one_id_are_told_apart(go, world, code, message):
+    got, out, err = go(world, silent=SAME_ID)
+    assert got == code and message in out + err
+
+
+def test_a_file_that_cannot_be_saved_again_is_no_verdict(go):
+    world = Triggers()
+    world.update = (422, {"message": "bad file"})
+    code, out, err = go(world, silent=SAME_ID)
+    assert (code, out) == (2, "") and "did not save up, a file for --fires or --silent: bad file" in err
+
+
+def test_files_with_their_own_ids_are_saved_once(go):
+    world = Triggers()
+    go(world)
+    assert [save[1:] for save in world.saves] == [("POST", FIRES), ("POST", SILENT)] * 2
+
+
 def windowed(length):
     return ALERT + f"    window:\n      lookback: {length}\n"
 
@@ -192,7 +241,8 @@ WITH_SCHEDULE = FLOW + "triggers:\n  - id: s\n    type: io.kestra.plugin.core.tr
     ([], {"old": TWO}, "only a single one"),
     ([], {"new": WITH_SCHEDULE}, "has a Schedule trigger, so there is nothing to replay"),
     (["--input", "a=b"], {}, "--input cannot be used"),
-    ([], {"silent": FIRES}, "same namespace and id"),
+    ([], {"silent": FIRES}, "the same flow"),
+    ([], {"silent": FIRES.replace("id: up", "id: mine")}, "same namespace and id"),
     ([], {"fires": FIRES.replace("id: up", "id: mine")}, "same namespace and id"),
     ([], {"fires": FIRES + "inputs:\n  - id: a\n    type: STRING\n"}, "cannot have 'inputs'"),
     ([], {"silent": SILENT + TRIGGER}, "cannot have 'triggers'"),

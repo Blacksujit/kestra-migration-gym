@@ -12,6 +12,7 @@ on:
       - "tests/flows/**"
       - "corpus/k2/slack_failure_alert/**"
       - "corpus/k3/**"
+      - "corpus/real/**"
       - "pyproject.toml"
       - ".github/workflows/check.yml"
 permissions:
@@ -90,6 +91,21 @@ jobs:
           expect 1 "$A/v1.yaml" "$A/v2_observed_kestra_migrate.yaml" --fires "$A/upstream.yaml" --silent "$A/upstream_neg.yaml"
           expect 1 "$A/v1.yaml" "$F/alert_v2_everywhere.yaml" --fires "$A/upstream.yaml" --silent "$A/upstream_neg.yaml"
           expect 2 "$A/v1.yaml" "$A/v2_good_pr15.yaml" --fires "$A/upstream_neg.yaml" --silent "$A/upstream.yaml"
+      - name: A flow from a real upgrade, predicted before the first run (spec 10)
+        if: always()
+        run: |
+          D=$PWD/corpus/real/dbt_test_after_run; failed=0
+          expect() {
+            want=$1 new=$2 shows=$3 rc=0
+            (cd /tmp && time kmgym check "$D/v1.yaml" "$D/$new.yaml" --fires "$D/upstream.yaml" \
+              --silent "$D/upstream_neg.yaml" --out "/tmp/kept/$new") > "/tmp/shown-$new" 2>&1 || rc=$?
+            cat "/tmp/shown-$new"
+            echo "$new: exit $rc, expected $want and '$shows'"
+            [ "$rc" = "$want" ] && [ -z "$(docker ps -aq)" ] && grep -qF "$shows" "/tmp/shown-$new" || failed=1
+          }
+          expect 0 v2_author "verdict: same"
+          expect 1 v2_observed_kestra_migrate "The migrated flow never started after --fires."
+          exit $failed
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: kept-triggers, path: /tmp/kept }

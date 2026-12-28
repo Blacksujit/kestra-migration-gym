@@ -1,6 +1,6 @@
 # Spec 10: a flow from a real upgrade
 
-Status: approved for build (2026-12-28). The files are in `corpus/real/dbt_test_after_run/`. Nothing here was run on a Kestra server yet.
+Status: built (2026-12-28), not yet run on a Kestra server. The files are in `corpus/real/dbt_test_after_run/`, the two cases in the `triggers` job of `check.yml`.
 
 ## Question
 
@@ -36,13 +36,15 @@ The open fix kestra2-flow-migration#15 changes the names the tool generates itse
 
 ## What the check needs first
 
-`upstream.yaml` and `upstream_neg.yaml` are the same flow with a different output, so they have the same namespace and id. `kmgym check` refuses that today. Decided: accept it when the two files differ, and save each one again just before it runs, as `_save_upstream` in `probe.py` already does with PUT. `--fires` or `--silent` with the id of the user's own flow stays refused.
+`upstream.yaml` and `upstream_neg.yaml` are the same flow with a different output, so they have the same namespace and id. `kmgym check` used to refuse that. It now accepts it when the two files differ, and saves each one again with PUT just before it runs, as `_save_upstream` in `probe.py` does. `--fires` or `--silent` with the id of the user's own flow stays refused.
 
 ## Expected exit codes in CI
 
-| migrated flow | exit code |
-|---|---|
-| `v2_author.yaml` | 0 |
-| `v2_observed_kestra_migrate.yaml` | 1 |
+| migrated flow | exit code | the output must say |
+|---|---|---|
+| `v2_author.yaml` | 0 | `verdict: same` |
+| `v2_observed_kestra_migrate.yaml` | 1 | `The migrated flow never started after --fires.` |
+
+The text matters: a flow that 2.1.1 refuses also gives exit code 1, and that is not the prediction.
 
 If v1 does not start on 1.3.52, the case is dropped and recorded. One flow says nothing about how common this is.

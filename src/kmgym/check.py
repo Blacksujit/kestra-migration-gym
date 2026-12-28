@@ -312,7 +312,9 @@ def window_seconds(flow):
 
 
 def load_upstreams(args, allowed, *flows):
-    """Return (fires, silent) as (source, flow) pairs. `silent` can be None, and both are without a trigger."""
+    """Return (fires, silent) as (source, flow) pairs. `silent` can be None, and both are without a trigger.
+
+    The two can share a namespace and id, for a trigger that looks at an output or a label of one flow (spec 10)."""
     if not any(flow.get("triggers") for _, flow in flows):
         if args.fires or args.silent:
             raise NoVerdict("--fires and --silent are for flows with a Flow trigger, and neither flow has one")
@@ -321,7 +323,7 @@ def load_upstreams(args, allowed, *flows):
         raise NoVerdict("a flow with a Flow trigger needs --fires FILE: a small flow that starts yours when it ends")
     if args.input:
         raise NoVerdict("--input cannot be used for a flow with a trigger, because the trigger supplies the inputs")
-    taken, loaded = {(flow["namespace"], flow["id"]) for _, flow in flows}, []
+    taken, loaded = {_key(flow) for _, flow in flows}, []
     for path in (args.fires, args.silent):
         if path is None:
             loaded.append(None)
@@ -333,11 +335,16 @@ def load_upstreams(args, allowed, *flows):
         if RECORDER_URL.search(source):
             raise NoVerdict(f"{path}: a file for --fires or --silent cannot call http://localhost:9000/, "
                             "because its calls would look like calls of your flow")
-        if (flow["namespace"], flow["id"]) in taken:
-            raise NoVerdict(f"{path}: another of the given flows has the same namespace and id. Give this one its own id")
-        taken.add((flow["namespace"], flow["id"]))
+        if _key(flow) in taken:
+            raise NoVerdict(f"{path}: your own flow has the same namespace and id. Give this one its own id")
+        if loaded and loaded[0][0] == source:
+            raise NoVerdict(f"{path}: --fires and --silent are the same flow, so it cannot both start yours and not")
         loaded.append((source, flow))
     return loaded
+
+
+def _key(flow):
+    return flow["namespace"], flow["id"]
 
 
 def _refuse_outside_calls(path, flow, allowed):
@@ -609,6 +616,7 @@ class TriggerRuns:
 
     def __init__(self, flow, fires, silent, silent_wait, recorder, timeout):
         self.flow, self.fires, self.silent, self.silent_wait = flow, fires, silent, silent_wait
+        self.one_id = _share_id(fires, silent)
         self.recorder, self.timeout = recorder, timeout
         self.fires_ids, self.silent_ids, self.seen, self.markers = [], [], set(), []
 
@@ -629,7 +637,10 @@ class TriggerRuns:
             starts.append((owner in self.fires_ids, _wait_end(execution, self.timeout)))
         return starts
 
-    def _run_upstream(self, flow, ids):
+    def _run_upstream(self, upstream, ids):
+        source, flow = upstream
+        if self.one_id:
+            _save_upstream("PUT", source, flow)
         try:
             execution = _start(flow["namespace"], flow["id"])
         except NotStarted as error:
@@ -669,14 +680,24 @@ class TriggerRuns:
         return record
 
 
+def _share_id(fires, silent):
+    return silent is not None and _key(fires[1]) == _key(silent[1])
+
+
+def _save_upstream(method, source, flow):
+    path = "/flows" if method == "POST" else f"/flows/{flow['namespace']}/{flow['id']}"
+    status, answer = probe.call(method, path, source.encode(), "application/x-yaml")
+    if status >= 300:
+        raise NoVerdict(f"Kestra did not save {flow['id']}, a file for --fires or --silent: {_reason(answer)}")
+
+
 def _run_triggered(flow, upstreams, silent_wait, recorder, repeats, timeout):
     fires, silent = upstreams
-    for source, upstream in filter(None, upstreams):
-        status, answer = probe.call("POST", "/flows", source.encode(), "application/x-yaml")
-        if status >= 300:
-            raise NoVerdict(f"Kestra did not save {upstream['id']}, a file for --fires or --silent: {_reason(answer)}")
+    _save_upstream("POST", *fires)
+    if silent and not _share_id(fires, silent):  # with one id, each file is saved again just before it runs
+        _save_upstream("POST", *silent)
     time.sleep(probe.REGISTER_WAIT_S)
-    runs = TriggerRuns(flow, fires[1], silent and silent[1], silent_wait, recorder, timeout)
+    runs = TriggerRuns(flow, fires, silent, silent_wait, recorder, timeout)
     records = []
     for n in range(repeats):
         say(f"  run {n + 1} of {repeats}")

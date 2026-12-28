@@ -55,7 +55,7 @@ The fifth row is there because one test flow missed one of two repeats on 2.1.1 
 - Schedules, webhooks and other triggers, and flows with more than one trigger: refused with a clear message. In our corpus 1 of 36 flows has more than one.
 - Triggers that wait for two flows. 2 of 36 need that. They would come out as "the original does not start", so the message mentions it.
 - `--input` for a flow with a trigger: refused, because the trigger supplies the inputs.
-- `--fires` and `--silent` files that have inputs or triggers, or that call the recorder. The rules for allowed tasks apply to them too.
+- `--fires` and `--silent` files that have inputs or triggers, or that call the recorder. The rules for allowed tasks apply to them too. The two files can have the same namespace and id if they differ (spec 10).
 - Writing the two files for the user.
 
 ## Confirmed on real servers
