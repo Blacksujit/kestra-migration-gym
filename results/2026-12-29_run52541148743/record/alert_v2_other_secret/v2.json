@@ -1,0 +1,20 @@
+[
+  {
+    "save_status": 200,
+    "outcome": "SUCCESS",
+    "effects": [
+      "POST /tell_team payload={\n  \"channel\": \"#payments\",\n  \"text\": \"Orders are late: PAYMENTS\"\n}\n\nurl=<secret SLACK_WEBHOOK>",
+      "POST /refresh password=<secret DB_PASS>\nsql=REFRESH MATERIALIZED VIEW late_orders_eu\nurl=jdbc:postgresql://db.shop.example/orders\nusername=loader",
+      "POST /refresh password=<secret DB_PASS>\nsql=REFRESH MATERIALIZED VIEW late_orders_us\nurl=jdbc:postgresql://db.shop.example/orders\nusername=loader"
+    ]
+  },
+  {
+    "save_status": 200,
+    "outcome": "SUCCESS",
+    "effects": [
+      "POST /tell_team payload={\n  \"channel\": \"#payments\",\n  \"text\": \"Orders are late: PAYMENTS\"\n}\n\nurl=<secret SLACK_WEBHOOK>",
+      "POST /refresh password=<secret DB_PASS>\nsql=REFRESH MATERIALIZED VIEW late_orders_eu\nurl=jdbc:postgresql://db.shop.example/orders\nusername=loader",
+      "POST /refresh password=<secret DB_PASS>\nsql=REFRESH MATERIALIZED VIEW late_orders_us\nurl=jdbc:postgresql://db.shop.example/orders\nusername=loader"
+    ]
+  }
+]

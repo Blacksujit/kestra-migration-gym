@@ -1,0 +1,16 @@
+[
+  {
+    "save_status": 200,
+    "outcome": "SUCCESS",
+    "effects": [
+      "POST /send from=shop@shop.example\nsubject=Report of order_mail\nto=ops@shop.example"
+    ]
+  },
+  {
+    "save_status": 200,
+    "outcome": "SUCCESS",
+    "effects": [
+      "POST /send from=shop@shop.example\nsubject=Report of order_mail\nto=ops@shop.example"
+    ]
+  }
+]

@@ -319,3 +319,22 @@ def test_the_flows_of_the_real_server_job_are_recorded(path):
     assert tasks
     with pytest.raises(check.NoVerdict, match="--record"):
         check.load_flow(path, check.ALLOWED)
+
+
+# --- the records of CI run 52541148743 ---------------------------------------------------------------
+
+RUN = ROOT / "results" / "2026-12-29_run52541148743" / "record"
+
+
+@pytest.mark.parametrize("migrated, same, line", [
+    ("alert_v2_ok", True, "  POST /refresh password=<secret DB_PASSWORD> ...  POST /refresh password=<secret DB_PASSWORD> ..."),
+    ("alert_v2_unbracketed", False, '!   "text": "Orders are late: PAYMENTS"              "text": "Orders are late: payments"'),
+    ("alert_v2_other_secret", False, "! POST /refresh password=<secret DB_PASSWORD>  POST /refresh password=<secret DB_PASS>"),
+    ("mail_v2_ok", True, "  POST /send from=shop@shop.example ...   POST /send from=shop@shop.example ..."),
+    ("mail_v2_dropped", False, "! host=smtp.shop.example                  -"),
+    ("mail_v2_left", False, "The new version refused the migrated flow")])
+def test_the_recorded_run_gives_the_same_verdict_again(migrated, same, line):
+    old, new = (json.loads((RUN / migrated / f"{v}.json").read_text(encoding="utf-8")) for v in ("v1", "v2"))
+    check.check_reference(old)
+    found, lines = check.verdict(old, new)
+    assert found is same and any(shown.startswith(line) for shown in lines)

@@ -1,0 +1,20 @@
+[
+  {
+    "save_status": 422,
+    "outcome": "REJECTED",
+    "detail": {
+      "type": "https://kestra.io/docs/api-reference/problems/validation-failed",
+      "title": "Validation failed",
+      "status": 422,
+      "detail": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable (26 known properties: \"draft\", \"finally\", \"tenantId\", \"retry\", \"inputs\", \"errors\", \"tasks\", \"outputs\", \"concurrency\", \"variables\", \"deleted\", \"id\", \"description\", \"workerSelector\", \"labels\", \"sla\", \"checks\", \"policyRefs\", \"namespace\", \"disabled\", \"revision\", \"updated\", \"afterExecution\", \"triggers\", \"quotas\", \"source\")",
+      "instance": "/api/v1/main/flows",
+      "errors": [
+        {
+          "detail": "Unrecognized field \"pluginDefaults\" (class io.kestra.core.models.flows.FlowWithSource), not marked as ignorable (26 known properties: \"draft\", \"finally\", \"tenantId\", \"retry\", \"inputs\", \"errors\", \"tasks\", \"outputs\", \"concurrency\", \"variables\", \"deleted\", \"id\", \"description\", \"workerSelector\", \"labels\", \"sla\", \"checks\", \"policyRefs\", \"namespace\", \"disabled\", \"revision\", \"updated\", \"afterExecution\", \"triggers\", \"quotas\", \"source\")",
+          "pointer": "/pluginDefaults",
+          "path": "pluginDefaults"
+        }
+      ]
+    }
+  }
+]
