@@ -11,7 +11,9 @@ Exit codes: 0 same, 1 different, 2 no verdict (the run says nothing about the mi
 import argparse
 import base64
 import datetime as dt
+import difflib
 import http.client
+import itertools
 import json
 import os
 import pathlib
@@ -30,6 +32,7 @@ import yaml
 
 from kmgym import k3, probe, schedules
 from kmgym.compare import compare_runs
+from kmgym.record import HTTP_REQUEST, PLUGIN_TYPE, RECORDER_URL, CannotRecord, judged, notes, record
 
 OLD_IMAGE = "kestra/kestra:v1.3.52"
 NEW_IMAGE = "kestra/kestra:v2.1.1"
@@ -58,9 +61,6 @@ RUNS_ON = "https://github.com/kestra-io/kestra/issues/22366"
 ID_TAG = "-{{ execution.id }}"
 CONTROL = "control-"  # before the id in the calls of our own control flow, which also runs live once a day
 
-RECORDER_URL = re.compile(r"http://(?:localhost|127\.0\.0\.1):9000(?=[/?\"'\s]|$)", re.M)
-PLUGIN_TYPE = re.compile(r"[a-zA-Z]\w*(\.\w+)+")
-HTTP_REQUEST = "io.kestra.plugin.core.http.Request"
 CORE = "io.kestra.plugin.core."
 ALLOWED = {HTTP_REQUEST} | {CORE + name for name in (
     "debug.Echo", "debug.Return", "log.Log", "output.OutputValues",
@@ -103,8 +103,19 @@ def _dicts(node):
             yield from _dicts(value)
 
 
-def load_flow(path, allowed):
-    """Return (source, flow), or raise NoVerdict if this command cannot test the flow safely."""
+def _strings(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, (dict, list)):
+        for part in [*node, *node.values()] if isinstance(node, dict) else node:
+            yield from _strings(part)
+
+
+def load_flow(path, allowed, recorded=None, new=False):
+    """Return (source, flow), or raise NoVerdict if this command cannot test the flow safely.
+
+    With a list for `recorded`, outside tasks are replaced by calls to the recorder and added to it (spec 14).
+    """
     try:
         source = pathlib.Path(path).read_text(encoding="utf-8-sig")
         flow = yaml.safe_load(source)
@@ -129,8 +140,17 @@ def load_flow(path, allowed):
             if str(kind).upper() in REFUSED_INPUTS:
                 raise NoVerdict(f"{path}: input {item.get('id')!r} has type {kind}, which is not supported. "
                                 "Replace it with a STRING input and a harmless value in both files")
-    _refuse_outside_calls(path, flow, allowed)
-    found = NEEDS_SETUP.search(source)
+    if recorded is not None:
+        try:
+            source, tasks = record(source, allowed, new)
+        except CannotRecord as error:
+            raise NoVerdict(f"{path}: --record does not work here: {error}") from error
+        recorded += tasks
+        flow = yaml.safe_load(source)
+    runs = judged(flow, allowed) if recorded and new else flow
+    _refuse_outside_calls(path, runs, allowed)
+    # The text of a recorded task is quoted once more, which can hide a use from a search in the source.
+    found = next(filter(None, map(NEEDS_SETUP.search, _strings(runs))), None) if recorded else NEEDS_SETUP.search(source)
     if found:
         raise NoVerdict(f"{path}: the flow uses {found.group(1).rstrip('.(')!r}, which the test server does not have. "
                         "Replace it with a fixed value in both files")
@@ -358,8 +378,8 @@ def _refuse_outside_calls(path, flow, allowed):
             continue
         if kind not in allowed:
             raise NoVerdict(f"{name} could touch a real service, and this command runs the flow several times. "
-                            f"Replace it with a call to http://localhost:9000/, or add --allow-task {kind} "
-                            "if it is safe to run")
+                            "Add --record to compare what it is given without running it, replace it with a call to "
+                            f"http://localhost:9000/, or add --allow-task {kind} if it is safe to run")
         if kind == HTTP_REQUEST:
             values = item.get("values") if isinstance(item.get("values"), dict) else {}
             for uri in (item.get("uri"), values.get("uri")):
@@ -975,14 +995,30 @@ def _compare(old, new):
     return rows[-1].endswith(": same")
 
 
+def _call_rows(left, right):
+    """The rows for one call. Of a call with more lines, such as a recorded task, only the lines that differ."""
+    if left == right or "\n" not in (left or "") + (right or ""):
+        return [(left, right)]
+    a, b = ((text or "").split("\n") if text is not None else [] for text in (left, right))
+    rows = [(a[0], b[0])] if a and b and a[0] == b[0] else []
+    for kind, i, k, m, n in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if kind != "equal":
+            rows += itertools.zip_longest(a[i:k], b[m:n])
+    return rows
+
+
 def _table(want, got):
     lines = [f"{'original':<40}  migrated"]
     for n in range(max(len(want["effects"]), len(got["effects"]))):
         left, right = ((r["effects"][n] if n < len(r["effects"]) else None) for r in (want, got))
-        mark = "  " if left == right else "! "
-        # json.dumps keeps control characters in a recorded call away from the terminal.
-        left, right = ("-" if x is None else json.dumps(x, ensure_ascii=False)[1:-1][:200] for x in (left, right))
-        lines.append(f"{mark}{left:<38}  {right}")
+        for left, right in _call_rows(left, right):
+            mark = "  " if left == right else "! "
+            # Without this, two long lines that differ late would look the same.
+            skip = len(os.path.commonprefix([left or "", right or ""])) - 40 if left != right else 0
+            left, right = ("..." + x[skip:] if x is not None and skip > 100 else x for x in (left, right))
+            # json.dumps keeps control characters in a recorded call away from the terminal.
+            left, right = ("-" if x is None else json.dumps(x, ensure_ascii=False)[1:-1][:200] for x in (left, right))
+            lines.append(f"{mark}{left:<38}  {right}")
     ended = "did not start" if got["outcome"] == "NOT_TRIGGERED" else f"ended {got['outcome']}"
     lines.append(f"{'  ' if want['outcome'] == got['outcome'] else '! '}{'ended ' + want['outcome']:<38}  {ended}")
     return lines
@@ -1140,8 +1176,9 @@ def _out_dir(path):
 
 def check(args):
     allowed = ALLOWED | set(args.allow_task)
-    old_source, old_flow = load_flow(args.original, allowed)
-    new_source, new_flow = load_flow(args.migrated, allowed)
+    old_tasks, new_tasks = ([], []) if args.record else (None, None)
+    old_source, old_flow = load_flow(args.original, allowed, old_tasks)
+    new_source, new_flow = load_flow(args.migrated, allowed, new_tasks, new=True)
     if not RECORDER_URL.search(old_source):
         raise NoVerdict(f"{args.original} never calls http://localhost:9000/, so there is nothing to compare")
     window = load_window(args, (args.original, old_flow), (args.migrated, new_flow))
@@ -1153,6 +1190,9 @@ def check(args):
     if longest is not None:
         silent_wait = longest + WINDOW_GONE_S
     out = _out_dir(args.out)
+    if out and args.record:
+        for name, source in (("original", old_source), ("migrated", new_source)):
+            (out / f"{name}-as-sent.yaml").write_text(source, encoding="utf-8")
     docker("version", "--format", "{{.Server.Version}}")
     recorder = start_recorder()
     say("Calls to http://localhost:9000 are sent to the recorder of this run")
@@ -1186,6 +1226,8 @@ def check(args):
         print("Execution ids and times are shown as <upstream>, <execution> and <time>, and are not compared.")
         if not silent:
             print("Not tested: whether the flow starts when it should not (--silent).")
+    if args.record and (lines := notes(old_tasks, new_tasks, records[0][0]["effects"])):
+        print("\n" + "\n".join(lines))
     print(f"\nverdict: {'same' if same else 'different'}")
     return SAME if same else DIFFERENT
 
@@ -1227,6 +1269,9 @@ def _parser():
     command.add_argument("--timeout", type=_at_least(1), default=90, help="seconds per run, default %(default)s")
     command.add_argument("--allow-task", action="append", default=[], metavar="TYPE",
                          help="also run this task type; it is executed for real, several times")
+    command.add_argument("--record", action="store_true",
+                         help="do not run tasks that could touch a real service: send their properties to the recorder "
+                              "instead, and compare those. Your files are not changed")
     command.add_argument("--out", metavar="DIR", help="keep the records and server logs in a new folder")
     return parser
 

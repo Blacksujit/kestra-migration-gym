@@ -1,6 +1,6 @@
 # Spec 14: record outside tasks without editing the flow
 
-Status: draft (2026-12-29). No code yet.
+Status: built in `src/kmgym/record.py` (2026-12-29), tested without Docker. Not run on real servers yet.
 
 ## Question
 
@@ -31,17 +31,17 @@ With `--record`, every task that `check` would refuse becomes an `http.Request` 
 
 - **Kept on the task, not sent:** `runIf`, `disabled`, `retry`, `timeout`, `allowFailure`, `allowWarning`, `logLevel`, `description`, and `dependsOn` in a Dag. They decide if and when the task runs.
 - **Left out:** `version`, `workerGroup`, `workerSelector`, `taskCache`, `assets`, `logToFile`, `policyRefs`, `pluginDefaultsRef`. Shown in a note when they are used.
-- **Secrets:** a value that is exactly `{{ secret('X') }}`, `{{ kv('X') }}`, `{{ envs.x }}` or `{{ globals.x }}` is sent as `<secret X>` and so on, so a changed name still shows. Any other use is refused as today.
-- **`pluginDefaults` of the original:** merged into the recorded tasks first, by type or type prefix, `forced` ones on top. Otherwise a default that the tool moved into the task would look like a difference. An entry that also matches a task that is not recorded, or `http.Request`, is refused. The section in the migrated file is not touched, because 2.x has to judge it.
+- **Values that only the real server or task has:** the expression `{{ secret('X') }}`, `{{ kv('X') }}`, `{{ envs.x }}`, `{{ globals.x }}`, `{{ workingDir }}`, `{{ outputDir }}` or `{{ outputFiles.x }}` is sent as `<secret X>` and so on, also inside a longer text, so a changed name still shows. Any other use, such as `{{ secret('X') | upper }}`, is refused as today.
+- **`pluginDefaults` of the original:** merged into the recorded tasks first, the way `PluginDefaultService` of 1.3.52 does it: by type or type prefix, also for a typed value inside a task such as a `taskRunner`, lists joined, `forced` ones on top. Otherwise a default that the tool moved into the task would look like a difference. Refused: an entry that also matches a task that is not recorded or `http.Request`, one with a `ref`, one that matches no task (it can be an alias of a type that is used), and two entries whose order would matter, because 1.3 has no fixed order. The section in the migrated file is not touched, because 2.x has to judge it.
 - **Different type or property names:** the type is not sent, and a changed type is shown in a note. Changed property names give `different`, with a line that names them, because the harness cannot know if they mean the same.
 
 `check` prints the list of recorded tasks and says that the tasks themselves were not tested. `--out` also keeps the two flows as they were sent.
 
 ## Refused, with the reason and what to do
 
-- Another part of the flow reads the outputs of a recorded task (`outputs.x`, `outputs['x']`), or uses `outputs[` with an expression. The recorder has no such output.
+- An expression reads the outputs of a recorded task or of a task around it (`outputs.x`, `outputs['x']`), or uses `outputs` in a way that does not name the task. The recorder has no such output.
 - A recorded task holds other tasks.
-- A YAML merge key (`<<`) or an alias in a recorded task.
+- A YAML merge key (`<<`) or an alias in a recorded task or its defaults.
 - After the replacement, the parsed flow is not the old one with only those tasks changed.
 
 ## How
@@ -54,6 +54,12 @@ Splice the text by node position, as `tag_requests` does, and put the new task i
 - Abuse: no task that is not allowed may be left in the flow that is sent. The existing refusal runs again on the result.
 - Real servers in CI: a flow with a Slack task and an unedited secret, expected `same`; the same flow with `??` left without brackets, expected `different`; a flow whose `pluginDefaults` were dropped, expected `different`, and one where they were moved into the task, expected `same`.
 - Old behaviour: every command in `check.yml` keeps its exit code without the option.
+
+## Result without servers
+
+All 413 flows of the corpus, before and after kestra-migrate. Of the 347 where something has to be recorded or is refused, 147 are recorded and 200 are refused, in the same way on both sides. The main reason is a read of the outputs of a recorded task (156 of the originals). In every recorded flow only the recorded tasks changed, checked by a second script that does not use the code of `record.py`.
+
+A task that the original never calls is named in a note, because then the run says nothing about it.
 
 ## Not in this version
 
