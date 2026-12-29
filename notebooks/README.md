@@ -5,6 +5,7 @@ Notebooks:
 2. `02_the_grader.ipynb`: which grader checks matter. Five graders, each adding one check, scored on the stored run, plus a mutation analysis of the grader. Replay only. Ready.
 3. `03_the_official_tool.ipynb`: how flows rewritten by `kestra-migrate` behave on 2.1.1, recounted from the raw records of seven CI runs. Replay only. Ready.
 4. `04_before_you_upgrade.ipynb`: nine things to check in your own 1.3 flows before you upgrade, with the evidence for each and a scan you can point at a folder. Replay only. Ready.
+5. `05_coding_agents.ipynb`: how flows migrated by two Claude models behave on 2.1.1, with no text, with Kestra's guide and with its skill for agents, recounted from the raw records of three CI runs. Replay only. Ready.
 
 ## Run
 

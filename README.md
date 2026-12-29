@@ -104,8 +104,7 @@ If you want to see the work behind this, start here. Every notebook has its code
 | [02 The grader](notebooks/02_the_grader.ipynb) | Which checks find a broken migration? | "2.x saves it" finds 0 of 4, the end state 1, the calls and their order all 4 |
 | [03 The official tool](notebooks/03_the_official_tool.ipynb) | Does the output of `kestra-migrate` behave the same? | 53 of 80 test flows do |
 | [04 Before you upgrade](notebooks/04_before_you_upgrade.ipynb) | What should I look for in my own flows? | Nine things, with code that scans a folder |
-
-The work on coding agents has no notebook yet. Its tables are in [the results](docs/results.md#coding-agents).
+| [05 Coding agents](notebooks/05_coding_agents.ipynb) | Can a coding agent do the migration? | It depends on the text you give it: with Kestra's guide 189 of 198 answers behave the same, with its skill for agents 119 |
 
 ## What we found
 

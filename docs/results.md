@@ -26,7 +26,7 @@ Two Claude models migrated 33 flows that start on a trigger (18 after another fl
 
 On the 9 flows for which we expected the skill to fail, 54 of 54 answers with the skill never start, and 54 of 54 with the guide behave like the original. After we corrected two rows of the skill, 47 of 54 did. A third line causes most of the rest. We reported this in [agent-skills#84](https://github.com/kestra-io/agent-skills/issues/84).
 
-The agents had no shell and no server to test on, and both models come from one maker. Specs [11](specs/11-agents.md), [12](specs/12-agents-control.md) and [13](specs/13-agents-line-9.md) have the method and the predictions, including the ones that were wrong.
+The agents had no shell and no server to test on, and both models come from one maker. Specs [11](specs/11-agents.md), [12](specs/12-agents-control.md) and [13](specs/13-agents-line-9.md) have the method and the predictions, including the ones that were wrong. [Notebook 05](../notebooks/05_coding_agents.ipynb) recounts these numbers from the raw records.
 
 ## Which checks matter
 
