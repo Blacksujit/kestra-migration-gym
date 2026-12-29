@@ -1,5 +1,5 @@
 # Spec 11: coding agents migrate the corpus flows
-Status: approved 2026-12-29, before any agent call. Nothing has been run. What the two texts say was read, not tested.
+Status: done (2026-12-29). Approved before any agent call. The main prediction held for both models, see [Result](#result).
 
 ## Question
 Kestra publishes two texts on the same change, the trigger redesign. Does a coding agent's migration behave like the original, and does that depend on which text it was given?
@@ -74,3 +74,29 @@ The spec left these points of the grading open. They are fixed here, before the 
 - **Not measurable.** The replay handles one Schedule trigger. A schedule answer with none or several is counted as "not measurable", with the reason, and does not run.
 - **Counting.** "No usable answer" and "not measurable" are neither the same as the original nor different from it. They are shown apart. A flow with fewer than 2 differing samples does not fail. An answer that 2.1.1 refuses to save does differ, but not silently, so the table shows refused and silent differences in separate columns.
 - **Repeats.** If the two repeats of an answer disagree, the answer counts as different and is listed.
+
+## Result
+CI run 52471917939 on commit 9077f73, all jobs green, no rerun. 594 answers, no failed call, 152 distinct, all graded. No two repeats disagreed. Records, verdicts and the table per flow are in `results/2026-12-29_run52471917939/agents/`, and `tests/test_agents.py` computes them again.
+
+| model | text | same | differ, saved | refused by 2.1.1 | flows that fail |
+|---|---|---|---|---|---|
+| Sonnet 5.6 | none | 67 | 15 | 17 | 11 of 33 |
+| Sonnet 5.6 | guide | 96 | 3 | 0 | 1 of 33 |
+| Sonnet 5.6 | skill | 60 | 37 | 2 | 13 of 33 |
+| Haiku 5.5 | none | 0 | 0 | 99 | 33 of 33 |
+| Haiku 5.5 | guide | 93 | 3 | 3 | 2 of 33 |
+| Haiku 5.5 | skill | 59 | 37 | 3 | 13 of 33 |
+
+**Main prediction: held for both models.** On the 9 flows S fails on 9 and G on 0. All 54 answers with the skill were saved by 2.1.1 and never started. For `discord_alert` with Sonnet the answers differ in one name: `namespace | startsWith(...)` with the skill, `flow.namespace | startsWith(...)` with the guide.
+
+**Predictions that were wrong:**
+- `flow_condition_executionflow` with the guide: predicted never to start, all 6 are the same as the original. In Sonnet's answers the guide led to `states: [RUNNING]` on the trigger, and the answers with the skill lack it.
+- `schedule_condition_timebetween` with the guide: predicted wrong dates. All 3 of Haiku have them, all 3 of Sonnet are right. Sonnet wrote `isDateBetween` with two full dates instead of the hours.
+- `schedule_date_range` with the skill: predicted the same. All 6 end as FAILED executions on every date and do no work. They compare `trigger.date` with a text, `trigger.date > '...'`, which is the skill's own pattern for `DateTimeBetween`. Why the executions fail was not looked into.
+- `taxi_trip_data`: fails everywhere as predicted, but 2.1.1 refuses 11 of the 18 answers instead of printing the wrong text.
+
+**"Differ, saved" is not the same as silent.** The label "wrong dates" in the table per flow also covers schedules for which 2.1.1 creates FAILED executions, which a user can see: all 6 answers above, and 5 answers for `schedule_condition_timebetween` (1 with no text, 4 with the skill). The 54 answers of the main prediction are silent: no execution at all.
+
+**Not predicted:** without a text Haiku never wrote a flow that 2.1.1 saves. That is a loud failure. With the skill it saves 96 of 99, and 37 of those behave differently.
+
+The limits above still hold: one vendor, two models of one maker, one language change, and agents without a shell, a server or the docs server that the skill tells them to use.

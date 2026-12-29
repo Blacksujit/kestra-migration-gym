@@ -162,3 +162,13 @@ def test_a_missing_and_a_double_answer_are_named():
     rows = [_row("k2/a", "", m, c, n) for m in agents.MODELS for c in agents.CONDITIONS for n in range(3)]
     assert agents.complete(rows) == []
     assert len(agents.complete(rows[1:] + rows[1:2])) == 2
+
+
+def test_the_committed_run_gives_the_result_of_spec_11():
+    run = REPO / "results/2026-12-29_run52471917939/agents"
+    index = json.loads((REPO / "corpus/agents/index.json").read_text("utf-8"))
+    graded = agents.grade(index, json.loads((run / "results.json").read_text("utf-8")))
+    assert graded == json.loads((run / "graded.json").read_text("utf-8"))
+    assert "\n".join(agents.report(graded)) + "\n" == (run / "report.md").read_text("utf-8")
+    main = [e["verdict"] for e in graded if e["case"].split("/")[1] in agents.MAIN_FLOWS and e["condition"] == "S"]
+    assert main == ["never starts"] * 54
