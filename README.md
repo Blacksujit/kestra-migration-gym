@@ -1,26 +1,50 @@
 <img src="assets/banner.svg" width="100%" alt="Two trains with a green signal each. The one for Kestra 1.3 pulls the wagons A, m1, x. The one for Kestra 2.x pulls m1, A, x, and a magnifying glass is on the first wagon that is not the same.">
 
-# Does your migrated Kestra flow still do the same thing?
+<h1 align="center">kestra-migration-gym</h1>
 
-Kestra 2.x saves it, and the run ends `SUCCESS`. That does not tell you if the flow still sends the same calls.
+<p align="center"><b>Find out if your migrated Kestra flow still does the same thing.</b></p>
 
-[![check](https://github.com/Blacksujit/kestra-migration-gym/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Blacksujit/kestra-migration-gym/actions/workflows/check.yml)
-[![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+<p align="center">
+  <a href="https://github.com/Blacksujit/kestra-migration-gym/actions/workflows/check.yml"><img src="https://github.com/Blacksujit/kestra-migration-gym/actions/workflows/check.yml/badge.svg?branch=main" alt="check"></a>
+  <a href="https://github.com/Blacksujit/kestra-migration-gym/releases"><img src="https://img.shields.io/github/v/release/Blacksujit/kestra-migration-gym" alt="release"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10 or newer"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0 license"></a>
+</p>
 
-`kmgym check` runs your original flow on Kestra 1.3 and the migrated one on 2.x, records what each of them sends out, and shows you the difference.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="docs/guide.md">Guide</a> ·
+  <a href="#notebooks">Notebooks</a> ·
+  <a href="docs/results.md">Results</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+## Why this exists
+
+You move a flow from Kestra 1.3 to 2.x. It saves, it runs, it ends `SUCCESS`. Then somebody notices that the Slack message has the wrong text, or that the nightly job has not started for a week.
+
+A green run tells you that nothing crashed. It does not tell you that the flow still does its job. `kmgym check` runs both versions of your flow on real Kestra servers, writes down every call they make, and shows you where they differ.
+
+## Features
+
+- **Real servers.** Your flow runs on Kestra itself, not on a simulation of it.
+- **Safe for flows that touch real services.** With `--record`, tasks such as a Slack message or a database query are written down, not run.
+- **Triggers too.** Inputs, flows that start after another flow, and schedules replayed over past dates.
+- **Made for scripts.** Exit code 0 for `same`, 1 for `different`, 2 for `no verdict`.
+- **It does not guess.** If two runs cannot be compared, it tells you why.
 
 ## Quick start
 
-You need Python 3.10 or newer, [pipx](https://pipx.pypa.io) and Docker. Tested on Linux only.
+You need Python 3.10 or newer, [pipx](https://pipx.pypa.io) and Docker. So far it is tested on Linux only.
 
 ```
 pipx install git+https://github.com/Blacksujit/kestra-migration-gym
 kmgym check --record original.yaml migrated.yaml
 ```
 
-With `--record`, a task that could touch a real service, such as Slack or a database, is not run. Its properties go to a local recorder instead, and those are compared. Your files are not changed, and `{{ secret('X') }}` is sent as the name `X`, not as a value.
+The first run downloads two Kestra images. After that, a simple flow takes about 30 seconds. Your files are never changed, and `{{ secret('X') }}` is sent as the name `X`, not as a value.
 
-This is the output for [a flow that posts to Slack](tests/flows/record/alert_v1.yaml) and [a migration of it](tests/flows/record/alert_v2_unbracketed.yaml) that forgot one pair of brackets:
+Here is the output for [a flow that posts to Slack](tests/flows/record/alert_v1.yaml) and [a migration of it](tests/flows/record/alert_v2_unbracketed.yaml) that forgot one pair of brackets:
 
 ```
 original                                           migrated
@@ -33,11 +57,7 @@ original                                           migrated
 verdict: different
 ```
 
-The exit code is 0 for `same`, 1 for `different` and 2 for `no verdict`, so you can use it in a script. The first run downloads two Kestra images. After that, a flow like this one takes about 30 seconds.
-
-Flows with inputs, Flow triggers and schedules work too: see the [guide](docs/guide.md).
-
-**No Docker?** [Notebook 01](notebooks/01_the_problem.ipynb) replays a stored run, without any server.
+The [guide](docs/guide.md) covers inputs, triggers, schedules and all options. No Docker at hand? [Notebook 01](notebooks/01_the_problem.ipynb) replays a stored run.
 
 ## What can go wrong
 
@@ -73,11 +93,9 @@ This is a real run, and the one in the picture above. The values of two nested l
 2. Each flow runs twice. If the original does not do the same thing both times, there is no verdict.
 3. The calls, their order and the end state are compared. A flow that only the new version refuses, or that never starts there, is `different`.
 
-[Notebook 00](notebooks/00_how_it_works.ipynb) follows one flow through every step.
+## Notebooks
 
-## The work, notebook by notebook
-
-Each notebook holds its code and its output, and reads the stored records of real runs. You can read them on GitHub, or run them with Python only.
+If you want to see the work behind this, start here. Every notebook has its code and output saved, so you can read it on GitHub. To run one, you only need Python.
 
 | notebook | question | answer |
 |---|---|---|
@@ -97,7 +115,7 @@ The work on coding agents has no notebook yet. Its tables are in [the results](d
 
 These flows are not a random sample, so none of this is a failure rate for real migrations. Tables, causes and runs are in [the results](docs/results.md). Every number has a row in [`paper/CLAIMS.md`](paper/CLAIMS.md) with its CI run and sample size.
 
-## Limits
+## Limitations
 
 - One version jump: Kestra 1.3.52 to 2.1.1. Other images can be given with `--old-image` and `--new-image`, but we have not tested them.
 - Recorded tasks are not run. You see what they were given, not what the service would have done with it.
@@ -107,6 +125,14 @@ These flows are not a random sample, so none of this is a failure rate for real 
 
 ## Contributing
 
-Real cases are what this repo needs most. If a migration changed your flow without telling you, [open an issue](https://github.com/Blacksujit/kestra-migration-gym/issues/new/choose) with the two flows. To change the code, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The most useful thing you can send is a real case. If a migration changed your flow and nobody told you, [open an issue](https://github.com/Blacksujit/kestra-migration-gym/issues/new/choose) with the two flows. Code is welcome too: [CONTRIBUTING.md](CONTRIBUTING.md) shows how to run the tests and add a case.
 
-Apache-2.0. Flows in `corpus/` are adapted from [kestra-io/kestra2-flow-migration](https://github.com/kestra-io/kestra2-flow-migration); see [`NOTICE`](NOTICE). This is an independent project, not affiliated with Kestra.
+## Star history
+
+<a href="https://star-history.com/#Blacksujit/kestra-migration-gym&Date"><img src="https://api.star-history.com/svg?repos=Blacksujit/kestra-migration-gym&type=Date" width="600" alt="Star history of this repository"></a>
+
+## License
+
+[Apache-2.0](LICENSE). To cite this project, use [CITATION.cff](CITATION.cff).
+
+The flows in `corpus/` are adapted from [kestra-io/kestra2-flow-migration](https://github.com/kestra-io/kestra2-flow-migration), see [NOTICE](NOTICE). This is an independent project, not affiliated with Kestra.
