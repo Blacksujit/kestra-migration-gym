@@ -1,0 +1,11 @@
+# namespace: starts with io.kestra.tests, with the label some=label
+id: probe_upstream
+namespace: io.kestra.tests.probe
+
+labels:
+  some: label
+
+tasks:
+  - id: work
+    type: io.kestra.plugin.core.log.Log
+    message: upstream
