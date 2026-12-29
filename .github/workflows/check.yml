@@ -140,6 +140,27 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: kept-record, path: /tmp/kept }
+  install:  # the two install lines of the README, from GitHub and not from the checkout
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        with: [pipx, uvx]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install from GitHub and check a flow
+        run: |
+          from="git+https://github.com/$GITHUB_REPOSITORY@$GITHUB_SHA" C=$PWD/cases/nested_parents
+          cd /tmp
+          if [ "${{ matrix.with }}" = pipx ]; then
+            pipx install "$from"; run="kmgym"
+          else
+            pipx install uv; run="uvx --from $from kmgym"
+          fi
+          rc=0; $run check "$C/v1.yaml" "$C/v2_bad_skill_mapping.yaml" || rc=$?
+          echo "exit $rc, expected 1"
+          [ "$rc" = 1 ]
   schedules:  # spec 09, one job per flow because a check replays up to 200 dates five times
     runs-on: ubuntu-latest
     timeout-minutes: 60
