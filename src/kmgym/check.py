@@ -369,11 +369,14 @@ def _key(flow):
 
 def _refuse_outside_calls(path, flow, allowed):
     in_trigger = list(_dicts(flow.get("triggers")))
+    defaults = flow.get("pluginDefaults") if isinstance(flow.get("pluginDefaults"), list) else []
     for item in _dicts(flow):
         kind = item.get("type")
         if not isinstance(kind, str) or not PLUGIN_TYPE.fullmatch(kind):
             continue
         name = f"{path}: {item.get('id') or 'an entry without an id'} ({kind})"
+        if any(item is entry for entry in defaults):
+            name = f"{path}: the pluginDefaults of {kind}"
         if any(item is part for part in in_trigger) and (kind in (FLOW_TRIGGER, SCHEDULE) or kind.startswith(CONDITION)):
             continue
         if kind not in allowed:
@@ -944,10 +947,15 @@ def run_flow(image, source, flow, recorder, repeats, timeout, log_path=None, inp
 
 # --- the verdict ------------------------------------------------------------------------------------
 
+def _plain(text):
+    """The text without anything that can control a terminal, such as colours or a change of the reading direction."""
+    return "".join(c if c.isprintable() and c != "\\" else json.dumps(c)[1:-1] for c in text)
+
+
 def _reason(answer):
     """Kestra's own explanation: 1.3 puts it in `message`, 2.x in `detail`."""
     text = (answer.get("message") or answer.get("detail")) if isinstance(answer, dict) else None
-    return str(text or answer)[:1500]
+    return "\n".join(map(_plain, str(text or answer)[:1500].split("\n")))
 
 
 def _started_after_silent(records):
@@ -997,7 +1005,9 @@ def _compare(old, new):
 
 def _call_rows(left, right):
     """The rows for one call. Of a call with more lines, such as a recorded task, only the lines that differ."""
-    if left == right or "\n" not in (left or "") + (right or ""):
+    if left == right and "\n" in left:
+        return [(left.split("\n")[0] + " ...",) * 2]
+    if "\n" not in (left or "") + (right or ""):
         return [(left, right)]
     a, b = ((text or "").split("\n") if text is not None else [] for text in (left, right))
     rows = [(a[0], b[0])] if a and b and a[0] == b[0] else []
@@ -1008,20 +1018,18 @@ def _call_rows(left, right):
 
 
 def _table(want, got):
-    lines = [f"{'original':<40}  migrated"]
-    for n in range(max(len(want["effects"]), len(got["effects"]))):
-        left, right = ((r["effects"][n] if n < len(r["effects"]) else None) for r in (want, got))
+    rows = []
+    for left, right in itertools.zip_longest(want["effects"], got["effects"]):
         for left, right in _call_rows(left, right):
             mark = "  " if left == right else "! "
             # Without this, two long lines that differ late would look the same.
             skip = len(os.path.commonprefix([left or "", right or ""])) - 40 if left != right else 0
             left, right = ("..." + x[skip:] if x is not None and skip > 100 else x for x in (left, right))
-            # json.dumps keeps control characters in a recorded call away from the terminal.
-            left, right = ("-" if x is None else json.dumps(x, ensure_ascii=False)[1:-1][:200] for x in (left, right))
-            lines.append(f"{mark}{left:<38}  {right}")
+            rows.append((mark, *("-" if x is None else _plain(x)[:200] for x in (left, right))))
     ended = "did not start" if got["outcome"] == "NOT_TRIGGERED" else f"ended {got['outcome']}"
-    lines.append(f"{'  ' if want['outcome'] == got['outcome'] else '! '}{'ended ' + want['outcome']:<38}  {ended}")
-    return lines
+    rows.append(("  " if want["outcome"] == got["outcome"] else "! ", f"ended {want['outcome']}", ended))
+    width = min(60, max(38, *(len(left) for _, left, _ in rows)))
+    return [f"{'original':<{width + 2}}  migrated", *(f"{mark}{left:<{width}}  {right}" for mark, left, right in rows)]
 
 
 def verdict(old, new):

@@ -286,6 +286,32 @@ def test_a_call_that_is_missing_is_shown_whole():
     assert [line.split() for line in check._table(old, new)[1:3]] == [["!", "POST", "/a", "b=1", "-"], ["!", "c=2", "-"]]
 
 
+def test_a_recorded_call_that_is_the_same_takes_one_short_line():
+    call = dict(outcome="SUCCESS", effects=["POST /refresh password=<secret DB_PASSWORD>\nsql=SELECT 1", "GET /b"])
+    lines = check._table(call, call)
+    first = "POST /refresh password=<secret DB_PASSWORD> ..."
+    assert lines[1] == f"  {first}  {first}"
+    assert lines[2].index("GET /b", 5) == lines[0].index("migrated") == lines[1].index("POST", 5)
+
+
+def test_quotes_are_shown_as_they_are():
+    old, new = (dict(outcome="SUCCESS", effects=[f'POST /a {{"text": "{v}"}}']) for v in "12")
+    assert '{"text": "1"}' in check._table(old, new)[1]
+
+
+@pytest.mark.parametrize("bad", ["\x1b[31m", "\x9b31m", "\x7f", "\r", "\u202e", "\u2028"])
+def test_nothing_in_a_call_or_an_answer_can_control_the_terminal(bad):
+    old, new = (dict(outcome="SUCCESS", effects=[f"GET /a{v}"]) for v in (bad, "b"))
+    shown = "".join(check._table(old, new)) + check._reason({"message": f"line one\nbad {bad}"})
+    assert bad[0] not in shown and "line one\nbad" in shown
+
+
+def test_a_refused_plugin_default_is_named_as_one():
+    flow = check.yaml.safe_load(f"id: a\nnamespace: b\npluginDefaults:\n  - type: {SLACK}\n    values: {{}}\n")
+    with pytest.raises(check.NoVerdict, match=f"x.yaml: the pluginDefaults of {SLACK} could touch"):
+        check._refuse_outside_calls("x.yaml", flow, check.ALLOWED)
+
+
 @pytest.mark.parametrize("path", sorted(ROOT.glob("tests/flows/record/*.yaml")), ids=lambda path: path.stem)
 def test_the_flows_of_the_real_server_job_are_recorded(path):
     tasks = []

@@ -280,12 +280,12 @@ RUN = pathlib.Path(__file__).resolve().parent.parent / "results" / "2026-12-28_r
 
 
 @pytest.mark.parametrize("migrated, same, last_line", [
-    ("v2_author", True, "  ended SUCCESS                           ended SUCCESS"),
+    ("v2_author", True, "ended SUCCESS ended SUCCESS"),
     ("v2_observed_kestra_migrate", False, "The migrated flow never started after --fires.")])
 def test_the_real_upgrade_gives_the_same_verdict_again(migrated, same, last_line):
     old, new = (json.loads((RUN / migrated / f"{v}.json").read_text(encoding="utf-8")) for v in ("v1", "v2"))
     check.check_reference(old)
     found, lines = check.verdict(old, new)
-    assert (found, lines[-1]) == (same, last_line)
+    assert (found, " ".join(lines[-1].split())) == (same, last_line)
     assert [len(old), len(new)] == [2, 2]
     assert {r["negative"]["outcome"] for r in old + new} == {"NOT_TRIGGERED"}
