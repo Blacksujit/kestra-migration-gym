@@ -1,0 +1,12 @@
+id: order_mail
+namespace: shop.orders
+tasks:
+  - id: send
+    type: io.kestra.plugin.email.MailSend
+    from: shop@shop.example
+    to: ops@shop.example
+    subject: "Report of {{ flow.id }}"
+    host: smtp.shop.example
+    port: 465
+    username: "{{ secret('MAIL_USER') }}"
+    password: "{{ secret('MAIL_PASSWORD') }}"

@@ -1,0 +1,32 @@
+id: order_alert
+namespace: shop.orders
+variables:
+  team: payments
+  fallback: ops
+  regions: [eu, us]
+tasks:
+  - id: tell_team  # the secret is not set up anywhere, only its name is sent
+    type: io.kestra.plugin.slack.notifications.SlackIncomingWebhook
+    url: "{{ secret('SLACK_WEBHOOK') }}"
+    timeout: PT1M
+    payload: |
+      {
+        "channel": "#{{ vars.team }}",
+        "text": "Orders are late: {{ vars.team ?? vars.fallback | upper }}"
+      }
+  - id: never
+    type: io.kestra.plugin.slack.notifications.SlackIncomingWebhook
+    runIf: "{{ vars.team == 'nobody' }}"
+    url: "{{ secret('SLACK_WEBHOOK') }}"
+    payload: '{"text": "not sent"}'
+  - id: each_region
+    type: io.kestra.plugin.core.flow.Loop
+    values: "{{ vars.regions }}"
+    concurrencyLimit: 1
+    tasks:
+      - id: refresh
+        type: io.kestra.plugin.jdbc.postgresql.Query
+        url: "jdbc:postgresql://db.shop.example/orders"
+        username: loader
+        password: "{{ secret('DB_PASSWORD') }}"
+        sql: "REFRESH MATERIALIZED VIEW late_orders_{{ item.value }}"

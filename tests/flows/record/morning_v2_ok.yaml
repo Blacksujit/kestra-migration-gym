@@ -1,0 +1,12 @@
+id: morning_note
+namespace: shop.orders
+tasks:
+  - id: tell_team
+    type: io.kestra.plugin.slack.notifications.SlackIncomingWebhook
+    url: "{{ secret('SLACK_WEBHOOK') }}"
+    payload: |
+      {"text": "Orders of {{ trigger.date | date('yyyy-MM-dd', timeZone='UTC') }}"}
+triggers:
+  - id: morning
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 8 * * *"

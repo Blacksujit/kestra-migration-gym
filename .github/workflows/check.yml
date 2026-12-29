@@ -7,6 +7,7 @@ on:
       - "src/kmgym/check.py"
       - "src/kmgym/compare.py"
       - "src/kmgym/probe.py"
+      - "src/kmgym/record.py"
       - "src/kmgym/k3.py"
       - "src/kmgym/schedules.py"
       - "tests/flows/**"
@@ -109,6 +110,36 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: kept-triggers, path: /tmp/kept }
+  record:  # spec 14, every expected result was written down before the first run
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install .
+      - name: Flows that call real services, not edited
+        run: |
+          F=$PWD/tests/flows/record; failed=0
+          expect() {
+            want=$1 old=$2 new=$3 shows=$4 rc=0
+            (cd /tmp && time kmgym check --record "$F/$old.yaml" "$F/$new.yaml" --out "/tmp/kept/$new") > "/tmp/shown-$new" 2>&1 || rc=$?
+            cat "/tmp/shown-$new"
+            echo "$new: exit $rc, expected $want and '$shows'"
+            [ "$rc" = "$want" ] && [ -z "$(docker ps -aq)" ] && grep -qF -- "$shows" "/tmp/shown-$new" || failed=1
+          }
+          expect 0 alert_v1 alert_v2_ok "Not tested: never was never called by the original."
+          expect 1 alert_v1 alert_v2_unbracketed "Orders are late: payments"
+          expect 1 alert_v1 alert_v2_other_secret "password=<secret DB_PASS>"
+          expect 0 mail_v1 mail_v2_ok "verdict: same"
+          expect 1 mail_v1 mail_v2_dropped "Only original: host, password, port, username."
+          expect 1 mail_v1 mail_v2_left "The new version refused the migrated flow"
+          # Without the option nothing runs, and the message names it.
+          rc=0; kmgym check "$F/mail_v1.yaml" "$F/mail_v2_ok.yaml" 2> /tmp/shown || rc=$?
+          cat /tmp/shown
+          [ "$rc" = 2 ] && grep -qF -- "--record" /tmp/shown || failed=1
+          exit $failed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kept-record, path: /tmp/kept }
   schedules:  # spec 09, one job per flow because a check replays up to 200 dates five times
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -126,6 +157,7 @@ jobs:
           - { name: skipped-two, want: 1, old: control_daily/v1, new: schedule_workdays_not/v2_good_not, from: "2025-12-06", to: "2025-12-08", shows: "original: 2 dates     migrated: 0 dates" }
           - { name: never-one, want: 2, old: schedule_workdays_not/v1, new: schedule_workdays_not/v2_good_not, from: "2025-12-06", to: "2025-12-07", shows: "never starts between" }
           - { name: never-two, want: 2, old: schedule_workdays_not/v1, new: schedule_workdays_not/v2_good_not, from: "2025-12-06", to: "2025-12-08", shows: "never starts between" }
+          - { name: record, want: 0, old: ../../tests/flows/record/morning_v1, new: ../../tests/flows/record/morning_v2_ok, from: "2025-12-01", to: "2025-12-04", shows: "original: 3 dates     migrated: 3 dates", flags: --record }
     steps:
       - uses: actions/checkout@v4
       - run: pip install .
@@ -135,7 +167,7 @@ jobs:
           cd /tmp
           rc=0
           time kmgym check "$C/${{ matrix.old }}.yaml" "$C/${{ matrix.new }}.yaml" \
-            --from ${{ matrix.from }} --to ${{ matrix.to }} --out /tmp/kept > shown 2>&1 || rc=$?
+            --from ${{ matrix.from }} --to ${{ matrix.to }} ${{ matrix.flags }} --out /tmp/kept > shown 2>&1 || rc=$?
           cat shown
           echo "exit $rc, expected ${{ matrix.want }}"
           [ "$rc" = "${{ matrix.want }}" ] && [ -z "$(docker ps -aq)" ] && grep -qF "${{ matrix.shows }}" shown

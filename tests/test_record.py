@@ -284,3 +284,12 @@ def test_only_the_lines_of_a_recorded_call_that_differ_are_shown():
 def test_a_call_that_is_missing_is_shown_whole():
     old, new = dict(outcome="SUCCESS", effects=["POST /a b=1\nc=2"]), dict(outcome="SUCCESS", effects=[])
     assert [line.split() for line in check._table(old, new)[1:3]] == [["!", "POST", "/a", "b=1", "-"], ["!", "c=2", "-"]]
+
+
+@pytest.mark.parametrize("path", sorted(ROOT.glob("tests/flows/record/*.yaml")), ids=lambda path: path.stem)
+def test_the_flows_of_the_real_server_job_are_recorded(path):
+    tasks = []
+    check.load_flow(path, check.ALLOWED, tasks, "_v2_" in path.stem)
+    assert tasks
+    with pytest.raises(check.NoVerdict, match="--record"):
+        check.load_flow(path, check.ALLOWED)
