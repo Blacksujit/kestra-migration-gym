@@ -43,3 +43,19 @@ The result is reported in every case.
 1. This spec, the runner and the grader are pushed before the first call.
 2. 54 calls, then the answers and one CI run.
 3. The result is added below. Later changes to this spec are dated amendments.
+
+## Result
+CI run 52501404122 on commit abe7493, all 14 jobs green, first attempt, no rerun. 54 answers, no failed call, all graded. No two repeats disagreed. Records are in `results/2026-12-29_run52501404122/agents-line-9/`, and `tests/test_agents.py` computes them again.
+
+| text | same | never starts | bare `namespace` or `state` |
+|---|---|---|---|
+| C, asked again | 20 of 27 | 7 | 5 |
+| D | 27 of 27 | 0 | 0 |
+
+**All three predictions held.** By the table above, line 9 is the cause of the bare names. The 5 answers with a bare name have the same form as in spec 12: one `when` on the trigger, no `dependsOn`.
+
+**Not predicted.** The other 2 wrong answers with C kept `trigger.outputs` in `dbt_test_after_run`. We had written that D does not address this. With D, all 3 answers for this flow use `execution.outputs`, which the new line 9 names. That is one flow with 3 answers per text, and 1 of 3 was already right with C, so this is an observation, not a result.
+
+**C varies from run to run.** The total was the same as in spec 12 (7 wrong of 27), but the flows were not: `create_pagerduty_alert_on_failure` failed there (2 of 3) and had no wrong answer here. By the rule "2 of 3", C fails on 1 flow there and 3 here. Counting answers was the better choice.
+
+With D, Haiku does as well on these flows as it did with the guide in spec 11 (27 of 27).

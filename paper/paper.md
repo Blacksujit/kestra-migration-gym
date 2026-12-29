@@ -218,7 +218,7 @@ This is not a finished product. A user's own flow has to be adapted by hand, so 
 
 We gave 33 flows to two models, Claude Sonnet 5.6 and Claude Haiku 5.5, with no text, with the vendor's migration guide, or with the vendor's skill for coding agents. The two texts disagree on how a Flow trigger reads the namespace and the outputs of the upstream flow. On the 9 flows that use one of these, named before the run, 54 of 54 answers with the skill were saved by 2.1.1 and never started, and 54 of 54 with the guide behaved like the original [C17].
 
-With only the two rows of the skill corrected, 47 of 54 answers behaved like the original. We had predicted that no flow would fail. That held for Sonnet and failed for Haiku, where 7 of 27 answers never started. Six of these use a name that another sentence of the skill still lists; we have not tested whether that sentence is the cause [C18].
+With only the two rows of the skill corrected, 47 of 54 answers behaved like the original. We had predicted that no flow would fail. That held for Sonnet and failed for Haiku, where 7 of 27 answers never started. Six of these use a name that another sentence of the skill still lists. We then tested that sentence, with a prediction written before the calls. Haiku answered again with it left as it was (7 of 27 never started) and with it corrected (0 of 27) [C18].
 
 The models had no tools, no server and no access to the documentation server that the skill tells an agent to use.
 

@@ -282,3 +282,14 @@ def test_the_report_of_spec_13_has_one_model_and_no_prediction_about_flows():
     rows = agents.report(graded, agents.LINE_9, agents.LINE_9_MODELS)
     assert "| flow | haiku C | haiku D |" in rows
     assert not any("rediction" in row or "sonnet" in row for row in rows)
+
+
+def test_the_committed_run_gives_the_result_of_spec_13():
+    run, root = REPO / "results/2026-12-29_run52501404122/agents-line-9", REPO / "corpus/agents-line-9"
+    index = json.loads((root / "index.json").read_text("utf-8"))
+    graded = agents.grade(index, json.loads((run / "results.json").read_text("utf-8")))
+    assert graded == json.loads((run / "graded.json").read_text("utf-8"))
+    rows = agents.report(graded, agents.LINE_9, agents.LINE_9_MODELS) + agents.line_9_rows(graded, agents.load(root / "answers.jsonl"))
+    assert "\n".join(rows) + "\n" == (run / "report.md").read_text("utf-8")
+    wrong = [e["condition"] for e in graded if e["verdict"] != "same"]
+    assert len(graded) == 54 and wrong == ["C"] * 7
