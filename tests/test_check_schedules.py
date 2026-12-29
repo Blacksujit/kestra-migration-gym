@@ -344,9 +344,9 @@ def test_the_recorded_original_that_never_starts():
         check.check_schedule_reference(json.loads((RUN / "never" / "v1.json").read_text(encoding="utf-8")))
 
 
-def test_the_schedule_example_in_the_readme_is_the_recorded_output():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    example = next(block for block in readme.split("```") if "dates before conditions" in block)
+def test_the_schedule_example_in_the_guide_is_the_recorded_output():
+    guide = (ROOT / "docs" / "guide.md").read_text(encoding="utf-8")
+    example = next(block for block in guide.split("```") if "dates before conditions" in block)
     shown = [line for line in example.strip().splitlines() if line not in ("", "...")]
     same, lines = check.schedule_verdict(*recorded("extra-days"))
     assert not same and shown.pop() == "verdict: different"
