@@ -1,4 +1,4 @@
-"""Draw assets/hero-*.svg and assets/social-preview.svg from a committed run, so they cannot differ from it.
+"""Draw the images in assets/. The hero and the social preview come from a committed run, so they cannot differ from it.
 
     PYTHONPATH=src python scripts/images.py
 
@@ -65,6 +65,28 @@ def panels(old, new, colors):
             text(400, 346, 30, colors["text"], f"verdict: {verdict}", MONO, ' text-anchor="middle"')]
 
 
+def box(x, y, width, height, lines, colors):
+    """A box with centred lines of (size, colour, text, font)."""
+    rows = [f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="12" fill="{colors["card"]}" stroke="{colors["line"]}" stroke-width="2"/>']
+    for i, (size, fill, content, font) in enumerate(lines):
+        rows.append(text(x + width // 2, y + 40 + 34 * i, size, colors[fill], content, font, ' text-anchor="middle"'))
+    return rows
+
+
+def how(colors):
+    def arrow(x, y, to_x, to_y):
+        return (f'<path d="M{x} {y}C{x + 30} {y} {to_x - 40} {to_y} {to_x - 8} {to_y}M{to_x - 18} {to_y - 8}l12 8l-12 8" '
+                f'fill="none" stroke="{colors["muted"]}" stroke-width="3" stroke-linejoin="round"/>')
+    return [*box(1, 1, 232, 92, [(24, "text", "original.yaml", MONO), (22, "muted", "on Kestra 1.3.52", SANS)], colors),
+            *box(1, 119, 232, 92, [(24, "text", "migrated.yaml", MONO), (22, "muted", "on Kestra 2.1.1", SANS)], colors),
+            arrow(233, 47, 306, 90), arrow(233, 165, 306, 122),
+            *box(306, 43, 218, 126, [(26, "text", "compare", MONO), (22, "muted", "calls, order", SANS),
+                                     (22, "muted", "and end state", SANS)], colors),
+            arrow(524, 106, 597, 106),
+            *box(597, 43, 202, 126, [(26, "good", "same", MONO), (26, "bad", "different", MONO),
+                                     (26, "muted", "no verdict", MONO)], colors)]
+
+
 def svg(width, height, rows):
     return "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">',
                       *rows, "</svg>", ""])
@@ -80,6 +102,8 @@ def images():
               '<g transform="translate(200 204) scale(1.1)">', *panels(old, new, DARK), "</g>"]
     return {"hero-light.svg": svg(800, 362, panels(old, new, LIGHT)),
             "hero-dark.svg": svg(800, 362, panels(old, new, DARK)),
+            "how-light.svg": svg(800, 212, how(LIGHT)),
+            "how-dark.svg": svg(800, 212, how(DARK)),
             "social-preview.svg": svg(1280, 640, social)}
 
 

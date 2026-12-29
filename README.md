@@ -60,12 +60,10 @@ Flows with inputs, Flow triggers and schedules work too: see the [guide](docs/gu
 
 ## How it works
 
-```mermaid
-flowchart TB
-  A[original.yaml] -->|Kestra 1.3.52| R[calls, order<br/>and end state]
-  B[migrated.yaml] -->|Kestra 2.1.1| R
-  R --> V[same, different<br/>or no verdict]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/how-dark.svg">
+  <img src="assets/how-light.svg" width="800" alt="original.yaml runs on Kestra 1.3.52 and migrated.yaml on Kestra 2.1.1. Their calls, the order of the calls and the end state are compared, and the verdict is same, different or no verdict.">
+</picture>
 
 1. Each version gets a fresh server in Docker, which is removed at the end.
 2. Each flow runs twice. If the original does not do the same thing both times, there is no verdict.
