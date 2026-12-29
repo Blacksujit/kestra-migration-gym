@@ -198,3 +198,15 @@ def test_the_committed_run_gives_the_result_of_spec_11():
     assert main == ["never starts"] * 54
     failed = [e["case"] for e in graded if e["verdict"] == agents.FAILED]
     assert (failed.count("k3/schedule_date_range"), failed.count("k3/schedule_condition_timebetween")) == (6, 5)
+
+
+def test_the_committed_run_gives_the_result_of_spec_12():
+    run = REPO / "results/2026-12-29_run52492585651/agents-control"
+    index = json.loads((REPO / "corpus/agents-control/index.json").read_text("utf-8"))
+    graded = agents.grade(index, json.loads((run / "results.json").read_text("utf-8")))
+    assert graded == json.loads((run / "graded.json").read_text("utf-8"))
+    assert "\n".join(agents.report(graded, agents.CONTROL)) + "\n" == (run / "report.md").read_text("utf-8")
+    wrong = [(e["model"], e["case"].split("/")[1]) for e in graded if e["verdict"] != "same"]
+    assert len(graded) == 54 and {e["verdict"] for e in graded} == {"same", "never starts"}
+    assert len(wrong) == 7 and {model for model, _ in wrong} == {"claude-haiku-5-5"}
+    assert {case for _, case in wrong if wrong.count(("claude-haiku-5-5", case)) >= 2} == {"create_pagerduty_alert_on_failure"}

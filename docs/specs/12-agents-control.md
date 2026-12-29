@@ -39,3 +39,21 @@ The prediction holds only at 0. The result is reported in every case.
 1. This spec, the runner and the grader are pushed before the first call.
 2. 54 calls, then the answers and one CI run (`agents-control.yml`).
 3. The result is added below. Later changes to this spec are dated amendments.
+
+## Result
+CI run 52492585651 on commit c89de28, all 14 jobs green, first attempt, no rerun. 54 answers, no failed call, all graded. No two repeats disagreed. Records, verdicts and the table per flow are in `results/2026-12-29_run52492585651/agents-control/`, and `tests/test_agents.py` computes them again.
+
+| model | same | never starts | flows that fail | prediction (0) |
+|---|---|---|---|---|
+| Sonnet 5.6 | 27 of 27 | 0 | 0 of 9 | held |
+| Haiku 5.5 | 20 of 27 | 7 | 1 of 9 | **failed** |
+
+The flow that fails is `create_pagerduty_alert_on_failure` (2 of 3). Five more flows have one wrong answer of three, which the rule "2 of 3" does not count. So the count of flows makes Haiku look better than its answers are: a quarter of them never start.
+
+**Reading by the table above.** Both models are in the row "0 to 2 flows": the two rows are the cause, the length of the guide is not needed to explain the difference. With S, 0 of 54 answers were right, with C 47 of 54.
+
+**What the 7 wrong answers have in common.** Read after the result, not predicted and not tested:
+- 6 use the bare name `namespace`, 5 of them also a bare `state`. All 6 put the whole condition into one `when` on the trigger and have no `dependsOn`. That is the form that line 9 describes, and line 9 is the only place in C that offers these names. None of the 47 right answers uses a bare `namespace`. So line 9 is the likely cause. A run with line 9 corrected as well would test this. It has not been done.
+- 1 (`dbt_test_after_run`) keeps `trigger.outputs` from the original flow. C does not say that this name is gone.
+
+With the guide, Haiku was right in 27 of 27 on these flows. So for Haiku the two corrected rows close most of the gap to the guide, not all of it.

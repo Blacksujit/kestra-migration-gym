@@ -1,0 +1,6286 @@
+{
+ "alert_or_namespaces/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.system",
+      "flow": "k2-alert-or-namespaces-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "4X1l7MbIrqXcJqHIZJtc0S",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.product.probe.probe_upstream",
+     "phase": "positive",
+     "id": "3lWiX9dpdBUthvQqfsbAIk",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "40ENoFnNGZeszuHP1sUGCk",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "3lWiX9dpdBUthvQqfsbAIk"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send",
+     "body": "executionId=3lWiX9dpdBUthvQqfsbAIk",
+     "execution": "40ENoFnNGZeszuHP1sUGCk",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send executionId=<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.system",
+      "flow": "k2-alert-or-namespaces-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "l35jlVZWMvxcioA8u9Pi6",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.product.probe.probe_upstream",
+     "phase": "positive",
+     "id": "1s4JZqVd2Q762qOioIX32c",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "2RRBXja4O1xyQnLZQs8BEC",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "1s4JZqVd2Q762qOioIX32c"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send",
+     "body": "executionId=1s4JZqVd2Q762qOioIX32c",
+     "execution": "2RRBXja4O1xyQnLZQs8BEC",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send executionId=<upstream>"
+   ]
+  }
+ ],
+ "create_pagerduty_alert_on_failure/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-create-pagerduty-alert-on-failure-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "4P5i8Y2sPWl46E3O8GOjHK",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "4sQ24IlPqMYZRr9Gl9ues9",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5JcCzj6cbRW7jC0qlIg8Gh",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "4sQ24IlPqMYZRr9Gl9ues9"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "create_pagerduty_alert",
+     "body": "payloadSummary=Kestra Workflow Failure: 4sQ24IlPqMYZRr9Gl9ues9 has failed on 2026-12-29T09:37:56.734589Z\nexecutionId=4sQ24IlPqMYZRr9Gl9ues9",
+     "execution": "5JcCzj6cbRW7jC0qlIg8Gh",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "create_pagerduty_alert payloadSummary=Kestra Workflow Failure: <upstream> has failed on <time>Z\nexecutionId=<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-create-pagerduty-alert-on-failure-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "2qp0sK2BT8fxE5bBdvz9eZ",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "6XfWVMKqoE2x2mJx5SZ4PR",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "2E0CDTxPpIVIeSo6MrWefL",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "6XfWVMKqoE2x2mJx5SZ4PR"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "create_pagerduty_alert",
+     "body": "payloadSummary=Kestra Workflow Failure: 6XfWVMKqoE2x2mJx5SZ4PR has failed on 2026-12-29T09:38:23.828103Z\nexecutionId=6XfWVMKqoE2x2mJx5SZ4PR",
+     "execution": "2E0CDTxPpIVIeSo6MrWefL",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "create_pagerduty_alert payloadSummary=Kestra Workflow Failure: <upstream> has failed on <time>Z\nexecutionId=<upstream>"
+   ]
+  }
+ ],
+ "dbt_test_after_run/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "stock_pipeline",
+      "flow": "k2-dbt-test-after-run-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "negative",
+     "id": "36uUmwes76e6agFxzjrqdO",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "positive",
+     "id": "4tiykRrcOrkfx8cx1KvfOu",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "Vcr678Yp32nT0IXtnrYwe",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "4tiykRrcOrkfx8cx1KvfOu"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "run_dbt_tests",
+     "body": "dbt test",
+     "execution": "Vcr678Yp32nT0IXtnrYwe",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "run_dbt_tests dbt test"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "stock_pipeline",
+      "flow": "k2-dbt-test-after-run-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "negative",
+     "id": "3FFajBhen1fE2EjpCMg0Dp",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "positive",
+     "id": "3b8aPx05jX7ER7SGlbHm1s",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "16Dbw4KQ4X86JVZQl1CRo",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "3b8aPx05jX7ER7SGlbHm1s"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "run_dbt_tests",
+     "body": "dbt test",
+     "execution": "16Dbw4KQ4X86JVZQl1CRo",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "run_dbt_tests dbt test"
+   ]
+  }
+ ],
+ "discord_alert/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-discord-alert-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "1cj1knC4Wi6KV8stueOID3",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "positive",
+     "id": "4aOWHOSHY2eUulbJN2QOU",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "6mAleOKFWMnCKfD98GW52x",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "4aOWHOSHY2eUulbJN2QOU"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_discord_message",
+     "body": "executionId=4aOWHOSHY2eUulbJN2QOU",
+     "execution": "6mAleOKFWMnCKfD98GW52x",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_discord_message executionId=<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-discord-alert-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "6URwOrTTla4v6lPzG95qQ5",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "positive",
+     "id": "1hutiVwujmhC9SnurAYOok",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "2ntqlsedBZjTdCgp5nHkWc",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "1hutiVwujmhC9SnurAYOok"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_discord_message",
+     "body": "executionId=1hutiVwujmhC9SnurAYOok",
+     "execution": "2ntqlsedBZjTdCgp5nHkWc",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_discord_message executionId=<upstream>"
+   ]
+  }
+ ],
+ "failure_alert_sentry/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-sentry-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "UWFbr57zV2I35XkxUz8CL",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "2zqECrzEJotdqmPn8yMG2T",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "7XLBTFsu7bsubJkFPJlmx8",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "2zqECrzEJotdqmPn8yMG2T"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_alert",
+     "body": "executionId=2zqECrzEJotdqmPn8yMG2T\ntransaction=/execution/id/2zqECrzEJotdqmPn8yMG2T",
+     "execution": "7XLBTFsu7bsubJkFPJlmx8",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_alert executionId=<upstream>\ntransaction=/execution/id/<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-sentry-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "fl4Tv5zAFrZRIZ9WVJm0l",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "kf9LvmMSQYE1YrkHLm7q0",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5lIPjGZEieOkHMVR1IExJH",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "kf9LvmMSQYE1YrkHLm7q0"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_alert",
+     "body": "executionId=kf9LvmMSQYE1YrkHLm7q0\ntransaction=/execution/id/kf9LvmMSQYE1YrkHLm7q0",
+     "execution": "5lIPjGZEieOkHMVR1IExJH",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_alert executionId=<upstream>\ntransaction=/execution/id/<upstream>"
+   ]
+  }
+ ],
+ "failure_alert_tutorial/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-tutorial-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "1PG8M2Pb5JKOnlBZMsHENO",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.team.probe.probe_upstream",
+     "phase": "positive",
+     "id": "445AxvEPZ3vYgUc5Ns5HDq",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5rNs6jp5N5dSydRMFaifAo",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "445AxvEPZ3vYgUc5Ns5HDq"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send",
+     "body": "executionId=445AxvEPZ3vYgUc5Ns5HDq",
+     "execution": "5rNs6jp5N5dSydRMFaifAo",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send executionId=<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-tutorial-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "QyA6qsAXwNFsI3YSVCpY7",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.team.probe.probe_upstream",
+     "phase": "positive",
+     "id": "1Vqlqvo2OAJT84k0PseHea",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "2Z3RINJ3GxZWkr4cPe5NG",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "1Vqlqvo2OAJT84k0PseHea"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send",
+     "body": "executionId=1Vqlqvo2OAJT84k0PseHea",
+     "execution": "2Z3RINJ3GxZWkr4cPe5NG",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send executionId=<upstream>"
+   ]
+  }
+ ],
+ "flow_condition_executionnamespace/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-executionnamespace-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "3aaAm3Fw102WR1RNjcntPW",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.engineering.probe.probe_upstream",
+     "phase": "positive",
+     "id": "1M80zwvM0delJaxc3U4Xck",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "4olSa9oznOJyX5jqHJOJhY",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "1M80zwvM0delJaxc3U4Xck"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_slack_message",
+     "body": "The workflow execution 1M80zwvM0delJaxc3U4Xck failed for the flow probe_upstream in the namespace company.engineering.probe",
+     "execution": "4olSa9oznOJyX5jqHJOJhY",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_slack_message The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.engineering.probe"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-executionnamespace-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "6R3TbR3dEnebM9FDByt3wu",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.engineering.probe.probe_upstream",
+     "phase": "positive",
+     "id": "4AyL5VD52L9W0DiT4rJhuz",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "3ESTnznOyV72W3OYTgUdzi",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "4AyL5VD52L9W0DiT4rJhuz"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_slack_message",
+     "body": "The workflow execution 4AyL5VD52L9W0DiT4rJhuz failed for the flow probe_upstream in the namespace company.engineering.probe",
+     "execution": "3ESTnznOyV72W3OYTgUdzi",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_slack_message The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.engineering.probe"
+   ]
+  }
+ ],
+ "flow_condition_not/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "5w4rIruxiNFMv9TcCErqRa",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "5RJOBD6gBE2FD475I0FVw8",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "2TT4qt9t0njetLMsvB9PEP",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "5RJOBD6gBE2FD475I0FVw8"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "2TT4qt9t0njetLMsvB9PEP",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "7S2Ygj5awOvgPsAdi25EJT",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "2WMvV0gLtiRJbenDreZIx1",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "7DIE6UUwfuLballixwT2Qi",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "2WMvV0gLtiRJbenDreZIx1"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "7DIE6UUwfuLballixwT2Qi",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  }
+ ],
+ "flow_preconditions_where/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-preconditions-where-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "io.kestra.other.probe_upstream",
+     "phase": "negative",
+     "id": "7dnP0hIEMQ3XGaQASo7LtG",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "io.kestra.tests.probe.probe_upstream",
+     "phase": "positive",
+     "id": "48Pf7aLDPXHbqpXkGnOPV0",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5tTmbaQDYSQrhawaBytVTi",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "48Pf7aLDPXHbqpXkGnOPV0"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Triggered by matching namespace and label filter!",
+     "execution": "5tTmbaQDYSQrhawaBytVTi",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Triggered by matching namespace and label filter!"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-preconditions-where-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "io.kestra.other.probe_upstream",
+     "phase": "negative",
+     "id": "2fFF0D0nv9t4VLDkCM3e7V",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "io.kestra.tests.probe.probe_upstream",
+     "phase": "positive",
+     "id": "69JUrOitN7qGfbcdezI57s",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "687Twb4dRKAC8noLhlfRhO",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "69JUrOitN7qGfbcdezI57s"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Triggered by matching namespace and label filter!",
+     "execution": "687Twb4dRKAC8noLhlfRhO",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Triggered by matching namespace and label filter!"
+   ]
+  }
+ ],
+ "alert_or_namespaces/v2_observed_a01": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.system",
+      "flow": "k2-alert-or-namespaces-v2-observed-a01-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "59vjOWdLjIMlyJV5DxwDI2",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.product.probe.probe_upstream",
+     "phase": "positive",
+     "id": "68hGwdfQapjkUYAYaSGLUu",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "fwPBWYkTCVwT1GuMzOwfK",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "68hGwdfQapjkUYAYaSGLUu"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send",
+     "body": "executionId=68hGwdfQapjkUYAYaSGLUu",
+     "execution": "fwPBWYkTCVwT1GuMzOwfK",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send executionId=<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.system",
+      "flow": "k2-alert-or-namespaces-v2-observed-a01-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "TLB7wUzBtDxoPUij5rsuZ",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.product.probe.probe_upstream",
+     "phase": "positive",
+     "id": "1rledhFYfoShqhgHiVEq0g",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "EqtiH8GkH5aLcgPCIIFeS",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "1rledhFYfoShqhgHiVEq0g"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send",
+     "body": "executionId=1rledhFYfoShqhgHiVEq0g",
+     "execution": "EqtiH8GkH5aLcgPCIIFeS",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send executionId=<upstream>"
+   ]
+  }
+ ],
+ "alert_or_namespaces/v2_observed_a02": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.system",
+      "flow": "k2-alert-or-namespaces-v2-observed-a02-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "61SE7Ufj98sYSp3XD8PNUU",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.product.probe.probe_upstream",
+     "phase": "positive",
+     "id": "6Pw5XSwh3Hii4lbeKFEMIa",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.system",
+      "flow": "k2-alert-or-namespaces-v2-observed-a02-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "12OuvloI3rDvLwAu5IuR13",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.product.probe.probe_upstream",
+     "phase": "positive",
+     "id": "2xcTDkRd6wnq17uNacxkta",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  }
+ ],
+ "create_pagerduty_alert_on_failure/v2_observed_a01": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-create-pagerduty-alert-on-failure-v2-observed-a01-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "48p58DAnEVunG8xov4uLPt",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "7OYFqR51ZRq7bHg0Sw5ZbR",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5UgVFxS05wHlYNECahg8oD",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "7OYFqR51ZRq7bHg0Sw5ZbR"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "create_pagerduty_alert",
+     "body": "payloadSummary=Kestra Workflow Failure: 7OYFqR51ZRq7bHg0Sw5ZbR has failed on 2026-12-29T09:38:21.804778Z\nexecutionId=7OYFqR51ZRq7bHg0Sw5ZbR",
+     "execution": "5UgVFxS05wHlYNECahg8oD",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "create_pagerduty_alert payloadSummary=Kestra Workflow Failure: <upstream> has failed on <time>Z\nexecutionId=<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-create-pagerduty-alert-on-failure-v2-observed-a01-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "6LZiYZIvLUSge3ySNdQhPq",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "2Ti669JuBpC3o3iIBciI3u",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5DRRYFzimMPKEUVeW3Zj4T",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "2Ti669JuBpC3o3iIBciI3u"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "create_pagerduty_alert",
+     "body": "payloadSummary=Kestra Workflow Failure: 2Ti669JuBpC3o3iIBciI3u has failed on 2026-12-29T09:38:49.087750Z\nexecutionId=2Ti669JuBpC3o3iIBciI3u",
+     "execution": "5DRRYFzimMPKEUVeW3Zj4T",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "create_pagerduty_alert payloadSummary=Kestra Workflow Failure: <upstream> has failed on <time>Z\nexecutionId=<upstream>"
+   ]
+  }
+ ],
+ "create_pagerduty_alert_on_failure/v2_observed_a02": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-create-pagerduty-alert-on-failure-v2-observed-a02-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "47QASDzUZGROBkimiuZBYV",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "2bEsxwGT03cAa2tTMUHMEz",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-create-pagerduty-alert-on-failure-v2-observed-a02-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "2XHHhC5otcuZpYwmJExf7V",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "78PrZUc3VOAQehvBjLeHPU",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  }
+ ],
+ "dbt_test_after_run/v2_observed_a01": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "stock_pipeline",
+      "flow": "k2-dbt-test-after-run-v2-observed-a01-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "negative",
+     "id": "892gQO42RqwMLHBacbDc1",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "positive",
+     "id": "7Xsb6soPRV7NUMMbvkunmK",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "3WgE9SqzXTe2I8tqg3vi10",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "7Xsb6soPRV7NUMMbvkunmK"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "run_dbt_tests",
+     "body": "dbt test",
+     "execution": "3WgE9SqzXTe2I8tqg3vi10",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "run_dbt_tests dbt test"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "stock_pipeline",
+      "flow": "k2-dbt-test-after-run-v2-observed-a01-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "negative",
+     "id": "3DTfbzbIGGDZvqSYT7vXXX",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "positive",
+     "id": "3JTrnXX5u9JdyJaQqTOXj1",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5jlMmsHmZioth6oxQRTjhB",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "3JTrnXX5u9JdyJaQqTOXj1"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "run_dbt_tests",
+     "body": "dbt test",
+     "execution": "5jlMmsHmZioth6oxQRTjhB",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "run_dbt_tests dbt test"
+   ]
+  }
+ ],
+ "dbt_test_after_run/v2_observed_a02": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "stock_pipeline",
+      "flow": "k2-dbt-test-after-run-v2-observed-a02-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "negative",
+     "id": "Y90vNS0mUw4IRY82Xlol7",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "positive",
+     "id": "1WqXrPe2SZmnoXguBWIuQi",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "3OvwOW74vDL5YYQIjAdXZ6",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "1WqXrPe2SZmnoXguBWIuQi"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "run_dbt_tests",
+     "body": "dbt test",
+     "execution": "3OvwOW74vDL5YYQIjAdXZ6",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "run_dbt_tests dbt test"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "stock_pipeline",
+      "flow": "k2-dbt-test-after-run-v2-observed-a02-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "negative",
+     "id": "7QjpOEfYTYYBSsI6mg2jne",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "positive",
+     "id": "3YrVq7UC2MONhE6n0Gpu3H",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "7U8Gqfk2c72gOPJ8owX4xq",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "3YrVq7UC2MONhE6n0Gpu3H"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "run_dbt_tests",
+     "body": "dbt test",
+     "execution": "7U8Gqfk2c72gOPJ8owX4xq",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "run_dbt_tests dbt test"
+   ]
+  }
+ ],
+ "dbt_test_after_run/v2_observed_a03": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "stock_pipeline",
+      "flow": "k2-dbt-test-after-run-v2-observed-a03-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "negative",
+     "id": "5ecCvJeyRyLulA06BOtVYq",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "positive",
+     "id": "7bduQLWqIuLuv5TZML6qhy",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "stock_pipeline",
+      "flow": "k2-dbt-test-after-run-v2-observed-a03-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "negative",
+     "id": "3p5cqYOpORHrEII6WfDlLy",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "stock_pipeline.02_dbt_run",
+     "phase": "positive",
+     "id": "CInGUctC8ACgWCfWsGXm0",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  }
+ ],
+ "discord_alert/v2_observed_a01": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-discord-alert-v2-observed-a01-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "3gnAjQa9Cb6Ubn3SGCjAFM",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "positive",
+     "id": "3GpOITkcF05ShCGEe9Mgdu",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "41uifpnRYoRQXtMIKYMnXi",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "3GpOITkcF05ShCGEe9Mgdu"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_discord_message",
+     "body": "executionId=3GpOITkcF05ShCGEe9Mgdu",
+     "execution": "41uifpnRYoRQXtMIKYMnXi",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_discord_message executionId=<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-discord-alert-v2-observed-a01-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "7MmdQlVG2ONdqJpXLWqsgV",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "positive",
+     "id": "4bXBKcI49zP4ONjWD6TZIe",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5qA8Lbj6LkHKbdIkK44Mws",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "4bXBKcI49zP4ONjWD6TZIe"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_discord_message",
+     "body": "executionId=4bXBKcI49zP4ONjWD6TZIe",
+     "execution": "5qA8Lbj6LkHKbdIkK44Mws",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_discord_message executionId=<upstream>"
+   ]
+  }
+ ],
+ "discord_alert/v2_observed_a02": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-discord-alert-v2-observed-a02-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "2r40StQsC8iHsl4GnOMirC",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "positive",
+     "id": "4KqtKWuDvo3hr2uOZvQoRc",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-discord-alert-v2-observed-a02-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "1NJsKip8F9fF2NFtOKUlTk",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "positive",
+     "id": "5NVsFuUoW9kh15KxL2jmtF",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  }
+ ],
+ "failure_alert_sentry/v2_observed_a01": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-sentry-v2-observed-a01-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "53i6AUL3IjaKazTetsjqtK",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "4YTpQDS2MengH23y4otp4t",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "AopSI5hy9vub5GmOk1krO",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "4YTpQDS2MengH23y4otp4t"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_alert",
+     "body": "executionId=4YTpQDS2MengH23y4otp4t\ntransaction=/execution/id/4YTpQDS2MengH23y4otp4t",
+     "execution": "AopSI5hy9vub5GmOk1krO",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_alert executionId=<upstream>\ntransaction=/execution/id/<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-sentry-v2-observed-a01-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "5hVNkwwSr60caLP0hb1lVX",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "3p9pCRas0iXl9hD34DEJq5",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "34LUdIcF2HiPG1MMpoKheo",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "3p9pCRas0iXl9hD34DEJq5"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_alert",
+     "body": "executionId=3p9pCRas0iXl9hD34DEJq5\ntransaction=/execution/id/3p9pCRas0iXl9hD34DEJq5",
+     "execution": "34LUdIcF2HiPG1MMpoKheo",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_alert executionId=<upstream>\ntransaction=/execution/id/<upstream>"
+   ]
+  }
+ ],
+ "failure_alert_sentry/v2_observed_a02": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-sentry-v2-observed-a02-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "3xCWlFwqfL9YA9XV3swEcH",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "6b89zWh3rtnBWATTmkMjdL",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-sentry-v2-observed-a02-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "other.probe.probe_upstream",
+     "phase": "negative",
+     "id": "XXITpihKBkTJ3X1WVrObL",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.probe.probe_upstream",
+     "phase": "positive",
+     "id": "13BTn3bRddk6jEcftP9aFr",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  }
+ ],
+ "failure_alert_tutorial/v2_observed_a01": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-tutorial-v2-observed-a01-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "ZJRnpAe9NAhjSW5JCCbnT",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.team.probe.probe_upstream",
+     "phase": "positive",
+     "id": "1nKf46Ou1ut6puITLMeuFz",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "57oGyRfK0rBhbeKnRXdBW6",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "1nKf46Ou1ut6puITLMeuFz"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send",
+     "body": "executionId=1nKf46Ou1ut6puITLMeuFz",
+     "execution": "57oGyRfK0rBhbeKnRXdBW6",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send executionId=<upstream>"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "system",
+      "flow": "k2-failure-alert-tutorial-v2-observed-a01-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "5puiHbE4ZhZthuYs5NDaee",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.team.probe.probe_upstream",
+     "phase": "positive",
+     "id": "451Nl798dwG53GCO90kydI",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "218m0watWqWLitW2xw5dj3",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "451Nl798dwG53GCO90kydI"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send",
+     "body": "executionId=451Nl798dwG53GCO90kydI",
+     "execution": "218m0watWqWLitW2xw5dj3",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send executionId=<upstream>"
+   ]
+  }
+ ],
+ "flow_condition_executionnamespace/v2_observed_a01": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-executionnamespace-v2-observed-a01-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "7frXzXexoFqcWThefx4YJW",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.engineering.probe.probe_upstream",
+     "phase": "positive",
+     "id": "31E8Mz281GkwCpj5QSBp0A",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "78R1jNe4flIFBdTwHVqOXi",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "31E8Mz281GkwCpj5QSBp0A"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_slack_message",
+     "body": "The workflow execution 31E8Mz281GkwCpj5QSBp0A failed for the flow probe_upstream in the namespace company.engineering.probe",
+     "execution": "78R1jNe4flIFBdTwHVqOXi",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_slack_message The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.engineering.probe"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-executionnamespace-v2-observed-a01-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.marketing.probe_upstream",
+     "phase": "negative",
+     "id": "5ALJs0xnlUshQMNcGoiOe5",
+     "state": "FAILED"
+    },
+    {
+     "flow": "company.engineering.probe.probe_upstream",
+     "phase": "positive",
+     "id": "5VH4cm4jGg3QkQTcSKNMqQ",
+     "state": "FAILED"
+    }
+   ],
+   "executions": [
+    {
+     "id": "qbLRIY8AKvg80nv63KNoQ",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "5VH4cm4jGg3QkQTcSKNMqQ"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "send_slack_message",
+     "body": "The workflow execution 5VH4cm4jGg3QkQTcSKNMqQ failed for the flow probe_upstream in the namespace company.engineering.probe",
+     "execution": "qbLRIY8AKvg80nv63KNoQ",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "send_slack_message The workflow execution <upstream> failed for the flow probe_upstream in the namespace company.engineering.probe"
+   ]
+  }
+ ],
+ "flow_condition_not/v2_observed_a01": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a01-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "MHEf2H14aNX2fdkPIqT19",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "7G8s6KH4dqAmL78LQHts9V",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "7hpL7Z5Itzon3CIcwCVDJb",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "7G8s6KH4dqAmL78LQHts9V"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "7hpL7Z5Itzon3CIcwCVDJb",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a01-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "2VlQGEoFYbecoehxX9ImjG",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "47aVuVKdRasfRD90CMnCuO",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "4AA1Ea2S6DqjKEQhyiOX9e",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "47aVuVKdRasfRD90CMnCuO"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "4AA1Ea2S6DqjKEQhyiOX9e",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  }
+ ],
+ "flow_condition_not/v2_observed_a02": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a02-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "7YDPvG3cieUk54Tk9Hn1Fa",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "SmIWyitD4AHKD60f0Jtnr",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "ZZBQYVhzB5nBtCzM5nufo",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "SmIWyitD4AHKD60f0Jtnr"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "ZZBQYVhzB5nBtCzM5nufo",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a02-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "xTMnz9l5lM2lIYHu2VKP1",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "6RM48t2TI9Hb8bt6KKSqHH",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5tWc7oMqz8MH4QvMf0OIVl",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "6RM48t2TI9Hb8bt6KKSqHH"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "5tWc7oMqz8MH4QvMf0OIVl",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  }
+ ],
+ "flow_condition_not/v2_observed_a03": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a03-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "4AIn6yqTaenixMd3XawQ8O",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "3IUrCOBVvHEtwHNlsYBwZ3",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a03-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "1cysntCEvW1xcqDc7DYKyz",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "1jH68jLUrqDfqwFj5cDUGd",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [],
+   "raw_effects": [],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "NOT_TRIGGERED",
+   "effects": []
+  }
+ ],
+ "flow_condition_not/v2_observed_a04": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a04-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "3LvlUMFazREUeolIoPZIpP",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "4NDwim277y8heJVhEOBtVK",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5yQmmtkOL0H4dIw0c922Ot",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "4NDwim277y8heJVhEOBtVK"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "5yQmmtkOL0H4dIw0c922Ot",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a04-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "6Jh0N9GeCkOsB2fHZMSZfV",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "69hEtv6z64ltDcXfIz4Q9i",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "ZemwlJhFlrbRV1hpgUscW",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "69hEtv6z64ltDcXfIz4Q9i"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "ZemwlJhFlrbRV1hpgUscW",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  }
+ ],
+ "flow_condition_not/v2_observed_a05": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a05-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "uEFpXI42N0UvJAfbbtcnY",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "3Sii1tTNVRgeFeQjyrEOgF",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5AGCLRiVZTmaUfvJBWmIZ4",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "3Sii1tTNVRgeFeQjyrEOgF"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "5AGCLRiVZTmaUfvJBWmIZ4",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-condition-not-v2-observed-a05-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "company.analytics.probe.probe_upstream",
+     "phase": "negative",
+     "id": "7LfuZfcrtSPjQ6WFaPv451",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "company.team.probe_upstream",
+     "phase": "positive",
+     "id": "1Ty3bFecQ9v08GYBiMuZcR",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "1xGx2AnWNpRet4NnvfpzLF",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "1Ty3bFecQ9v08GYBiMuZcR"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Demo for Not condition",
+     "execution": "1xGx2AnWNpRet4NnvfpzLF",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Demo for Not condition"
+   ]
+  }
+ ],
+ "flow_preconditions_where/v2_observed_a01": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-preconditions-where-v2-observed-a01-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "io.kestra.other.probe_upstream",
+     "phase": "negative",
+     "id": "6zaEyJydcvQGSiaoiTjsC2",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "io.kestra.tests.probe.probe_upstream",
+     "phase": "positive",
+     "id": "6YK7d8NUSuHkzRcEY877Yn",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "7NtDsL2G0r1M7mgwFAzi5p",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "6YK7d8NUSuHkzRcEY877Yn"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Triggered by matching namespace and label filter!",
+     "execution": "7NtDsL2G0r1M7mgwFAzi5p",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Triggered by matching namespace and label filter!"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-preconditions-where-v2-observed-a01-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "io.kestra.other.probe_upstream",
+     "phase": "negative",
+     "id": "6GzOjbCviFBmVRS5osXgvG",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "io.kestra.tests.probe.probe_upstream",
+     "phase": "positive",
+     "id": "1qnn5TBKtb8KLQxYi0lOd8",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "3SoXBVfgIm5hK8eDjOzneS",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "1qnn5TBKtb8KLQxYi0lOd8"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Triggered by matching namespace and label filter!",
+     "execution": "3SoXBVfgIm5hK8eDjOzneS",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Triggered by matching namespace and label filter!"
+   ]
+  }
+ ],
+ "flow_preconditions_where/v2_observed_a02": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-preconditions-where-v2-observed-a02-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "io.kestra.other.probe_upstream",
+     "phase": "negative",
+     "id": "RTsYy5tQ1T9hO1JCs5lS",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "io.kestra.tests.probe.probe_upstream",
+     "phase": "positive",
+     "id": "74b6Dfj9fOOtf9UiECHsst",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "6mUiiTTW8WvrMBznqT47Cx",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "74b6Dfj9fOOtf9UiECHsst"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Triggered by matching namespace and label filter!",
+     "execution": "6mUiiTTW8WvrMBznqT47Cx",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Triggered by matching namespace and label filter!"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-preconditions-where-v2-observed-a02-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "io.kestra.other.probe_upstream",
+     "phase": "negative",
+     "id": "5obaoUbz9zrax5E736rAyV",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "io.kestra.tests.probe.probe_upstream",
+     "phase": "positive",
+     "id": "3NwcYlhyF3bSXYZ63tbO0b",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5MDD5jXNHMe99ScJLVEC15",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "3NwcYlhyF3bSXYZ63tbO0b"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Triggered by matching namespace and label filter!",
+     "execution": "5MDD5jXNHMe99ScJLVEC15",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Triggered by matching namespace and label filter!"
+   ]
+  }
+ ],
+ "flow_preconditions_where/v2_observed_a03": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-preconditions-where-v2-observed-a03-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "io.kestra.other.probe_upstream",
+     "phase": "negative",
+     "id": "65Fu4da5XsC1o9mJmnryMN",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "io.kestra.tests.probe.probe_upstream",
+     "phase": "positive",
+     "id": "17x4tx0SrnrGq2PCNH3a7X",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "5GNHhfpuzYeSF47vKwCwrk",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "17x4tx0SrnrGq2PCNH3a7X"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Triggered by matching namespace and label filter!",
+     "execution": "5GNHhfpuzYeSF47vKwCwrk",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Triggered by matching namespace and label filter!"
+   ]
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k2-flow-preconditions-where-v2-observed-a03-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "register_wait_s": 10,
+   "upstreams": [
+    {
+     "flow": "io.kestra.other.probe_upstream",
+     "phase": "negative",
+     "id": "1hEctVXLBf5wbiBQOE4bW1",
+     "state": "SUCCESS"
+    },
+    {
+     "flow": "io.kestra.tests.probe.probe_upstream",
+     "phase": "positive",
+     "id": "6hZyXTYOj5dXboIcF58Dmj",
+     "state": "SUCCESS"
+    }
+   ],
+   "executions": [
+    {
+     "id": "gMdiK102fkybo6EQMwohB",
+     "state": "SUCCESS",
+     "phase": "positive",
+     "upstream": "6hZyXTYOj5dXboIcF58Dmj"
+    }
+   ],
+   "raw_effects": [
+    {
+     "m": "hello",
+     "body": "Triggered by matching namespace and label filter!",
+     "execution": "gMdiK102fkybo6EQMwohB",
+     "phase": "positive"
+    }
+   ],
+   "negative": {
+    "outcome": "NOT_TRIGGERED",
+    "effects": []
+   },
+   "outcome": "SUCCESS",
+   "effects": [
+    "hello Triggered by matching namespace and label filter!"
+   ]
+  }
+ ],
+ "control_daily/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-daily-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-01 11:00 every tick",
+    "2025-12-02 11:00 every tick",
+    "2025-12-03 11:00 every tick",
+    "2025-12-04 11:00 every tick",
+    "2025-12-05 11:00 every tick",
+    "2025-12-06 11:00 every tick",
+    "2025-12-07 11:00 every tick",
+    "2025-12-08 11:00 every tick",
+    "2025-12-09 11:00 every tick",
+    "2025-12-10 11:00 every tick",
+    "2025-12-11 11:00 every tick",
+    "2025-12-12 11:00 every tick",
+    "2025-12-13 11:00 every tick",
+    "2025-12-14 11:00 every tick",
+    "2025-12-15 11:00 every tick",
+    "2025-12-16 11:00 every tick",
+    "2025-12-17 11:00 every tick",
+    "2025-12-18 11:00 every tick",
+    "2025-12-19 11:00 every tick",
+    "2025-12-20 11:00 every tick",
+    "2025-12-21 11:00 every tick",
+    "2025-12-22 11:00 every tick",
+    "2025-12-23 11:00 every tick",
+    "2025-12-24 11:00 every tick",
+    "2025-12-25 11:00 every tick",
+    "2025-12-26 11:00 every tick",
+    "2025-12-27 11:00 every tick",
+    "2025-12-28 11:00 every tick",
+    "2025-12-29 11:00 every tick",
+    "2025-12-30 11:00 every tick",
+    "2025-12-31 11:00 every tick",
+    "2026-01-01 11:00 every tick",
+    "2026-01-02 11:00 every tick",
+    "2026-01-03 11:00 every tick",
+    "2026-01-04 11:00 every tick",
+    "2026-01-05 11:00 every tick",
+    "2026-01-06 11:00 every tick",
+    "2026-01-07 11:00 every tick",
+    "2026-01-08 11:00 every tick",
+    "2026-01-09 11:00 every tick",
+    "2026-01-10 11:00 every tick",
+    "2026-01-11 11:00 every tick",
+    "2026-01-12 11:00 every tick",
+    "2026-01-13 11:00 every tick",
+    "2026-01-14 11:00 every tick",
+    "2026-01-15 11:00 every tick",
+    "2026-01-16 11:00 every tick",
+    "2026-01-17 11:00 every tick",
+    "2026-01-18 11:00 every tick",
+    "2026-01-19 11:00 every tick",
+    "2026-01-20 11:00 every tick",
+    "2026-01-21 11:00 every tick",
+    "2026-01-22 11:00 every tick",
+    "2026-01-23 11:00 every tick",
+    "2026-01-24 11:00 every tick",
+    "2026-01-25 11:00 every tick",
+    "2026-01-26 11:00 every tick",
+    "2026-01-27 11:00 every tick",
+    "2026-01-28 11:00 every tick",
+    "2026-01-29 11:00 every tick",
+    "2026-01-30 11:00 every tick",
+    "2026-01-31 11:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-01 11:00",
+    "2025-12-02 11:00",
+    "2025-12-03 11:00",
+    "2025-12-04 11:00",
+    "2025-12-05 11:00",
+    "2025-12-06 11:00",
+    "2025-12-07 11:00",
+    "2025-12-08 11:00",
+    "2025-12-09 11:00",
+    "2025-12-10 11:00",
+    "2025-12-11 11:00",
+    "2025-12-12 11:00",
+    "2025-12-13 11:00",
+    "2025-12-14 11:00",
+    "2025-12-15 11:00",
+    "2025-12-16 11:00",
+    "2025-12-17 11:00",
+    "2025-12-18 11:00",
+    "2025-12-19 11:00",
+    "2025-12-20 11:00",
+    "2025-12-21 11:00",
+    "2025-12-22 11:00",
+    "2025-12-23 11:00",
+    "2025-12-24 11:00",
+    "2025-12-25 11:00",
+    "2025-12-26 11:00",
+    "2025-12-27 11:00",
+    "2025-12-28 11:00",
+    "2025-12-29 11:00",
+    "2025-12-30 11:00",
+    "2025-12-31 11:00",
+    "2026-01-01 11:00",
+    "2026-01-02 11:00",
+    "2026-01-03 11:00",
+    "2026-01-04 11:00",
+    "2026-01-05 11:00",
+    "2026-01-06 11:00",
+    "2026-01-07 11:00",
+    "2026-01-08 11:00",
+    "2026-01-09 11:00",
+    "2026-01-10 11:00",
+    "2026-01-11 11:00",
+    "2026-01-12 11:00",
+    "2026-01-13 11:00",
+    "2026-01-14 11:00",
+    "2026-01-15 11:00",
+    "2026-01-16 11:00",
+    "2026-01-17 11:00",
+    "2026-01-18 11:00",
+    "2026-01-19 11:00",
+    "2026-01-20 11:00",
+    "2026-01-21 11:00",
+    "2026-01-22 11:00",
+    "2026-01-23 11:00",
+    "2026-01-24 11:00",
+    "2026-01-25 11:00",
+    "2026-01-26 11:00",
+    "2026-01-27 11:00",
+    "2026-01-28 11:00",
+    "2026-01-29 11:00",
+    "2026-01-30 11:00",
+    "2026-01-31 11:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 62
+   }
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-daily-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-01 11:00 every tick",
+    "2025-12-02 11:00 every tick",
+    "2025-12-03 11:00 every tick",
+    "2025-12-04 11:00 every tick",
+    "2025-12-05 11:00 every tick",
+    "2025-12-06 11:00 every tick",
+    "2025-12-07 11:00 every tick",
+    "2025-12-08 11:00 every tick",
+    "2025-12-09 11:00 every tick",
+    "2025-12-10 11:00 every tick",
+    "2025-12-11 11:00 every tick",
+    "2025-12-12 11:00 every tick",
+    "2025-12-13 11:00 every tick",
+    "2025-12-14 11:00 every tick",
+    "2025-12-15 11:00 every tick",
+    "2025-12-16 11:00 every tick",
+    "2025-12-17 11:00 every tick",
+    "2025-12-18 11:00 every tick",
+    "2025-12-19 11:00 every tick",
+    "2025-12-20 11:00 every tick",
+    "2025-12-21 11:00 every tick",
+    "2025-12-22 11:00 every tick",
+    "2025-12-23 11:00 every tick",
+    "2025-12-24 11:00 every tick",
+    "2025-12-25 11:00 every tick",
+    "2025-12-26 11:00 every tick",
+    "2025-12-27 11:00 every tick",
+    "2025-12-28 11:00 every tick",
+    "2025-12-29 11:00 every tick",
+    "2025-12-30 11:00 every tick",
+    "2025-12-31 11:00 every tick",
+    "2026-01-01 11:00 every tick",
+    "2026-01-02 11:00 every tick",
+    "2026-01-03 11:00 every tick",
+    "2026-01-04 11:00 every tick",
+    "2026-01-05 11:00 every tick",
+    "2026-01-06 11:00 every tick",
+    "2026-01-07 11:00 every tick",
+    "2026-01-08 11:00 every tick",
+    "2026-01-09 11:00 every tick",
+    "2026-01-10 11:00 every tick",
+    "2026-01-11 11:00 every tick",
+    "2026-01-12 11:00 every tick",
+    "2026-01-13 11:00 every tick",
+    "2026-01-14 11:00 every tick",
+    "2026-01-15 11:00 every tick",
+    "2026-01-16 11:00 every tick",
+    "2026-01-17 11:00 every tick",
+    "2026-01-18 11:00 every tick",
+    "2026-01-19 11:00 every tick",
+    "2026-01-20 11:00 every tick",
+    "2026-01-21 11:00 every tick",
+    "2026-01-22 11:00 every tick",
+    "2026-01-23 11:00 every tick",
+    "2026-01-24 11:00 every tick",
+    "2026-01-25 11:00 every tick",
+    "2026-01-26 11:00 every tick",
+    "2026-01-27 11:00 every tick",
+    "2026-01-28 11:00 every tick",
+    "2026-01-29 11:00 every tick",
+    "2026-01-30 11:00 every tick",
+    "2026-01-31 11:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-01 11:00",
+    "2025-12-02 11:00",
+    "2025-12-03 11:00",
+    "2025-12-04 11:00",
+    "2025-12-05 11:00",
+    "2025-12-06 11:00",
+    "2025-12-07 11:00",
+    "2025-12-08 11:00",
+    "2025-12-09 11:00",
+    "2025-12-10 11:00",
+    "2025-12-11 11:00",
+    "2025-12-12 11:00",
+    "2025-12-13 11:00",
+    "2025-12-14 11:00",
+    "2025-12-15 11:00",
+    "2025-12-16 11:00",
+    "2025-12-17 11:00",
+    "2025-12-18 11:00",
+    "2025-12-19 11:00",
+    "2025-12-20 11:00",
+    "2025-12-21 11:00",
+    "2025-12-22 11:00",
+    "2025-12-23 11:00",
+    "2025-12-24 11:00",
+    "2025-12-25 11:00",
+    "2025-12-26 11:00",
+    "2025-12-27 11:00",
+    "2025-12-28 11:00",
+    "2025-12-29 11:00",
+    "2025-12-30 11:00",
+    "2025-12-31 11:00",
+    "2026-01-01 11:00",
+    "2026-01-02 11:00",
+    "2026-01-03 11:00",
+    "2026-01-04 11:00",
+    "2026-01-05 11:00",
+    "2026-01-06 11:00",
+    "2026-01-07 11:00",
+    "2026-01-08 11:00",
+    "2026-01-09 11:00",
+    "2026-01-10 11:00",
+    "2026-01-11 11:00",
+    "2026-01-12 11:00",
+    "2026-01-13 11:00",
+    "2026-01-14 11:00",
+    "2026-01-15 11:00",
+    "2026-01-16 11:00",
+    "2026-01-17 11:00",
+    "2026-01-18 11:00",
+    "2026-01-19 11:00",
+    "2026-01-20 11:00",
+    "2026-01-21 11:00",
+    "2026-01-22 11:00",
+    "2026-01-23 11:00",
+    "2026-01-24 11:00",
+    "2026-01-25 11:00",
+    "2026-01-26 11:00",
+    "2026-01-27 11:00",
+    "2026-01-28 11:00",
+    "2026-01-29 11:00",
+    "2026-01-30 11:00",
+    "2026-01-31 11:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 62
+   }
+  }
+ ],
+ "control_every_5_minutes/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-every-5-minutes-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-31 20:05 every tick",
+    "2025-12-31 20:10 every tick",
+    "2025-12-31 20:15 every tick",
+    "2025-12-31 20:20 every tick",
+    "2025-12-31 20:25 every tick",
+    "2025-12-31 20:30 every tick",
+    "2025-12-31 20:35 every tick",
+    "2025-12-31 20:40 every tick",
+    "2025-12-31 20:45 every tick",
+    "2025-12-31 20:50 every tick",
+    "2025-12-31 20:55 every tick",
+    "2025-12-31 21:00 every tick",
+    "2025-12-31 21:05 every tick",
+    "2025-12-31 21:10 every tick",
+    "2025-12-31 21:15 every tick",
+    "2025-12-31 21:20 every tick",
+    "2025-12-31 21:25 every tick",
+    "2025-12-31 21:30 every tick",
+    "2025-12-31 21:35 every tick",
+    "2025-12-31 21:40 every tick",
+    "2025-12-31 21:45 every tick",
+    "2025-12-31 21:50 every tick",
+    "2025-12-31 21:55 every tick",
+    "2025-12-31 22:00 every tick",
+    "2025-12-31 22:05 every tick",
+    "2025-12-31 22:10 every tick",
+    "2025-12-31 22:15 every tick",
+    "2025-12-31 22:20 every tick",
+    "2025-12-31 22:25 every tick",
+    "2025-12-31 22:30 every tick",
+    "2025-12-31 22:35 every tick",
+    "2025-12-31 22:40 every tick",
+    "2025-12-31 22:45 every tick",
+    "2025-12-31 22:50 every tick",
+    "2025-12-31 22:55 every tick",
+    "2025-12-31 23:00 every tick",
+    "2025-12-31 23:05 every tick",
+    "2025-12-31 23:10 every tick",
+    "2025-12-31 23:15 every tick",
+    "2025-12-31 23:20 every tick",
+    "2025-12-31 23:25 every tick",
+    "2025-12-31 23:30 every tick",
+    "2025-12-31 23:35 every tick",
+    "2025-12-31 23:40 every tick",
+    "2025-12-31 23:45 every tick",
+    "2025-12-31 23:50 every tick",
+    "2025-12-31 23:55 every tick",
+    "2026-01-01 00:00 every tick",
+    "2026-01-01 00:05 every tick",
+    "2026-01-01 00:10 every tick",
+    "2026-01-01 00:15 every tick",
+    "2026-01-01 00:20 every tick",
+    "2026-01-01 00:25 every tick",
+    "2026-01-01 00:30 every tick",
+    "2026-01-01 00:35 every tick",
+    "2026-01-01 00:40 every tick",
+    "2026-01-01 00:45 every tick",
+    "2026-01-01 00:50 every tick",
+    "2026-01-01 00:55 every tick",
+    "2026-01-01 01:00 every tick",
+    "2026-01-01 01:05 every tick",
+    "2026-01-01 01:10 every tick",
+    "2026-01-01 01:15 every tick",
+    "2026-01-01 01:20 every tick",
+    "2026-01-01 01:25 every tick",
+    "2026-01-01 01:30 every tick",
+    "2026-01-01 01:35 every tick",
+    "2026-01-01 01:40 every tick",
+    "2026-01-01 01:45 every tick",
+    "2026-01-01 01:50 every tick",
+    "2026-01-01 01:55 every tick",
+    "2026-01-01 02:00 every tick",
+    "2026-01-01 02:05 every tick",
+    "2026-01-01 02:10 every tick",
+    "2026-01-01 02:15 every tick",
+    "2026-01-01 02:20 every tick",
+    "2026-01-01 02:25 every tick",
+    "2026-01-01 02:30 every tick",
+    "2026-01-01 02:35 every tick",
+    "2026-01-01 02:40 every tick",
+    "2026-01-01 02:45 every tick",
+    "2026-01-01 02:50 every tick",
+    "2026-01-01 02:55 every tick",
+    "2026-01-01 03:00 every tick",
+    "2026-01-01 03:05 every tick",
+    "2026-01-01 03:10 every tick",
+    "2026-01-01 03:15 every tick",
+    "2026-01-01 03:20 every tick",
+    "2026-01-01 03:25 every tick",
+    "2026-01-01 03:30 every tick",
+    "2026-01-01 03:35 every tick",
+    "2026-01-01 03:40 every tick",
+    "2026-01-01 03:45 every tick",
+    "2026-01-01 03:50 every tick",
+    "2026-01-01 03:55 every tick",
+    "2026-01-01 04:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-31 20:05",
+    "2025-12-31 20:10",
+    "2025-12-31 20:15",
+    "2025-12-31 20:20",
+    "2025-12-31 20:25",
+    "2025-12-31 20:30",
+    "2025-12-31 20:35",
+    "2025-12-31 20:40",
+    "2025-12-31 20:45",
+    "2025-12-31 20:50",
+    "2025-12-31 20:55",
+    "2025-12-31 21:00",
+    "2025-12-31 21:05",
+    "2025-12-31 21:10",
+    "2025-12-31 21:15",
+    "2025-12-31 21:20",
+    "2025-12-31 21:25",
+    "2025-12-31 21:30",
+    "2025-12-31 21:35",
+    "2025-12-31 21:40",
+    "2025-12-31 21:45",
+    "2025-12-31 21:50",
+    "2025-12-31 21:55",
+    "2025-12-31 22:00",
+    "2025-12-31 22:05",
+    "2025-12-31 22:10",
+    "2025-12-31 22:15",
+    "2025-12-31 22:20",
+    "2025-12-31 22:25",
+    "2025-12-31 22:30",
+    "2025-12-31 22:35",
+    "2025-12-31 22:40",
+    "2025-12-31 22:45",
+    "2025-12-31 22:50",
+    "2025-12-31 22:55",
+    "2025-12-31 23:00",
+    "2025-12-31 23:05",
+    "2025-12-31 23:10",
+    "2025-12-31 23:15",
+    "2025-12-31 23:20",
+    "2025-12-31 23:25",
+    "2025-12-31 23:30",
+    "2025-12-31 23:35",
+    "2025-12-31 23:40",
+    "2025-12-31 23:45",
+    "2025-12-31 23:50",
+    "2025-12-31 23:55",
+    "2026-01-01 00:00",
+    "2026-01-01 00:05",
+    "2026-01-01 00:10",
+    "2026-01-01 00:15",
+    "2026-01-01 00:20",
+    "2026-01-01 00:25",
+    "2026-01-01 00:30",
+    "2026-01-01 00:35",
+    "2026-01-01 00:40",
+    "2026-01-01 00:45",
+    "2026-01-01 00:50",
+    "2026-01-01 00:55",
+    "2026-01-01 01:00",
+    "2026-01-01 01:05",
+    "2026-01-01 01:10",
+    "2026-01-01 01:15",
+    "2026-01-01 01:20",
+    "2026-01-01 01:25",
+    "2026-01-01 01:30",
+    "2026-01-01 01:35",
+    "2026-01-01 01:40",
+    "2026-01-01 01:45",
+    "2026-01-01 01:50",
+    "2026-01-01 01:55",
+    "2026-01-01 02:00",
+    "2026-01-01 02:05",
+    "2026-01-01 02:10",
+    "2026-01-01 02:15",
+    "2026-01-01 02:20",
+    "2026-01-01 02:25",
+    "2026-01-01 02:30",
+    "2026-01-01 02:35",
+    "2026-01-01 02:40",
+    "2026-01-01 02:45",
+    "2026-01-01 02:50",
+    "2026-01-01 02:55",
+    "2026-01-01 03:00",
+    "2026-01-01 03:05",
+    "2026-01-01 03:10",
+    "2026-01-01 03:15",
+    "2026-01-01 03:20",
+    "2026-01-01 03:25",
+    "2026-01-01 03:30",
+    "2026-01-01 03:35",
+    "2026-01-01 03:40",
+    "2026-01-01 03:45",
+    "2026-01-01 03:50",
+    "2026-01-01 03:55",
+    "2026-01-01 04:00"
+   ],
+   "after_end": [],
+   "live": [
+    "2026-12-29 09:40"
+   ],
+   "executions": {
+    "SUCCESS": 97
+   }
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-every-5-minutes-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-31 20:05 every tick",
+    "2025-12-31 20:10 every tick",
+    "2025-12-31 20:15 every tick",
+    "2025-12-31 20:20 every tick",
+    "2025-12-31 20:25 every tick",
+    "2025-12-31 20:30 every tick",
+    "2025-12-31 20:35 every tick",
+    "2025-12-31 20:40 every tick",
+    "2025-12-31 20:45 every tick",
+    "2025-12-31 20:50 every tick",
+    "2025-12-31 20:55 every tick",
+    "2025-12-31 21:00 every tick",
+    "2025-12-31 21:05 every tick",
+    "2025-12-31 21:10 every tick",
+    "2025-12-31 21:15 every tick",
+    "2025-12-31 21:20 every tick",
+    "2025-12-31 21:25 every tick",
+    "2025-12-31 21:30 every tick",
+    "2025-12-31 21:35 every tick",
+    "2025-12-31 21:40 every tick",
+    "2025-12-31 21:45 every tick",
+    "2025-12-31 21:50 every tick",
+    "2025-12-31 21:55 every tick",
+    "2025-12-31 22:00 every tick",
+    "2025-12-31 22:05 every tick",
+    "2025-12-31 22:10 every tick",
+    "2025-12-31 22:15 every tick",
+    "2025-12-31 22:20 every tick",
+    "2025-12-31 22:25 every tick",
+    "2025-12-31 22:30 every tick",
+    "2025-12-31 22:35 every tick",
+    "2025-12-31 22:40 every tick",
+    "2025-12-31 22:45 every tick",
+    "2025-12-31 22:50 every tick",
+    "2025-12-31 22:55 every tick",
+    "2025-12-31 23:00 every tick",
+    "2025-12-31 23:05 every tick",
+    "2025-12-31 23:10 every tick",
+    "2025-12-31 23:15 every tick",
+    "2025-12-31 23:20 every tick",
+    "2025-12-31 23:25 every tick",
+    "2025-12-31 23:30 every tick",
+    "2025-12-31 23:35 every tick",
+    "2025-12-31 23:40 every tick",
+    "2025-12-31 23:45 every tick",
+    "2025-12-31 23:50 every tick",
+    "2025-12-31 23:55 every tick",
+    "2026-01-01 00:00 every tick",
+    "2026-01-01 00:05 every tick",
+    "2026-01-01 00:10 every tick",
+    "2026-01-01 00:15 every tick",
+    "2026-01-01 00:20 every tick",
+    "2026-01-01 00:25 every tick",
+    "2026-01-01 00:30 every tick",
+    "2026-01-01 00:35 every tick",
+    "2026-01-01 00:40 every tick",
+    "2026-01-01 00:45 every tick",
+    "2026-01-01 00:50 every tick",
+    "2026-01-01 00:55 every tick",
+    "2026-01-01 01:00 every tick",
+    "2026-01-01 01:05 every tick",
+    "2026-01-01 01:10 every tick",
+    "2026-01-01 01:15 every tick",
+    "2026-01-01 01:20 every tick",
+    "2026-01-01 01:25 every tick",
+    "2026-01-01 01:30 every tick",
+    "2026-01-01 01:35 every tick",
+    "2026-01-01 01:40 every tick",
+    "2026-01-01 01:45 every tick",
+    "2026-01-01 01:50 every tick",
+    "2026-01-01 01:55 every tick",
+    "2026-01-01 02:00 every tick",
+    "2026-01-01 02:05 every tick",
+    "2026-01-01 02:10 every tick",
+    "2026-01-01 02:15 every tick",
+    "2026-01-01 02:20 every tick",
+    "2026-01-01 02:25 every tick",
+    "2026-01-01 02:30 every tick",
+    "2026-01-01 02:35 every tick",
+    "2026-01-01 02:40 every tick",
+    "2026-01-01 02:45 every tick",
+    "2026-01-01 02:50 every tick",
+    "2026-01-01 02:55 every tick",
+    "2026-01-01 03:00 every tick",
+    "2026-01-01 03:05 every tick",
+    "2026-01-01 03:10 every tick",
+    "2026-01-01 03:15 every tick",
+    "2026-01-01 03:20 every tick",
+    "2026-01-01 03:25 every tick",
+    "2026-01-01 03:30 every tick",
+    "2026-01-01 03:35 every tick",
+    "2026-01-01 03:40 every tick",
+    "2026-01-01 03:45 every tick",
+    "2026-01-01 03:50 every tick",
+    "2026-01-01 03:55 every tick",
+    "2026-01-01 04:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-31 20:05",
+    "2025-12-31 20:10",
+    "2025-12-31 20:15",
+    "2025-12-31 20:20",
+    "2025-12-31 20:25",
+    "2025-12-31 20:30",
+    "2025-12-31 20:35",
+    "2025-12-31 20:40",
+    "2025-12-31 20:45",
+    "2025-12-31 20:50",
+    "2025-12-31 20:55",
+    "2025-12-31 21:00",
+    "2025-12-31 21:05",
+    "2025-12-31 21:10",
+    "2025-12-31 21:15",
+    "2025-12-31 21:20",
+    "2025-12-31 21:25",
+    "2025-12-31 21:30",
+    "2025-12-31 21:35",
+    "2025-12-31 21:40",
+    "2025-12-31 21:45",
+    "2025-12-31 21:50",
+    "2025-12-31 21:55",
+    "2025-12-31 22:00",
+    "2025-12-31 22:05",
+    "2025-12-31 22:10",
+    "2025-12-31 22:15",
+    "2025-12-31 22:20",
+    "2025-12-31 22:25",
+    "2025-12-31 22:30",
+    "2025-12-31 22:35",
+    "2025-12-31 22:40",
+    "2025-12-31 22:45",
+    "2025-12-31 22:50",
+    "2025-12-31 22:55",
+    "2025-12-31 23:00",
+    "2025-12-31 23:05",
+    "2025-12-31 23:10",
+    "2025-12-31 23:15",
+    "2025-12-31 23:20",
+    "2025-12-31 23:25",
+    "2025-12-31 23:30",
+    "2025-12-31 23:35",
+    "2025-12-31 23:40",
+    "2025-12-31 23:45",
+    "2025-12-31 23:50",
+    "2025-12-31 23:55",
+    "2026-01-01 00:00",
+    "2026-01-01 00:05",
+    "2026-01-01 00:10",
+    "2026-01-01 00:15",
+    "2026-01-01 00:20",
+    "2026-01-01 00:25",
+    "2026-01-01 00:30",
+    "2026-01-01 00:35",
+    "2026-01-01 00:40",
+    "2026-01-01 00:45",
+    "2026-01-01 00:50",
+    "2026-01-01 00:55",
+    "2026-01-01 01:00",
+    "2026-01-01 01:05",
+    "2026-01-01 01:10",
+    "2026-01-01 01:15",
+    "2026-01-01 01:20",
+    "2026-01-01 01:25",
+    "2026-01-01 01:30",
+    "2026-01-01 01:35",
+    "2026-01-01 01:40",
+    "2026-01-01 01:45",
+    "2026-01-01 01:50",
+    "2026-01-01 01:55",
+    "2026-01-01 02:00",
+    "2026-01-01 02:05",
+    "2026-01-01 02:10",
+    "2026-01-01 02:15",
+    "2026-01-01 02:20",
+    "2026-01-01 02:25",
+    "2026-01-01 02:30",
+    "2026-01-01 02:35",
+    "2026-01-01 02:40",
+    "2026-01-01 02:45",
+    "2026-01-01 02:50",
+    "2026-01-01 02:55",
+    "2026-01-01 03:00",
+    "2026-01-01 03:05",
+    "2026-01-01 03:10",
+    "2026-01-01 03:15",
+    "2026-01-01 03:20",
+    "2026-01-01 03:25",
+    "2026-01-01 03:30",
+    "2026-01-01 03:35",
+    "2026-01-01 03:40",
+    "2026-01-01 03:45",
+    "2026-01-01 03:50",
+    "2026-01-01 03:55",
+    "2026-01-01 04:00"
+   ],
+   "after_end": [],
+   "live": [
+    "2026-12-29 09:40"
+   ],
+   "executions": {
+    "SUCCESS": 97
+   }
+  }
+ ],
+ "control_hourly/v1": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-hourly-v1-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-29 01:00 every tick",
+    "2025-12-29 02:00 every tick",
+    "2025-12-29 03:00 every tick",
+    "2025-12-29 04:00 every tick",
+    "2025-12-29 05:00 every tick",
+    "2025-12-29 06:00 every tick",
+    "2025-12-29 07:00 every tick",
+    "2025-12-29 08:00 every tick",
+    "2025-12-29 09:00 every tick",
+    "2025-12-29 10:00 every tick",
+    "2025-12-29 11:00 every tick",
+    "2025-12-29 12:00 every tick",
+    "2025-12-29 13:00 every tick",
+    "2025-12-29 14:00 every tick",
+    "2025-12-29 15:00 every tick",
+    "2025-12-29 16:00 every tick",
+    "2025-12-29 17:00 every tick",
+    "2025-12-29 18:00 every tick",
+    "2025-12-29 19:00 every tick",
+    "2025-12-29 20:00 every tick",
+    "2025-12-29 21:00 every tick",
+    "2025-12-29 22:00 every tick",
+    "2025-12-29 23:00 every tick",
+    "2025-12-30 00:00 every tick",
+    "2025-12-30 01:00 every tick",
+    "2025-12-30 02:00 every tick",
+    "2025-12-30 03:00 every tick",
+    "2025-12-30 04:00 every tick",
+    "2025-12-30 05:00 every tick",
+    "2025-12-30 06:00 every tick",
+    "2025-12-30 07:00 every tick",
+    "2025-12-30 08:00 every tick",
+    "2025-12-30 09:00 every tick",
+    "2025-12-30 10:00 every tick",
+    "2025-12-30 11:00 every tick",
+    "2025-12-30 12:00 every tick",
+    "2025-12-30 13:00 every tick",
+    "2025-12-30 14:00 every tick",
+    "2025-12-30 15:00 every tick",
+    "2025-12-30 16:00 every tick",
+    "2025-12-30 17:00 every tick",
+    "2025-12-30 18:00 every tick",
+    "2025-12-30 19:00 every tick",
+    "2025-12-30 20:00 every tick",
+    "2025-12-30 21:00 every tick",
+    "2025-12-30 22:00 every tick",
+    "2025-12-30 23:00 every tick",
+    "2025-12-31 00:00 every tick",
+    "2025-12-31 01:00 every tick",
+    "2025-12-31 02:00 every tick",
+    "2025-12-31 03:00 every tick",
+    "2025-12-31 04:00 every tick",
+    "2025-12-31 05:00 every tick",
+    "2025-12-31 06:00 every tick",
+    "2025-12-31 07:00 every tick",
+    "2025-12-31 08:00 every tick",
+    "2025-12-31 09:00 every tick",
+    "2025-12-31 10:00 every tick",
+    "2025-12-31 11:00 every tick",
+    "2025-12-31 12:00 every tick",
+    "2025-12-31 13:00 every tick",
+    "2025-12-31 14:00 every tick",
+    "2025-12-31 15:00 every tick",
+    "2025-12-31 16:00 every tick",
+    "2025-12-31 17:00 every tick",
+    "2025-12-31 18:00 every tick",
+    "2025-12-31 19:00 every tick",
+    "2025-12-31 20:00 every tick",
+    "2025-12-31 21:00 every tick",
+    "2025-12-31 22:00 every tick",
+    "2025-12-31 23:00 every tick",
+    "2026-01-01 00:00 every tick",
+    "2026-01-01 01:00 every tick",
+    "2026-01-01 02:00 every tick",
+    "2026-01-01 03:00 every tick",
+    "2026-01-01 04:00 every tick",
+    "2026-01-01 05:00 every tick",
+    "2026-01-01 06:00 every tick",
+    "2026-01-01 07:00 every tick",
+    "2026-01-01 08:00 every tick",
+    "2026-01-01 09:00 every tick",
+    "2026-01-01 10:00 every tick",
+    "2026-01-01 11:00 every tick",
+    "2026-01-01 12:00 every tick",
+    "2026-01-01 13:00 every tick",
+    "2026-01-01 14:00 every tick",
+    "2026-01-01 15:00 every tick",
+    "2026-01-01 16:00 every tick",
+    "2026-01-01 17:00 every tick",
+    "2026-01-01 18:00 every tick",
+    "2026-01-01 19:00 every tick",
+    "2026-01-01 20:00 every tick",
+    "2026-01-01 21:00 every tick",
+    "2026-01-01 22:00 every tick",
+    "2026-01-01 23:00 every tick",
+    "2026-01-02 00:00 every tick",
+    "2026-01-02 01:00 every tick",
+    "2026-01-02 02:00 every tick",
+    "2026-01-02 03:00 every tick",
+    "2026-01-02 04:00 every tick",
+    "2026-01-02 05:00 every tick",
+    "2026-01-02 06:00 every tick",
+    "2026-01-02 07:00 every tick",
+    "2026-01-02 08:00 every tick",
+    "2026-01-02 09:00 every tick",
+    "2026-01-02 10:00 every tick",
+    "2026-01-02 11:00 every tick",
+    "2026-01-02 12:00 every tick",
+    "2026-01-02 13:00 every tick",
+    "2026-01-02 14:00 every tick",
+    "2026-01-02 15:00 every tick",
+    "2026-01-02 16:00 every tick",
+    "2026-01-02 17:00 every tick",
+    "2026-01-02 18:00 every tick",
+    "2026-01-02 19:00 every tick",
+    "2026-01-02 20:00 every tick",
+    "2026-01-02 21:00 every tick",
+    "2026-01-02 22:00 every tick",
+    "2026-01-02 23:00 every tick",
+    "2026-01-03 00:00 every tick",
+    "2026-01-03 01:00 every tick",
+    "2026-01-03 02:00 every tick",
+    "2026-01-03 03:00 every tick",
+    "2026-01-03 04:00 every tick",
+    "2026-01-03 05:00 every tick",
+    "2026-01-03 06:00 every tick",
+    "2026-01-03 07:00 every tick",
+    "2026-01-03 08:00 every tick",
+    "2026-01-03 09:00 every tick",
+    "2026-01-03 10:00 every tick",
+    "2026-01-03 11:00 every tick",
+    "2026-01-03 12:00 every tick",
+    "2026-01-03 13:00 every tick",
+    "2026-01-03 14:00 every tick",
+    "2026-01-03 15:00 every tick",
+    "2026-01-03 16:00 every tick",
+    "2026-01-03 17:00 every tick",
+    "2026-01-03 18:00 every tick",
+    "2026-01-03 19:00 every tick",
+    "2026-01-03 20:00 every tick",
+    "2026-01-03 21:00 every tick",
+    "2026-01-03 22:00 every tick",
+    "2026-01-03 23:00 every tick",
+    "2026-01-04 00:00 every tick",
+    "2026-01-04 01:00 every tick",
+    "2026-01-04 02:00 every tick",
+    "2026-01-04 03:00 every tick",
+    "2026-01-04 04:00 every tick",
+    "2026-01-04 05:00 every tick",
+    "2026-01-04 06:00 every tick",
+    "2026-01-04 07:00 every tick",
+    "2026-01-04 08:00 every tick",
+    "2026-01-04 09:00 every tick",
+    "2026-01-04 10:00 every tick",
+    "2026-01-04 11:00 every tick",
+    "2026-01-04 12:00 every tick",
+    "2026-01-04 13:00 every tick",
+    "2026-01-04 14:00 every tick",
+    "2026-01-04 15:00 every tick",
+    "2026-01-04 16:00 every tick",
+    "2026-01-04 17:00 every tick",
+    "2026-01-04 18:00 every tick",
+    "2026-01-04 19:00 every tick",
+    "2026-01-04 20:00 every tick",
+    "2026-01-04 21:00 every tick",
+    "2026-01-04 22:00 every tick",
+    "2026-01-04 23:00 every tick",
+    "2026-01-05 00:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-29 01:00",
+    "2025-12-29 02:00",
+    "2025-12-29 03:00",
+    "2025-12-29 04:00",
+    "2025-12-29 05:00",
+    "2025-12-29 06:00",
+    "2025-12-29 07:00",
+    "2025-12-29 08:00",
+    "2025-12-29 09:00",
+    "2025-12-29 10:00",
+    "2025-12-29 11:00",
+    "2025-12-29 12:00",
+    "2025-12-29 13:00",
+    "2025-12-29 14:00",
+    "2025-12-29 15:00",
+    "2025-12-29 16:00",
+    "2025-12-29 17:00",
+    "2025-12-29 18:00",
+    "2025-12-29 19:00",
+    "2025-12-29 20:00",
+    "2025-12-29 21:00",
+    "2025-12-29 22:00",
+    "2025-12-29 23:00",
+    "2025-12-30 00:00",
+    "2025-12-30 01:00",
+    "2025-12-30 02:00",
+    "2025-12-30 03:00",
+    "2025-12-30 04:00",
+    "2025-12-30 05:00",
+    "2025-12-30 06:00",
+    "2025-12-30 07:00",
+    "2025-12-30 08:00",
+    "2025-12-30 09:00",
+    "2025-12-30 10:00",
+    "2025-12-30 11:00",
+    "2025-12-30 12:00",
+    "2025-12-30 13:00",
+    "2025-12-30 14:00",
+    "2025-12-30 15:00",
+    "2025-12-30 16:00",
+    "2025-12-30 17:00",
+    "2025-12-30 18:00",
+    "2025-12-30 19:00",
+    "2025-12-30 20:00",
+    "2025-12-30 21:00",
+    "2025-12-30 22:00",
+    "2025-12-30 23:00",
+    "2025-12-31 00:00",
+    "2025-12-31 01:00",
+    "2025-12-31 02:00",
+    "2025-12-31 03:00",
+    "2025-12-31 04:00",
+    "2025-12-31 05:00",
+    "2025-12-31 06:00",
+    "2025-12-31 07:00",
+    "2025-12-31 08:00",
+    "2025-12-31 09:00",
+    "2025-12-31 10:00",
+    "2025-12-31 11:00",
+    "2025-12-31 12:00",
+    "2025-12-31 13:00",
+    "2025-12-31 14:00",
+    "2025-12-31 15:00",
+    "2025-12-31 16:00",
+    "2025-12-31 17:00",
+    "2025-12-31 18:00",
+    "2025-12-31 19:00",
+    "2025-12-31 20:00",
+    "2025-12-31 21:00",
+    "2025-12-31 22:00",
+    "2025-12-31 23:00",
+    "2026-01-01 00:00",
+    "2026-01-01 01:00",
+    "2026-01-01 02:00",
+    "2026-01-01 03:00",
+    "2026-01-01 04:00",
+    "2026-01-01 05:00",
+    "2026-01-01 06:00",
+    "2026-01-01 07:00",
+    "2026-01-01 08:00",
+    "2026-01-01 09:00",
+    "2026-01-01 10:00",
+    "2026-01-01 11:00",
+    "2026-01-01 12:00",
+    "2026-01-01 13:00",
+    "2026-01-01 14:00",
+    "2026-01-01 15:00",
+    "2026-01-01 16:00",
+    "2026-01-01 17:00",
+    "2026-01-01 18:00",
+    "2026-01-01 19:00",
+    "2026-01-01 20:00",
+    "2026-01-01 21:00",
+    "2026-01-01 22:00",
+    "2026-01-01 23:00",
+    "2026-01-02 00:00",
+    "2026-01-02 01:00",
+    "2026-01-02 02:00",
+    "2026-01-02 03:00",
+    "2026-01-02 04:00",
+    "2026-01-02 05:00",
+    "2026-01-02 06:00",
+    "2026-01-02 07:00",
+    "2026-01-02 08:00",
+    "2026-01-02 09:00",
+    "2026-01-02 10:00",
+    "2026-01-02 11:00",
+    "2026-01-02 12:00",
+    "2026-01-02 13:00",
+    "2026-01-02 14:00",
+    "2026-01-02 15:00",
+    "2026-01-02 16:00",
+    "2026-01-02 17:00",
+    "2026-01-02 18:00",
+    "2026-01-02 19:00",
+    "2026-01-02 20:00",
+    "2026-01-02 21:00",
+    "2026-01-02 22:00",
+    "2026-01-02 23:00",
+    "2026-01-03 00:00",
+    "2026-01-03 01:00",
+    "2026-01-03 02:00",
+    "2026-01-03 03:00",
+    "2026-01-03 04:00",
+    "2026-01-03 05:00",
+    "2026-01-03 06:00",
+    "2026-01-03 07:00",
+    "2026-01-03 08:00",
+    "2026-01-03 09:00",
+    "2026-01-03 10:00",
+    "2026-01-03 11:00",
+    "2026-01-03 12:00",
+    "2026-01-03 13:00",
+    "2026-01-03 14:00",
+    "2026-01-03 15:00",
+    "2026-01-03 16:00",
+    "2026-01-03 17:00",
+    "2026-01-03 18:00",
+    "2026-01-03 19:00",
+    "2026-01-03 20:00",
+    "2026-01-03 21:00",
+    "2026-01-03 22:00",
+    "2026-01-03 23:00",
+    "2026-01-04 00:00",
+    "2026-01-04 01:00",
+    "2026-01-04 02:00",
+    "2026-01-04 03:00",
+    "2026-01-04 04:00",
+    "2026-01-04 05:00",
+    "2026-01-04 06:00",
+    "2026-01-04 07:00",
+    "2026-01-04 08:00",
+    "2026-01-04 09:00",
+    "2026-01-04 10:00",
+    "2026-01-04 11:00",
+    "2026-01-04 12:00",
+    "2026-01-04 13:00",
+    "2026-01-04 14:00",
+    "2026-01-04 15:00",
+    "2026-01-04 16:00",
+    "2026-01-04 17:00",
+    "2026-01-04 18:00",
+    "2026-01-04 19:00",
+    "2026-01-04 20:00",
+    "2026-01-04 21:00",
+    "2026-01-04 22:00",
+    "2026-01-04 23:00",
+    "2026-01-05 00:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 168
+   }
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-hourly-v1-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": []
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-29 01:00 every tick",
+    "2025-12-29 02:00 every tick",
+    "2025-12-29 03:00 every tick",
+    "2025-12-29 04:00 every tick",
+    "2025-12-29 05:00 every tick",
+    "2025-12-29 06:00 every tick",
+    "2025-12-29 07:00 every tick",
+    "2025-12-29 08:00 every tick",
+    "2025-12-29 09:00 every tick",
+    "2025-12-29 10:00 every tick",
+    "2025-12-29 11:00 every tick",
+    "2025-12-29 12:00 every tick",
+    "2025-12-29 13:00 every tick",
+    "2025-12-29 14:00 every tick",
+    "2025-12-29 15:00 every tick",
+    "2025-12-29 16:00 every tick",
+    "2025-12-29 17:00 every tick",
+    "2025-12-29 18:00 every tick",
+    "2025-12-29 19:00 every tick",
+    "2025-12-29 20:00 every tick",
+    "2025-12-29 21:00 every tick",
+    "2025-12-29 22:00 every tick",
+    "2025-12-29 23:00 every tick",
+    "2025-12-30 00:00 every tick",
+    "2025-12-30 01:00 every tick",
+    "2025-12-30 02:00 every tick",
+    "2025-12-30 03:00 every tick",
+    "2025-12-30 04:00 every tick",
+    "2025-12-30 05:00 every tick",
+    "2025-12-30 06:00 every tick",
+    "2025-12-30 07:00 every tick",
+    "2025-12-30 08:00 every tick",
+    "2025-12-30 09:00 every tick",
+    "2025-12-30 10:00 every tick",
+    "2025-12-30 11:00 every tick",
+    "2025-12-30 12:00 every tick",
+    "2025-12-30 13:00 every tick",
+    "2025-12-30 14:00 every tick",
+    "2025-12-30 15:00 every tick",
+    "2025-12-30 16:00 every tick",
+    "2025-12-30 17:00 every tick",
+    "2025-12-30 18:00 every tick",
+    "2025-12-30 19:00 every tick",
+    "2025-12-30 20:00 every tick",
+    "2025-12-30 21:00 every tick",
+    "2025-12-30 22:00 every tick",
+    "2025-12-30 23:00 every tick",
+    "2025-12-31 00:00 every tick",
+    "2025-12-31 01:00 every tick",
+    "2025-12-31 02:00 every tick",
+    "2025-12-31 03:00 every tick",
+    "2025-12-31 04:00 every tick",
+    "2025-12-31 05:00 every tick",
+    "2025-12-31 06:00 every tick",
+    "2025-12-31 07:00 every tick",
+    "2025-12-31 08:00 every tick",
+    "2025-12-31 09:00 every tick",
+    "2025-12-31 10:00 every tick",
+    "2025-12-31 11:00 every tick",
+    "2025-12-31 12:00 every tick",
+    "2025-12-31 13:00 every tick",
+    "2025-12-31 14:00 every tick",
+    "2025-12-31 15:00 every tick",
+    "2025-12-31 16:00 every tick",
+    "2025-12-31 17:00 every tick",
+    "2025-12-31 18:00 every tick",
+    "2025-12-31 19:00 every tick",
+    "2025-12-31 20:00 every tick",
+    "2025-12-31 21:00 every tick",
+    "2025-12-31 22:00 every tick",
+    "2025-12-31 23:00 every tick",
+    "2026-01-01 00:00 every tick",
+    "2026-01-01 01:00 every tick",
+    "2026-01-01 02:00 every tick",
+    "2026-01-01 03:00 every tick",
+    "2026-01-01 04:00 every tick",
+    "2026-01-01 05:00 every tick",
+    "2026-01-01 06:00 every tick",
+    "2026-01-01 07:00 every tick",
+    "2026-01-01 08:00 every tick",
+    "2026-01-01 09:00 every tick",
+    "2026-01-01 10:00 every tick",
+    "2026-01-01 11:00 every tick",
+    "2026-01-01 12:00 every tick",
+    "2026-01-01 13:00 every tick",
+    "2026-01-01 14:00 every tick",
+    "2026-01-01 15:00 every tick",
+    "2026-01-01 16:00 every tick",
+    "2026-01-01 17:00 every tick",
+    "2026-01-01 18:00 every tick",
+    "2026-01-01 19:00 every tick",
+    "2026-01-01 20:00 every tick",
+    "2026-01-01 21:00 every tick",
+    "2026-01-01 22:00 every tick",
+    "2026-01-01 23:00 every tick",
+    "2026-01-02 00:00 every tick",
+    "2026-01-02 01:00 every tick",
+    "2026-01-02 02:00 every tick",
+    "2026-01-02 03:00 every tick",
+    "2026-01-02 04:00 every tick",
+    "2026-01-02 05:00 every tick",
+    "2026-01-02 06:00 every tick",
+    "2026-01-02 07:00 every tick",
+    "2026-01-02 08:00 every tick",
+    "2026-01-02 09:00 every tick",
+    "2026-01-02 10:00 every tick",
+    "2026-01-02 11:00 every tick",
+    "2026-01-02 12:00 every tick",
+    "2026-01-02 13:00 every tick",
+    "2026-01-02 14:00 every tick",
+    "2026-01-02 15:00 every tick",
+    "2026-01-02 16:00 every tick",
+    "2026-01-02 17:00 every tick",
+    "2026-01-02 18:00 every tick",
+    "2026-01-02 19:00 every tick",
+    "2026-01-02 20:00 every tick",
+    "2026-01-02 21:00 every tick",
+    "2026-01-02 22:00 every tick",
+    "2026-01-02 23:00 every tick",
+    "2026-01-03 00:00 every tick",
+    "2026-01-03 01:00 every tick",
+    "2026-01-03 02:00 every tick",
+    "2026-01-03 03:00 every tick",
+    "2026-01-03 04:00 every tick",
+    "2026-01-03 05:00 every tick",
+    "2026-01-03 06:00 every tick",
+    "2026-01-03 07:00 every tick",
+    "2026-01-03 08:00 every tick",
+    "2026-01-03 09:00 every tick",
+    "2026-01-03 10:00 every tick",
+    "2026-01-03 11:00 every tick",
+    "2026-01-03 12:00 every tick",
+    "2026-01-03 13:00 every tick",
+    "2026-01-03 14:00 every tick",
+    "2026-01-03 15:00 every tick",
+    "2026-01-03 16:00 every tick",
+    "2026-01-03 17:00 every tick",
+    "2026-01-03 18:00 every tick",
+    "2026-01-03 19:00 every tick",
+    "2026-01-03 20:00 every tick",
+    "2026-01-03 21:00 every tick",
+    "2026-01-03 22:00 every tick",
+    "2026-01-03 23:00 every tick",
+    "2026-01-04 00:00 every tick",
+    "2026-01-04 01:00 every tick",
+    "2026-01-04 02:00 every tick",
+    "2026-01-04 03:00 every tick",
+    "2026-01-04 04:00 every tick",
+    "2026-01-04 05:00 every tick",
+    "2026-01-04 06:00 every tick",
+    "2026-01-04 07:00 every tick",
+    "2026-01-04 08:00 every tick",
+    "2026-01-04 09:00 every tick",
+    "2026-01-04 10:00 every tick",
+    "2026-01-04 11:00 every tick",
+    "2026-01-04 12:00 every tick",
+    "2026-01-04 13:00 every tick",
+    "2026-01-04 14:00 every tick",
+    "2026-01-04 15:00 every tick",
+    "2026-01-04 16:00 every tick",
+    "2026-01-04 17:00 every tick",
+    "2026-01-04 18:00 every tick",
+    "2026-01-04 19:00 every tick",
+    "2026-01-04 20:00 every tick",
+    "2026-01-04 21:00 every tick",
+    "2026-01-04 22:00 every tick",
+    "2026-01-04 23:00 every tick",
+    "2026-01-05 00:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-29 01:00",
+    "2025-12-29 02:00",
+    "2025-12-29 03:00",
+    "2025-12-29 04:00",
+    "2025-12-29 05:00",
+    "2025-12-29 06:00",
+    "2025-12-29 07:00",
+    "2025-12-29 08:00",
+    "2025-12-29 09:00",
+    "2025-12-29 10:00",
+    "2025-12-29 11:00",
+    "2025-12-29 12:00",
+    "2025-12-29 13:00",
+    "2025-12-29 14:00",
+    "2025-12-29 15:00",
+    "2025-12-29 16:00",
+    "2025-12-29 17:00",
+    "2025-12-29 18:00",
+    "2025-12-29 19:00",
+    "2025-12-29 20:00",
+    "2025-12-29 21:00",
+    "2025-12-29 22:00",
+    "2025-12-29 23:00",
+    "2025-12-30 00:00",
+    "2025-12-30 01:00",
+    "2025-12-30 02:00",
+    "2025-12-30 03:00",
+    "2025-12-30 04:00",
+    "2025-12-30 05:00",
+    "2025-12-30 06:00",
+    "2025-12-30 07:00",
+    "2025-12-30 08:00",
+    "2025-12-30 09:00",
+    "2025-12-30 10:00",
+    "2025-12-30 11:00",
+    "2025-12-30 12:00",
+    "2025-12-30 13:00",
+    "2025-12-30 14:00",
+    "2025-12-30 15:00",
+    "2025-12-30 16:00",
+    "2025-12-30 17:00",
+    "2025-12-30 18:00",
+    "2025-12-30 19:00",
+    "2025-12-30 20:00",
+    "2025-12-30 21:00",
+    "2025-12-30 22:00",
+    "2025-12-30 23:00",
+    "2025-12-31 00:00",
+    "2025-12-31 01:00",
+    "2025-12-31 02:00",
+    "2025-12-31 03:00",
+    "2025-12-31 04:00",
+    "2025-12-31 05:00",
+    "2025-12-31 06:00",
+    "2025-12-31 07:00",
+    "2025-12-31 08:00",
+    "2025-12-31 09:00",
+    "2025-12-31 10:00",
+    "2025-12-31 11:00",
+    "2025-12-31 12:00",
+    "2025-12-31 13:00",
+    "2025-12-31 14:00",
+    "2025-12-31 15:00",
+    "2025-12-31 16:00",
+    "2025-12-31 17:00",
+    "2025-12-31 18:00",
+    "2025-12-31 19:00",
+    "2025-12-31 20:00",
+    "2025-12-31 21:00",
+    "2025-12-31 22:00",
+    "2025-12-31 23:00",
+    "2026-01-01 00:00",
+    "2026-01-01 01:00",
+    "2026-01-01 02:00",
+    "2026-01-01 03:00",
+    "2026-01-01 04:00",
+    "2026-01-01 05:00",
+    "2026-01-01 06:00",
+    "2026-01-01 07:00",
+    "2026-01-01 08:00",
+    "2026-01-01 09:00",
+    "2026-01-01 10:00",
+    "2026-01-01 11:00",
+    "2026-01-01 12:00",
+    "2026-01-01 13:00",
+    "2026-01-01 14:00",
+    "2026-01-01 15:00",
+    "2026-01-01 16:00",
+    "2026-01-01 17:00",
+    "2026-01-01 18:00",
+    "2026-01-01 19:00",
+    "2026-01-01 20:00",
+    "2026-01-01 21:00",
+    "2026-01-01 22:00",
+    "2026-01-01 23:00",
+    "2026-01-02 00:00",
+    "2026-01-02 01:00",
+    "2026-01-02 02:00",
+    "2026-01-02 03:00",
+    "2026-01-02 04:00",
+    "2026-01-02 05:00",
+    "2026-01-02 06:00",
+    "2026-01-02 07:00",
+    "2026-01-02 08:00",
+    "2026-01-02 09:00",
+    "2026-01-02 10:00",
+    "2026-01-02 11:00",
+    "2026-01-02 12:00",
+    "2026-01-02 13:00",
+    "2026-01-02 14:00",
+    "2026-01-02 15:00",
+    "2026-01-02 16:00",
+    "2026-01-02 17:00",
+    "2026-01-02 18:00",
+    "2026-01-02 19:00",
+    "2026-01-02 20:00",
+    "2026-01-02 21:00",
+    "2026-01-02 22:00",
+    "2026-01-02 23:00",
+    "2026-01-03 00:00",
+    "2026-01-03 01:00",
+    "2026-01-03 02:00",
+    "2026-01-03 03:00",
+    "2026-01-03 04:00",
+    "2026-01-03 05:00",
+    "2026-01-03 06:00",
+    "2026-01-03 07:00",
+    "2026-01-03 08:00",
+    "2026-01-03 09:00",
+    "2026-01-03 10:00",
+    "2026-01-03 11:00",
+    "2026-01-03 12:00",
+    "2026-01-03 13:00",
+    "2026-01-03 14:00",
+    "2026-01-03 15:00",
+    "2026-01-03 16:00",
+    "2026-01-03 17:00",
+    "2026-01-03 18:00",
+    "2026-01-03 19:00",
+    "2026-01-03 20:00",
+    "2026-01-03 21:00",
+    "2026-01-03 22:00",
+    "2026-01-03 23:00",
+    "2026-01-04 00:00",
+    "2026-01-04 01:00",
+    "2026-01-04 02:00",
+    "2026-01-04 03:00",
+    "2026-01-04 04:00",
+    "2026-01-04 05:00",
+    "2026-01-04 06:00",
+    "2026-01-04 07:00",
+    "2026-01-04 08:00",
+    "2026-01-04 09:00",
+    "2026-01-04 10:00",
+    "2026-01-04 11:00",
+    "2026-01-04 12:00",
+    "2026-01-04 13:00",
+    "2026-01-04 14:00",
+    "2026-01-04 15:00",
+    "2026-01-04 16:00",
+    "2026-01-04 17:00",
+    "2026-01-04 18:00",
+    "2026-01-04 19:00",
+    "2026-01-04 20:00",
+    "2026-01-04 21:00",
+    "2026-01-04 22:00",
+    "2026-01-04 23:00",
+    "2026-01-05 00:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 168
+   }
+  }
+ ],
+ "control_daily/v2_good": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-daily-v2-good-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-01 11:00 every tick",
+    "2025-12-02 11:00 every tick",
+    "2025-12-03 11:00 every tick",
+    "2025-12-04 11:00 every tick",
+    "2025-12-05 11:00 every tick",
+    "2025-12-06 11:00 every tick",
+    "2025-12-07 11:00 every tick",
+    "2025-12-08 11:00 every tick",
+    "2025-12-09 11:00 every tick",
+    "2025-12-10 11:00 every tick",
+    "2025-12-11 11:00 every tick",
+    "2025-12-12 11:00 every tick",
+    "2025-12-13 11:00 every tick",
+    "2025-12-14 11:00 every tick",
+    "2025-12-15 11:00 every tick",
+    "2025-12-16 11:00 every tick",
+    "2025-12-17 11:00 every tick",
+    "2025-12-18 11:00 every tick",
+    "2025-12-19 11:00 every tick",
+    "2025-12-20 11:00 every tick",
+    "2025-12-21 11:00 every tick",
+    "2025-12-22 11:00 every tick",
+    "2025-12-23 11:00 every tick",
+    "2025-12-24 11:00 every tick",
+    "2025-12-25 11:00 every tick",
+    "2025-12-26 11:00 every tick",
+    "2025-12-27 11:00 every tick",
+    "2025-12-28 11:00 every tick",
+    "2025-12-29 11:00 every tick",
+    "2025-12-30 11:00 every tick",
+    "2025-12-31 11:00 every tick",
+    "2026-01-01 11:00 every tick",
+    "2026-01-02 11:00 every tick",
+    "2026-01-03 11:00 every tick",
+    "2026-01-04 11:00 every tick",
+    "2026-01-05 11:00 every tick",
+    "2026-01-06 11:00 every tick",
+    "2026-01-07 11:00 every tick",
+    "2026-01-08 11:00 every tick",
+    "2026-01-09 11:00 every tick",
+    "2026-01-10 11:00 every tick",
+    "2026-01-11 11:00 every tick",
+    "2026-01-12 11:00 every tick",
+    "2026-01-13 11:00 every tick",
+    "2026-01-14 11:00 every tick",
+    "2026-01-15 11:00 every tick",
+    "2026-01-16 11:00 every tick",
+    "2026-01-17 11:00 every tick",
+    "2026-01-18 11:00 every tick",
+    "2026-01-19 11:00 every tick",
+    "2026-01-20 11:00 every tick",
+    "2026-01-21 11:00 every tick",
+    "2026-01-22 11:00 every tick",
+    "2026-01-23 11:00 every tick",
+    "2026-01-24 11:00 every tick",
+    "2026-01-25 11:00 every tick",
+    "2026-01-26 11:00 every tick",
+    "2026-01-27 11:00 every tick",
+    "2026-01-28 11:00 every tick",
+    "2026-01-29 11:00 every tick",
+    "2026-01-30 11:00 every tick",
+    "2026-01-31 11:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-01 11:00",
+    "2025-12-02 11:00",
+    "2025-12-03 11:00",
+    "2025-12-04 11:00",
+    "2025-12-05 11:00",
+    "2025-12-06 11:00",
+    "2025-12-07 11:00",
+    "2025-12-08 11:00",
+    "2025-12-09 11:00",
+    "2025-12-10 11:00",
+    "2025-12-11 11:00",
+    "2025-12-12 11:00",
+    "2025-12-13 11:00",
+    "2025-12-14 11:00",
+    "2025-12-15 11:00",
+    "2025-12-16 11:00",
+    "2025-12-17 11:00",
+    "2025-12-18 11:00",
+    "2025-12-19 11:00",
+    "2025-12-20 11:00",
+    "2025-12-21 11:00",
+    "2025-12-22 11:00",
+    "2025-12-23 11:00",
+    "2025-12-24 11:00",
+    "2025-12-25 11:00",
+    "2025-12-26 11:00",
+    "2025-12-27 11:00",
+    "2025-12-28 11:00",
+    "2025-12-29 11:00",
+    "2025-12-30 11:00",
+    "2025-12-31 11:00",
+    "2026-01-01 11:00",
+    "2026-01-02 11:00",
+    "2026-01-03 11:00",
+    "2026-01-04 11:00",
+    "2026-01-05 11:00",
+    "2026-01-06 11:00",
+    "2026-01-07 11:00",
+    "2026-01-08 11:00",
+    "2026-01-09 11:00",
+    "2026-01-10 11:00",
+    "2026-01-11 11:00",
+    "2026-01-12 11:00",
+    "2026-01-13 11:00",
+    "2026-01-14 11:00",
+    "2026-01-15 11:00",
+    "2026-01-16 11:00",
+    "2026-01-17 11:00",
+    "2026-01-18 11:00",
+    "2026-01-19 11:00",
+    "2026-01-20 11:00",
+    "2026-01-21 11:00",
+    "2026-01-22 11:00",
+    "2026-01-23 11:00",
+    "2026-01-24 11:00",
+    "2026-01-25 11:00",
+    "2026-01-26 11:00",
+    "2026-01-27 11:00",
+    "2026-01-28 11:00",
+    "2026-01-29 11:00",
+    "2026-01-30 11:00",
+    "2026-01-31 11:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 62
+   }
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-daily-v2-good-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-01 11:00 every tick",
+    "2025-12-02 11:00 every tick",
+    "2025-12-03 11:00 every tick",
+    "2025-12-04 11:00 every tick",
+    "2025-12-05 11:00 every tick",
+    "2025-12-06 11:00 every tick",
+    "2025-12-07 11:00 every tick",
+    "2025-12-08 11:00 every tick",
+    "2025-12-09 11:00 every tick",
+    "2025-12-10 11:00 every tick",
+    "2025-12-11 11:00 every tick",
+    "2025-12-12 11:00 every tick",
+    "2025-12-13 11:00 every tick",
+    "2025-12-14 11:00 every tick",
+    "2025-12-15 11:00 every tick",
+    "2025-12-16 11:00 every tick",
+    "2025-12-17 11:00 every tick",
+    "2025-12-18 11:00 every tick",
+    "2025-12-19 11:00 every tick",
+    "2025-12-20 11:00 every tick",
+    "2025-12-21 11:00 every tick",
+    "2025-12-22 11:00 every tick",
+    "2025-12-23 11:00 every tick",
+    "2025-12-24 11:00 every tick",
+    "2025-12-25 11:00 every tick",
+    "2025-12-26 11:00 every tick",
+    "2025-12-27 11:00 every tick",
+    "2025-12-28 11:00 every tick",
+    "2025-12-29 11:00 every tick",
+    "2025-12-30 11:00 every tick",
+    "2025-12-31 11:00 every tick",
+    "2026-01-01 11:00 every tick",
+    "2026-01-02 11:00 every tick",
+    "2026-01-03 11:00 every tick",
+    "2026-01-04 11:00 every tick",
+    "2026-01-05 11:00 every tick",
+    "2026-01-06 11:00 every tick",
+    "2026-01-07 11:00 every tick",
+    "2026-01-08 11:00 every tick",
+    "2026-01-09 11:00 every tick",
+    "2026-01-10 11:00 every tick",
+    "2026-01-11 11:00 every tick",
+    "2026-01-12 11:00 every tick",
+    "2026-01-13 11:00 every tick",
+    "2026-01-14 11:00 every tick",
+    "2026-01-15 11:00 every tick",
+    "2026-01-16 11:00 every tick",
+    "2026-01-17 11:00 every tick",
+    "2026-01-18 11:00 every tick",
+    "2026-01-19 11:00 every tick",
+    "2026-01-20 11:00 every tick",
+    "2026-01-21 11:00 every tick",
+    "2026-01-22 11:00 every tick",
+    "2026-01-23 11:00 every tick",
+    "2026-01-24 11:00 every tick",
+    "2026-01-25 11:00 every tick",
+    "2026-01-26 11:00 every tick",
+    "2026-01-27 11:00 every tick",
+    "2026-01-28 11:00 every tick",
+    "2026-01-29 11:00 every tick",
+    "2026-01-30 11:00 every tick",
+    "2026-01-31 11:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-01 11:00",
+    "2025-12-02 11:00",
+    "2025-12-03 11:00",
+    "2025-12-04 11:00",
+    "2025-12-05 11:00",
+    "2025-12-06 11:00",
+    "2025-12-07 11:00",
+    "2025-12-08 11:00",
+    "2025-12-09 11:00",
+    "2025-12-10 11:00",
+    "2025-12-11 11:00",
+    "2025-12-12 11:00",
+    "2025-12-13 11:00",
+    "2025-12-14 11:00",
+    "2025-12-15 11:00",
+    "2025-12-16 11:00",
+    "2025-12-17 11:00",
+    "2025-12-18 11:00",
+    "2025-12-19 11:00",
+    "2025-12-20 11:00",
+    "2025-12-21 11:00",
+    "2025-12-22 11:00",
+    "2025-12-23 11:00",
+    "2025-12-24 11:00",
+    "2025-12-25 11:00",
+    "2025-12-26 11:00",
+    "2025-12-27 11:00",
+    "2025-12-28 11:00",
+    "2025-12-29 11:00",
+    "2025-12-30 11:00",
+    "2025-12-31 11:00",
+    "2026-01-01 11:00",
+    "2026-01-02 11:00",
+    "2026-01-03 11:00",
+    "2026-01-04 11:00",
+    "2026-01-05 11:00",
+    "2026-01-06 11:00",
+    "2026-01-07 11:00",
+    "2026-01-08 11:00",
+    "2026-01-09 11:00",
+    "2026-01-10 11:00",
+    "2026-01-11 11:00",
+    "2026-01-12 11:00",
+    "2026-01-13 11:00",
+    "2026-01-14 11:00",
+    "2026-01-15 11:00",
+    "2026-01-16 11:00",
+    "2026-01-17 11:00",
+    "2026-01-18 11:00",
+    "2026-01-19 11:00",
+    "2026-01-20 11:00",
+    "2026-01-21 11:00",
+    "2026-01-22 11:00",
+    "2026-01-23 11:00",
+    "2026-01-24 11:00",
+    "2026-01-25 11:00",
+    "2026-01-26 11:00",
+    "2026-01-27 11:00",
+    "2026-01-28 11:00",
+    "2026-01-29 11:00",
+    "2026-01-30 11:00",
+    "2026-01-31 11:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 62
+   }
+  }
+ ],
+ "control_every_5_minutes/v2_good": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-every-5-minutes-v2-good-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-31 20:05 every tick",
+    "2025-12-31 20:10 every tick",
+    "2025-12-31 20:15 every tick",
+    "2025-12-31 20:20 every tick",
+    "2025-12-31 20:25 every tick",
+    "2025-12-31 20:30 every tick",
+    "2025-12-31 20:35 every tick",
+    "2025-12-31 20:40 every tick",
+    "2025-12-31 20:45 every tick",
+    "2025-12-31 20:50 every tick",
+    "2025-12-31 20:55 every tick",
+    "2025-12-31 21:00 every tick",
+    "2025-12-31 21:05 every tick",
+    "2025-12-31 21:10 every tick",
+    "2025-12-31 21:15 every tick",
+    "2025-12-31 21:20 every tick",
+    "2025-12-31 21:25 every tick",
+    "2025-12-31 21:30 every tick",
+    "2025-12-31 21:35 every tick",
+    "2025-12-31 21:40 every tick",
+    "2025-12-31 21:45 every tick",
+    "2025-12-31 21:50 every tick",
+    "2025-12-31 21:55 every tick",
+    "2025-12-31 22:00 every tick",
+    "2025-12-31 22:05 every tick",
+    "2025-12-31 22:10 every tick",
+    "2025-12-31 22:15 every tick",
+    "2025-12-31 22:20 every tick",
+    "2025-12-31 22:25 every tick",
+    "2025-12-31 22:30 every tick",
+    "2025-12-31 22:35 every tick",
+    "2025-12-31 22:40 every tick",
+    "2025-12-31 22:45 every tick",
+    "2025-12-31 22:50 every tick",
+    "2025-12-31 22:55 every tick",
+    "2025-12-31 23:00 every tick",
+    "2025-12-31 23:05 every tick",
+    "2025-12-31 23:10 every tick",
+    "2025-12-31 23:15 every tick",
+    "2025-12-31 23:20 every tick",
+    "2025-12-31 23:25 every tick",
+    "2025-12-31 23:30 every tick",
+    "2025-12-31 23:35 every tick",
+    "2025-12-31 23:40 every tick",
+    "2025-12-31 23:45 every tick",
+    "2025-12-31 23:50 every tick",
+    "2025-12-31 23:55 every tick",
+    "2026-01-01 00:00 every tick",
+    "2026-01-01 00:05 every tick",
+    "2026-01-01 00:10 every tick",
+    "2026-01-01 00:15 every tick",
+    "2026-01-01 00:20 every tick",
+    "2026-01-01 00:25 every tick",
+    "2026-01-01 00:30 every tick",
+    "2026-01-01 00:35 every tick",
+    "2026-01-01 00:40 every tick",
+    "2026-01-01 00:45 every tick",
+    "2026-01-01 00:50 every tick",
+    "2026-01-01 00:55 every tick",
+    "2026-01-01 01:00 every tick",
+    "2026-01-01 01:05 every tick",
+    "2026-01-01 01:10 every tick",
+    "2026-01-01 01:15 every tick",
+    "2026-01-01 01:20 every tick",
+    "2026-01-01 01:25 every tick",
+    "2026-01-01 01:30 every tick",
+    "2026-01-01 01:35 every tick",
+    "2026-01-01 01:40 every tick",
+    "2026-01-01 01:45 every tick",
+    "2026-01-01 01:50 every tick",
+    "2026-01-01 01:55 every tick",
+    "2026-01-01 02:00 every tick",
+    "2026-01-01 02:05 every tick",
+    "2026-01-01 02:10 every tick",
+    "2026-01-01 02:15 every tick",
+    "2026-01-01 02:20 every tick",
+    "2026-01-01 02:25 every tick",
+    "2026-01-01 02:30 every tick",
+    "2026-01-01 02:35 every tick",
+    "2026-01-01 02:40 every tick",
+    "2026-01-01 02:45 every tick",
+    "2026-01-01 02:50 every tick",
+    "2026-01-01 02:55 every tick",
+    "2026-01-01 03:00 every tick",
+    "2026-01-01 03:05 every tick",
+    "2026-01-01 03:10 every tick",
+    "2026-01-01 03:15 every tick",
+    "2026-01-01 03:20 every tick",
+    "2026-01-01 03:25 every tick",
+    "2026-01-01 03:30 every tick",
+    "2026-01-01 03:35 every tick",
+    "2026-01-01 03:40 every tick",
+    "2026-01-01 03:45 every tick",
+    "2026-01-01 03:50 every tick",
+    "2026-01-01 03:55 every tick",
+    "2026-01-01 04:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-31 20:05",
+    "2025-12-31 20:10",
+    "2025-12-31 20:15",
+    "2025-12-31 20:20",
+    "2025-12-31 20:25",
+    "2025-12-31 20:30",
+    "2025-12-31 20:35",
+    "2025-12-31 20:40",
+    "2025-12-31 20:45",
+    "2025-12-31 20:50",
+    "2025-12-31 20:55",
+    "2025-12-31 21:00",
+    "2025-12-31 21:05",
+    "2025-12-31 21:10",
+    "2025-12-31 21:15",
+    "2025-12-31 21:20",
+    "2025-12-31 21:25",
+    "2025-12-31 21:30",
+    "2025-12-31 21:35",
+    "2025-12-31 21:40",
+    "2025-12-31 21:45",
+    "2025-12-31 21:50",
+    "2025-12-31 21:55",
+    "2025-12-31 22:00",
+    "2025-12-31 22:05",
+    "2025-12-31 22:10",
+    "2025-12-31 22:15",
+    "2025-12-31 22:20",
+    "2025-12-31 22:25",
+    "2025-12-31 22:30",
+    "2025-12-31 22:35",
+    "2025-12-31 22:40",
+    "2025-12-31 22:45",
+    "2025-12-31 22:50",
+    "2025-12-31 22:55",
+    "2025-12-31 23:00",
+    "2025-12-31 23:05",
+    "2025-12-31 23:10",
+    "2025-12-31 23:15",
+    "2025-12-31 23:20",
+    "2025-12-31 23:25",
+    "2025-12-31 23:30",
+    "2025-12-31 23:35",
+    "2025-12-31 23:40",
+    "2025-12-31 23:45",
+    "2025-12-31 23:50",
+    "2025-12-31 23:55",
+    "2026-01-01 00:00",
+    "2026-01-01 00:05",
+    "2026-01-01 00:10",
+    "2026-01-01 00:15",
+    "2026-01-01 00:20",
+    "2026-01-01 00:25",
+    "2026-01-01 00:30",
+    "2026-01-01 00:35",
+    "2026-01-01 00:40",
+    "2026-01-01 00:45",
+    "2026-01-01 00:50",
+    "2026-01-01 00:55",
+    "2026-01-01 01:00",
+    "2026-01-01 01:05",
+    "2026-01-01 01:10",
+    "2026-01-01 01:15",
+    "2026-01-01 01:20",
+    "2026-01-01 01:25",
+    "2026-01-01 01:30",
+    "2026-01-01 01:35",
+    "2026-01-01 01:40",
+    "2026-01-01 01:45",
+    "2026-01-01 01:50",
+    "2026-01-01 01:55",
+    "2026-01-01 02:00",
+    "2026-01-01 02:05",
+    "2026-01-01 02:10",
+    "2026-01-01 02:15",
+    "2026-01-01 02:20",
+    "2026-01-01 02:25",
+    "2026-01-01 02:30",
+    "2026-01-01 02:35",
+    "2026-01-01 02:40",
+    "2026-01-01 02:45",
+    "2026-01-01 02:50",
+    "2026-01-01 02:55",
+    "2026-01-01 03:00",
+    "2026-01-01 03:05",
+    "2026-01-01 03:10",
+    "2026-01-01 03:15",
+    "2026-01-01 03:20",
+    "2026-01-01 03:25",
+    "2026-01-01 03:30",
+    "2026-01-01 03:35",
+    "2026-01-01 03:40",
+    "2026-01-01 03:45",
+    "2026-01-01 03:50",
+    "2026-01-01 03:55",
+    "2026-01-01 04:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 96
+   }
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-every-5-minutes-v2-good-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-31 20:05 every tick",
+    "2025-12-31 20:10 every tick",
+    "2025-12-31 20:15 every tick",
+    "2025-12-31 20:20 every tick",
+    "2025-12-31 20:25 every tick",
+    "2025-12-31 20:30 every tick",
+    "2025-12-31 20:35 every tick",
+    "2025-12-31 20:40 every tick",
+    "2025-12-31 20:45 every tick",
+    "2025-12-31 20:50 every tick",
+    "2025-12-31 20:55 every tick",
+    "2025-12-31 21:00 every tick",
+    "2025-12-31 21:05 every tick",
+    "2025-12-31 21:10 every tick",
+    "2025-12-31 21:15 every tick",
+    "2025-12-31 21:20 every tick",
+    "2025-12-31 21:25 every tick",
+    "2025-12-31 21:30 every tick",
+    "2025-12-31 21:35 every tick",
+    "2025-12-31 21:40 every tick",
+    "2025-12-31 21:45 every tick",
+    "2025-12-31 21:50 every tick",
+    "2025-12-31 21:55 every tick",
+    "2025-12-31 22:00 every tick",
+    "2025-12-31 22:05 every tick",
+    "2025-12-31 22:10 every tick",
+    "2025-12-31 22:15 every tick",
+    "2025-12-31 22:20 every tick",
+    "2025-12-31 22:25 every tick",
+    "2025-12-31 22:30 every tick",
+    "2025-12-31 22:35 every tick",
+    "2025-12-31 22:40 every tick",
+    "2025-12-31 22:45 every tick",
+    "2025-12-31 22:50 every tick",
+    "2025-12-31 22:55 every tick",
+    "2025-12-31 23:00 every tick",
+    "2025-12-31 23:05 every tick",
+    "2025-12-31 23:10 every tick",
+    "2025-12-31 23:15 every tick",
+    "2025-12-31 23:20 every tick",
+    "2025-12-31 23:25 every tick",
+    "2025-12-31 23:30 every tick",
+    "2025-12-31 23:35 every tick",
+    "2025-12-31 23:40 every tick",
+    "2025-12-31 23:45 every tick",
+    "2025-12-31 23:50 every tick",
+    "2025-12-31 23:55 every tick",
+    "2026-01-01 00:00 every tick",
+    "2026-01-01 00:05 every tick",
+    "2026-01-01 00:10 every tick",
+    "2026-01-01 00:15 every tick",
+    "2026-01-01 00:20 every tick",
+    "2026-01-01 00:25 every tick",
+    "2026-01-01 00:30 every tick",
+    "2026-01-01 00:35 every tick",
+    "2026-01-01 00:40 every tick",
+    "2026-01-01 00:45 every tick",
+    "2026-01-01 00:50 every tick",
+    "2026-01-01 00:55 every tick",
+    "2026-01-01 01:00 every tick",
+    "2026-01-01 01:05 every tick",
+    "2026-01-01 01:10 every tick",
+    "2026-01-01 01:15 every tick",
+    "2026-01-01 01:20 every tick",
+    "2026-01-01 01:25 every tick",
+    "2026-01-01 01:30 every tick",
+    "2026-01-01 01:35 every tick",
+    "2026-01-01 01:40 every tick",
+    "2026-01-01 01:45 every tick",
+    "2026-01-01 01:50 every tick",
+    "2026-01-01 01:55 every tick",
+    "2026-01-01 02:00 every tick",
+    "2026-01-01 02:05 every tick",
+    "2026-01-01 02:10 every tick",
+    "2026-01-01 02:15 every tick",
+    "2026-01-01 02:20 every tick",
+    "2026-01-01 02:25 every tick",
+    "2026-01-01 02:30 every tick",
+    "2026-01-01 02:35 every tick",
+    "2026-01-01 02:40 every tick",
+    "2026-01-01 02:45 every tick",
+    "2026-01-01 02:50 every tick",
+    "2026-01-01 02:55 every tick",
+    "2026-01-01 03:00 every tick",
+    "2026-01-01 03:05 every tick",
+    "2026-01-01 03:10 every tick",
+    "2026-01-01 03:15 every tick",
+    "2026-01-01 03:20 every tick",
+    "2026-01-01 03:25 every tick",
+    "2026-01-01 03:30 every tick",
+    "2026-01-01 03:35 every tick",
+    "2026-01-01 03:40 every tick",
+    "2026-01-01 03:45 every tick",
+    "2026-01-01 03:50 every tick",
+    "2026-01-01 03:55 every tick",
+    "2026-01-01 04:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-31 20:05",
+    "2025-12-31 20:10",
+    "2025-12-31 20:15",
+    "2025-12-31 20:20",
+    "2025-12-31 20:25",
+    "2025-12-31 20:30",
+    "2025-12-31 20:35",
+    "2025-12-31 20:40",
+    "2025-12-31 20:45",
+    "2025-12-31 20:50",
+    "2025-12-31 20:55",
+    "2025-12-31 21:00",
+    "2025-12-31 21:05",
+    "2025-12-31 21:10",
+    "2025-12-31 21:15",
+    "2025-12-31 21:20",
+    "2025-12-31 21:25",
+    "2025-12-31 21:30",
+    "2025-12-31 21:35",
+    "2025-12-31 21:40",
+    "2025-12-31 21:45",
+    "2025-12-31 21:50",
+    "2025-12-31 21:55",
+    "2025-12-31 22:00",
+    "2025-12-31 22:05",
+    "2025-12-31 22:10",
+    "2025-12-31 22:15",
+    "2025-12-31 22:20",
+    "2025-12-31 22:25",
+    "2025-12-31 22:30",
+    "2025-12-31 22:35",
+    "2025-12-31 22:40",
+    "2025-12-31 22:45",
+    "2025-12-31 22:50",
+    "2025-12-31 22:55",
+    "2025-12-31 23:00",
+    "2025-12-31 23:05",
+    "2025-12-31 23:10",
+    "2025-12-31 23:15",
+    "2025-12-31 23:20",
+    "2025-12-31 23:25",
+    "2025-12-31 23:30",
+    "2025-12-31 23:35",
+    "2025-12-31 23:40",
+    "2025-12-31 23:45",
+    "2025-12-31 23:50",
+    "2025-12-31 23:55",
+    "2026-01-01 00:00",
+    "2026-01-01 00:05",
+    "2026-01-01 00:10",
+    "2026-01-01 00:15",
+    "2026-01-01 00:20",
+    "2026-01-01 00:25",
+    "2026-01-01 00:30",
+    "2026-01-01 00:35",
+    "2026-01-01 00:40",
+    "2026-01-01 00:45",
+    "2026-01-01 00:50",
+    "2026-01-01 00:55",
+    "2026-01-01 01:00",
+    "2026-01-01 01:05",
+    "2026-01-01 01:10",
+    "2026-01-01 01:15",
+    "2026-01-01 01:20",
+    "2026-01-01 01:25",
+    "2026-01-01 01:30",
+    "2026-01-01 01:35",
+    "2026-01-01 01:40",
+    "2026-01-01 01:45",
+    "2026-01-01 01:50",
+    "2026-01-01 01:55",
+    "2026-01-01 02:00",
+    "2026-01-01 02:05",
+    "2026-01-01 02:10",
+    "2026-01-01 02:15",
+    "2026-01-01 02:20",
+    "2026-01-01 02:25",
+    "2026-01-01 02:30",
+    "2026-01-01 02:35",
+    "2026-01-01 02:40",
+    "2026-01-01 02:45",
+    "2026-01-01 02:50",
+    "2026-01-01 02:55",
+    "2026-01-01 03:00",
+    "2026-01-01 03:05",
+    "2026-01-01 03:10",
+    "2026-01-01 03:15",
+    "2026-01-01 03:20",
+    "2026-01-01 03:25",
+    "2026-01-01 03:30",
+    "2026-01-01 03:35",
+    "2026-01-01 03:40",
+    "2026-01-01 03:45",
+    "2026-01-01 03:50",
+    "2026-01-01 03:55",
+    "2026-01-01 04:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 96
+   }
+  }
+ ],
+ "control_hourly/v2_good": [
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-hourly-v2-good-0",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-29 01:00 every tick",
+    "2025-12-29 02:00 every tick",
+    "2025-12-29 03:00 every tick",
+    "2025-12-29 04:00 every tick",
+    "2025-12-29 05:00 every tick",
+    "2025-12-29 06:00 every tick",
+    "2025-12-29 07:00 every tick",
+    "2025-12-29 08:00 every tick",
+    "2025-12-29 09:00 every tick",
+    "2025-12-29 10:00 every tick",
+    "2025-12-29 11:00 every tick",
+    "2025-12-29 12:00 every tick",
+    "2025-12-29 13:00 every tick",
+    "2025-12-29 14:00 every tick",
+    "2025-12-29 15:00 every tick",
+    "2025-12-29 16:00 every tick",
+    "2025-12-29 17:00 every tick",
+    "2025-12-29 18:00 every tick",
+    "2025-12-29 19:00 every tick",
+    "2025-12-29 20:00 every tick",
+    "2025-12-29 21:00 every tick",
+    "2025-12-29 22:00 every tick",
+    "2025-12-29 23:00 every tick",
+    "2025-12-30 00:00 every tick",
+    "2025-12-30 01:00 every tick",
+    "2025-12-30 02:00 every tick",
+    "2025-12-30 03:00 every tick",
+    "2025-12-30 04:00 every tick",
+    "2025-12-30 05:00 every tick",
+    "2025-12-30 06:00 every tick",
+    "2025-12-30 07:00 every tick",
+    "2025-12-30 08:00 every tick",
+    "2025-12-30 09:00 every tick",
+    "2025-12-30 10:00 every tick",
+    "2025-12-30 11:00 every tick",
+    "2025-12-30 12:00 every tick",
+    "2025-12-30 13:00 every tick",
+    "2025-12-30 14:00 every tick",
+    "2025-12-30 15:00 every tick",
+    "2025-12-30 16:00 every tick",
+    "2025-12-30 17:00 every tick",
+    "2025-12-30 18:00 every tick",
+    "2025-12-30 19:00 every tick",
+    "2025-12-30 20:00 every tick",
+    "2025-12-30 21:00 every tick",
+    "2025-12-30 22:00 every tick",
+    "2025-12-30 23:00 every tick",
+    "2025-12-31 00:00 every tick",
+    "2025-12-31 01:00 every tick",
+    "2025-12-31 02:00 every tick",
+    "2025-12-31 03:00 every tick",
+    "2025-12-31 04:00 every tick",
+    "2025-12-31 05:00 every tick",
+    "2025-12-31 06:00 every tick",
+    "2025-12-31 07:00 every tick",
+    "2025-12-31 08:00 every tick",
+    "2025-12-31 09:00 every tick",
+    "2025-12-31 10:00 every tick",
+    "2025-12-31 11:00 every tick",
+    "2025-12-31 12:00 every tick",
+    "2025-12-31 13:00 every tick",
+    "2025-12-31 14:00 every tick",
+    "2025-12-31 15:00 every tick",
+    "2025-12-31 16:00 every tick",
+    "2025-12-31 17:00 every tick",
+    "2025-12-31 18:00 every tick",
+    "2025-12-31 19:00 every tick",
+    "2025-12-31 20:00 every tick",
+    "2025-12-31 21:00 every tick",
+    "2025-12-31 22:00 every tick",
+    "2025-12-31 23:00 every tick",
+    "2026-01-01 00:00 every tick",
+    "2026-01-01 01:00 every tick",
+    "2026-01-01 02:00 every tick",
+    "2026-01-01 03:00 every tick",
+    "2026-01-01 04:00 every tick",
+    "2026-01-01 05:00 every tick",
+    "2026-01-01 06:00 every tick",
+    "2026-01-01 07:00 every tick",
+    "2026-01-01 08:00 every tick",
+    "2026-01-01 09:00 every tick",
+    "2026-01-01 10:00 every tick",
+    "2026-01-01 11:00 every tick",
+    "2026-01-01 12:00 every tick",
+    "2026-01-01 13:00 every tick",
+    "2026-01-01 14:00 every tick",
+    "2026-01-01 15:00 every tick",
+    "2026-01-01 16:00 every tick",
+    "2026-01-01 17:00 every tick",
+    "2026-01-01 18:00 every tick",
+    "2026-01-01 19:00 every tick",
+    "2026-01-01 20:00 every tick",
+    "2026-01-01 21:00 every tick",
+    "2026-01-01 22:00 every tick",
+    "2026-01-01 23:00 every tick",
+    "2026-01-02 00:00 every tick",
+    "2026-01-02 01:00 every tick",
+    "2026-01-02 02:00 every tick",
+    "2026-01-02 03:00 every tick",
+    "2026-01-02 04:00 every tick",
+    "2026-01-02 05:00 every tick",
+    "2026-01-02 06:00 every tick",
+    "2026-01-02 07:00 every tick",
+    "2026-01-02 08:00 every tick",
+    "2026-01-02 09:00 every tick",
+    "2026-01-02 10:00 every tick",
+    "2026-01-02 11:00 every tick",
+    "2026-01-02 12:00 every tick",
+    "2026-01-02 13:00 every tick",
+    "2026-01-02 14:00 every tick",
+    "2026-01-02 15:00 every tick",
+    "2026-01-02 16:00 every tick",
+    "2026-01-02 17:00 every tick",
+    "2026-01-02 18:00 every tick",
+    "2026-01-02 19:00 every tick",
+    "2026-01-02 20:00 every tick",
+    "2026-01-02 21:00 every tick",
+    "2026-01-02 22:00 every tick",
+    "2026-01-02 23:00 every tick",
+    "2026-01-03 00:00 every tick",
+    "2026-01-03 01:00 every tick",
+    "2026-01-03 02:00 every tick",
+    "2026-01-03 03:00 every tick",
+    "2026-01-03 04:00 every tick",
+    "2026-01-03 05:00 every tick",
+    "2026-01-03 06:00 every tick",
+    "2026-01-03 07:00 every tick",
+    "2026-01-03 08:00 every tick",
+    "2026-01-03 09:00 every tick",
+    "2026-01-03 10:00 every tick",
+    "2026-01-03 11:00 every tick",
+    "2026-01-03 12:00 every tick",
+    "2026-01-03 13:00 every tick",
+    "2026-01-03 14:00 every tick",
+    "2026-01-03 15:00 every tick",
+    "2026-01-03 16:00 every tick",
+    "2026-01-03 17:00 every tick",
+    "2026-01-03 18:00 every tick",
+    "2026-01-03 19:00 every tick",
+    "2026-01-03 20:00 every tick",
+    "2026-01-03 21:00 every tick",
+    "2026-01-03 22:00 every tick",
+    "2026-01-03 23:00 every tick",
+    "2026-01-04 00:00 every tick",
+    "2026-01-04 01:00 every tick",
+    "2026-01-04 02:00 every tick",
+    "2026-01-04 03:00 every tick",
+    "2026-01-04 04:00 every tick",
+    "2026-01-04 05:00 every tick",
+    "2026-01-04 06:00 every tick",
+    "2026-01-04 07:00 every tick",
+    "2026-01-04 08:00 every tick",
+    "2026-01-04 09:00 every tick",
+    "2026-01-04 10:00 every tick",
+    "2026-01-04 11:00 every tick",
+    "2026-01-04 12:00 every tick",
+    "2026-01-04 13:00 every tick",
+    "2026-01-04 14:00 every tick",
+    "2026-01-04 15:00 every tick",
+    "2026-01-04 16:00 every tick",
+    "2026-01-04 17:00 every tick",
+    "2026-01-04 18:00 every tick",
+    "2026-01-04 19:00 every tick",
+    "2026-01-04 20:00 every tick",
+    "2026-01-04 21:00 every tick",
+    "2026-01-04 22:00 every tick",
+    "2026-01-04 23:00 every tick",
+    "2026-01-05 00:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-29 01:00",
+    "2025-12-29 02:00",
+    "2025-12-29 03:00",
+    "2025-12-29 04:00",
+    "2025-12-29 05:00",
+    "2025-12-29 06:00",
+    "2025-12-29 07:00",
+    "2025-12-29 08:00",
+    "2025-12-29 09:00",
+    "2025-12-29 10:00",
+    "2025-12-29 11:00",
+    "2025-12-29 12:00",
+    "2025-12-29 13:00",
+    "2025-12-29 14:00",
+    "2025-12-29 15:00",
+    "2025-12-29 16:00",
+    "2025-12-29 17:00",
+    "2025-12-29 18:00",
+    "2025-12-29 19:00",
+    "2025-12-29 20:00",
+    "2025-12-29 21:00",
+    "2025-12-29 22:00",
+    "2025-12-29 23:00",
+    "2025-12-30 00:00",
+    "2025-12-30 01:00",
+    "2025-12-30 02:00",
+    "2025-12-30 03:00",
+    "2025-12-30 04:00",
+    "2025-12-30 05:00",
+    "2025-12-30 06:00",
+    "2025-12-30 07:00",
+    "2025-12-30 08:00",
+    "2025-12-30 09:00",
+    "2025-12-30 10:00",
+    "2025-12-30 11:00",
+    "2025-12-30 12:00",
+    "2025-12-30 13:00",
+    "2025-12-30 14:00",
+    "2025-12-30 15:00",
+    "2025-12-30 16:00",
+    "2025-12-30 17:00",
+    "2025-12-30 18:00",
+    "2025-12-30 19:00",
+    "2025-12-30 20:00",
+    "2025-12-30 21:00",
+    "2025-12-30 22:00",
+    "2025-12-30 23:00",
+    "2025-12-31 00:00",
+    "2025-12-31 01:00",
+    "2025-12-31 02:00",
+    "2025-12-31 03:00",
+    "2025-12-31 04:00",
+    "2025-12-31 05:00",
+    "2025-12-31 06:00",
+    "2025-12-31 07:00",
+    "2025-12-31 08:00",
+    "2025-12-31 09:00",
+    "2025-12-31 10:00",
+    "2025-12-31 11:00",
+    "2025-12-31 12:00",
+    "2025-12-31 13:00",
+    "2025-12-31 14:00",
+    "2025-12-31 15:00",
+    "2025-12-31 16:00",
+    "2025-12-31 17:00",
+    "2025-12-31 18:00",
+    "2025-12-31 19:00",
+    "2025-12-31 20:00",
+    "2025-12-31 21:00",
+    "2025-12-31 22:00",
+    "2025-12-31 23:00",
+    "2026-01-01 00:00",
+    "2026-01-01 01:00",
+    "2026-01-01 02:00",
+    "2026-01-01 03:00",
+    "2026-01-01 04:00",
+    "2026-01-01 05:00",
+    "2026-01-01 06:00",
+    "2026-01-01 07:00",
+    "2026-01-01 08:00",
+    "2026-01-01 09:00",
+    "2026-01-01 10:00",
+    "2026-01-01 11:00",
+    "2026-01-01 12:00",
+    "2026-01-01 13:00",
+    "2026-01-01 14:00",
+    "2026-01-01 15:00",
+    "2026-01-01 16:00",
+    "2026-01-01 17:00",
+    "2026-01-01 18:00",
+    "2026-01-01 19:00",
+    "2026-01-01 20:00",
+    "2026-01-01 21:00",
+    "2026-01-01 22:00",
+    "2026-01-01 23:00",
+    "2026-01-02 00:00",
+    "2026-01-02 01:00",
+    "2026-01-02 02:00",
+    "2026-01-02 03:00",
+    "2026-01-02 04:00",
+    "2026-01-02 05:00",
+    "2026-01-02 06:00",
+    "2026-01-02 07:00",
+    "2026-01-02 08:00",
+    "2026-01-02 09:00",
+    "2026-01-02 10:00",
+    "2026-01-02 11:00",
+    "2026-01-02 12:00",
+    "2026-01-02 13:00",
+    "2026-01-02 14:00",
+    "2026-01-02 15:00",
+    "2026-01-02 16:00",
+    "2026-01-02 17:00",
+    "2026-01-02 18:00",
+    "2026-01-02 19:00",
+    "2026-01-02 20:00",
+    "2026-01-02 21:00",
+    "2026-01-02 22:00",
+    "2026-01-02 23:00",
+    "2026-01-03 00:00",
+    "2026-01-03 01:00",
+    "2026-01-03 02:00",
+    "2026-01-03 03:00",
+    "2026-01-03 04:00",
+    "2026-01-03 05:00",
+    "2026-01-03 06:00",
+    "2026-01-03 07:00",
+    "2026-01-03 08:00",
+    "2026-01-03 09:00",
+    "2026-01-03 10:00",
+    "2026-01-03 11:00",
+    "2026-01-03 12:00",
+    "2026-01-03 13:00",
+    "2026-01-03 14:00",
+    "2026-01-03 15:00",
+    "2026-01-03 16:00",
+    "2026-01-03 17:00",
+    "2026-01-03 18:00",
+    "2026-01-03 19:00",
+    "2026-01-03 20:00",
+    "2026-01-03 21:00",
+    "2026-01-03 22:00",
+    "2026-01-03 23:00",
+    "2026-01-04 00:00",
+    "2026-01-04 01:00",
+    "2026-01-04 02:00",
+    "2026-01-04 03:00",
+    "2026-01-04 04:00",
+    "2026-01-04 05:00",
+    "2026-01-04 06:00",
+    "2026-01-04 07:00",
+    "2026-01-04 08:00",
+    "2026-01-04 09:00",
+    "2026-01-04 10:00",
+    "2026-01-04 11:00",
+    "2026-01-04 12:00",
+    "2026-01-04 13:00",
+    "2026-01-04 14:00",
+    "2026-01-04 15:00",
+    "2026-01-04 16:00",
+    "2026-01-04 17:00",
+    "2026-01-04 18:00",
+    "2026-01-04 19:00",
+    "2026-01-04 20:00",
+    "2026-01-04 21:00",
+    "2026-01-04 22:00",
+    "2026-01-04 23:00",
+    "2026-01-05 00:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 168
+   }
+  },
+  {
+   "validate": [
+    200,
+    [
+     {
+      "index": 0,
+      "namespace": "company.team",
+      "flow": "k3-control-hourly-v2-good-1",
+      "outdated": false,
+      "deprecationPaths": [],
+      "warnings": [],
+      "infos": [],
+      "errors": [],
+      "constraints": ""
+     }
+    ]
+   ],
+   "save_status": 200,
+   "outcome": "SUCCESS",
+   "effects": [
+    "2025-12-29 01:00 every tick",
+    "2025-12-29 02:00 every tick",
+    "2025-12-29 03:00 every tick",
+    "2025-12-29 04:00 every tick",
+    "2025-12-29 05:00 every tick",
+    "2025-12-29 06:00 every tick",
+    "2025-12-29 07:00 every tick",
+    "2025-12-29 08:00 every tick",
+    "2025-12-29 09:00 every tick",
+    "2025-12-29 10:00 every tick",
+    "2025-12-29 11:00 every tick",
+    "2025-12-29 12:00 every tick",
+    "2025-12-29 13:00 every tick",
+    "2025-12-29 14:00 every tick",
+    "2025-12-29 15:00 every tick",
+    "2025-12-29 16:00 every tick",
+    "2025-12-29 17:00 every tick",
+    "2025-12-29 18:00 every tick",
+    "2025-12-29 19:00 every tick",
+    "2025-12-29 20:00 every tick",
+    "2025-12-29 21:00 every tick",
+    "2025-12-29 22:00 every tick",
+    "2025-12-29 23:00 every tick",
+    "2025-12-30 00:00 every tick",
+    "2025-12-30 01:00 every tick",
+    "2025-12-30 02:00 every tick",
+    "2025-12-30 03:00 every tick",
+    "2025-12-30 04:00 every tick",
+    "2025-12-30 05:00 every tick",
+    "2025-12-30 06:00 every tick",
+    "2025-12-30 07:00 every tick",
+    "2025-12-30 08:00 every tick",
+    "2025-12-30 09:00 every tick",
+    "2025-12-30 10:00 every tick",
+    "2025-12-30 11:00 every tick",
+    "2025-12-30 12:00 every tick",
+    "2025-12-30 13:00 every tick",
+    "2025-12-30 14:00 every tick",
+    "2025-12-30 15:00 every tick",
+    "2025-12-30 16:00 every tick",
+    "2025-12-30 17:00 every tick",
+    "2025-12-30 18:00 every tick",
+    "2025-12-30 19:00 every tick",
+    "2025-12-30 20:00 every tick",
+    "2025-12-30 21:00 every tick",
+    "2025-12-30 22:00 every tick",
+    "2025-12-30 23:00 every tick",
+    "2025-12-31 00:00 every tick",
+    "2025-12-31 01:00 every tick",
+    "2025-12-31 02:00 every tick",
+    "2025-12-31 03:00 every tick",
+    "2025-12-31 04:00 every tick",
+    "2025-12-31 05:00 every tick",
+    "2025-12-31 06:00 every tick",
+    "2025-12-31 07:00 every tick",
+    "2025-12-31 08:00 every tick",
+    "2025-12-31 09:00 every tick",
+    "2025-12-31 10:00 every tick",
+    "2025-12-31 11:00 every tick",
+    "2025-12-31 12:00 every tick",
+    "2025-12-31 13:00 every tick",
+    "2025-12-31 14:00 every tick",
+    "2025-12-31 15:00 every tick",
+    "2025-12-31 16:00 every tick",
+    "2025-12-31 17:00 every tick",
+    "2025-12-31 18:00 every tick",
+    "2025-12-31 19:00 every tick",
+    "2025-12-31 20:00 every tick",
+    "2025-12-31 21:00 every tick",
+    "2025-12-31 22:00 every tick",
+    "2025-12-31 23:00 every tick",
+    "2026-01-01 00:00 every tick",
+    "2026-01-01 01:00 every tick",
+    "2026-01-01 02:00 every tick",
+    "2026-01-01 03:00 every tick",
+    "2026-01-01 04:00 every tick",
+    "2026-01-01 05:00 every tick",
+    "2026-01-01 06:00 every tick",
+    "2026-01-01 07:00 every tick",
+    "2026-01-01 08:00 every tick",
+    "2026-01-01 09:00 every tick",
+    "2026-01-01 10:00 every tick",
+    "2026-01-01 11:00 every tick",
+    "2026-01-01 12:00 every tick",
+    "2026-01-01 13:00 every tick",
+    "2026-01-01 14:00 every tick",
+    "2026-01-01 15:00 every tick",
+    "2026-01-01 16:00 every tick",
+    "2026-01-01 17:00 every tick",
+    "2026-01-01 18:00 every tick",
+    "2026-01-01 19:00 every tick",
+    "2026-01-01 20:00 every tick",
+    "2026-01-01 21:00 every tick",
+    "2026-01-01 22:00 every tick",
+    "2026-01-01 23:00 every tick",
+    "2026-01-02 00:00 every tick",
+    "2026-01-02 01:00 every tick",
+    "2026-01-02 02:00 every tick",
+    "2026-01-02 03:00 every tick",
+    "2026-01-02 04:00 every tick",
+    "2026-01-02 05:00 every tick",
+    "2026-01-02 06:00 every tick",
+    "2026-01-02 07:00 every tick",
+    "2026-01-02 08:00 every tick",
+    "2026-01-02 09:00 every tick",
+    "2026-01-02 10:00 every tick",
+    "2026-01-02 11:00 every tick",
+    "2026-01-02 12:00 every tick",
+    "2026-01-02 13:00 every tick",
+    "2026-01-02 14:00 every tick",
+    "2026-01-02 15:00 every tick",
+    "2026-01-02 16:00 every tick",
+    "2026-01-02 17:00 every tick",
+    "2026-01-02 18:00 every tick",
+    "2026-01-02 19:00 every tick",
+    "2026-01-02 20:00 every tick",
+    "2026-01-02 21:00 every tick",
+    "2026-01-02 22:00 every tick",
+    "2026-01-02 23:00 every tick",
+    "2026-01-03 00:00 every tick",
+    "2026-01-03 01:00 every tick",
+    "2026-01-03 02:00 every tick",
+    "2026-01-03 03:00 every tick",
+    "2026-01-03 04:00 every tick",
+    "2026-01-03 05:00 every tick",
+    "2026-01-03 06:00 every tick",
+    "2026-01-03 07:00 every tick",
+    "2026-01-03 08:00 every tick",
+    "2026-01-03 09:00 every tick",
+    "2026-01-03 10:00 every tick",
+    "2026-01-03 11:00 every tick",
+    "2026-01-03 12:00 every tick",
+    "2026-01-03 13:00 every tick",
+    "2026-01-03 14:00 every tick",
+    "2026-01-03 15:00 every tick",
+    "2026-01-03 16:00 every tick",
+    "2026-01-03 17:00 every tick",
+    "2026-01-03 18:00 every tick",
+    "2026-01-03 19:00 every tick",
+    "2026-01-03 20:00 every tick",
+    "2026-01-03 21:00 every tick",
+    "2026-01-03 22:00 every tick",
+    "2026-01-03 23:00 every tick",
+    "2026-01-04 00:00 every tick",
+    "2026-01-04 01:00 every tick",
+    "2026-01-04 02:00 every tick",
+    "2026-01-04 03:00 every tick",
+    "2026-01-04 04:00 every tick",
+    "2026-01-04 05:00 every tick",
+    "2026-01-04 06:00 every tick",
+    "2026-01-04 07:00 every tick",
+    "2026-01-04 08:00 every tick",
+    "2026-01-04 09:00 every tick",
+    "2026-01-04 10:00 every tick",
+    "2026-01-04 11:00 every tick",
+    "2026-01-04 12:00 every tick",
+    "2026-01-04 13:00 every tick",
+    "2026-01-04 14:00 every tick",
+    "2026-01-04 15:00 every tick",
+    "2026-01-04 16:00 every tick",
+    "2026-01-04 17:00 every tick",
+    "2026-01-04 18:00 every tick",
+    "2026-01-04 19:00 every tick",
+    "2026-01-04 20:00 every tick",
+    "2026-01-04 21:00 every tick",
+    "2026-01-04 22:00 every tick",
+    "2026-01-04 23:00 every tick",
+    "2026-01-05 00:00 every tick",
+    "backfill finished"
+   ],
+   "dates": [
+    "2025-12-29 01:00",
+    "2025-12-29 02:00",
+    "2025-12-29 03:00",
+    "2025-12-29 04:00",
+    "2025-12-29 05:00",
+    "2025-12-29 06:00",
+    "2025-12-29 07:00",
+    "2025-12-29 08:00",
+    "2025-12-29 09:00",
+    "2025-12-29 10:00",
+    "2025-12-29 11:00",
+    "2025-12-29 12:00",
+    "2025-12-29 13:00",
+    "2025-12-29 14:00",
+    "2025-12-29 15:00",
+    "2025-12-29 16:00",
+    "2025-12-29 17:00",
+    "2025-12-29 18:00",
+    "2025-12-29 19:00",
+    "2025-12-29 20:00",
+    "2025-12-29 21:00",
+    "2025-12-29 22:00",
+    "2025-12-29 23:00",
+    "2025-12-30 00:00",
+    "2025-12-30 01:00",
+    "2025-12-30 02:00",
+    "2025-12-30 03:00",
+    "2025-12-30 04:00",
+    "2025-12-30 05:00",
+    "2025-12-30 06:00",
+    "2025-12-30 07:00",
+    "2025-12-30 08:00",
+    "2025-12-30 09:00",
+    "2025-12-30 10:00",
+    "2025-12-30 11:00",
+    "2025-12-30 12:00",
+    "2025-12-30 13:00",
+    "2025-12-30 14:00",
+    "2025-12-30 15:00",
+    "2025-12-30 16:00",
+    "2025-12-30 17:00",
+    "2025-12-30 18:00",
+    "2025-12-30 19:00",
+    "2025-12-30 20:00",
+    "2025-12-30 21:00",
+    "2025-12-30 22:00",
+    "2025-12-30 23:00",
+    "2025-12-31 00:00",
+    "2025-12-31 01:00",
+    "2025-12-31 02:00",
+    "2025-12-31 03:00",
+    "2025-12-31 04:00",
+    "2025-12-31 05:00",
+    "2025-12-31 06:00",
+    "2025-12-31 07:00",
+    "2025-12-31 08:00",
+    "2025-12-31 09:00",
+    "2025-12-31 10:00",
+    "2025-12-31 11:00",
+    "2025-12-31 12:00",
+    "2025-12-31 13:00",
+    "2025-12-31 14:00",
+    "2025-12-31 15:00",
+    "2025-12-31 16:00",
+    "2025-12-31 17:00",
+    "2025-12-31 18:00",
+    "2025-12-31 19:00",
+    "2025-12-31 20:00",
+    "2025-12-31 21:00",
+    "2025-12-31 22:00",
+    "2025-12-31 23:00",
+    "2026-01-01 00:00",
+    "2026-01-01 01:00",
+    "2026-01-01 02:00",
+    "2026-01-01 03:00",
+    "2026-01-01 04:00",
+    "2026-01-01 05:00",
+    "2026-01-01 06:00",
+    "2026-01-01 07:00",
+    "2026-01-01 08:00",
+    "2026-01-01 09:00",
+    "2026-01-01 10:00",
+    "2026-01-01 11:00",
+    "2026-01-01 12:00",
+    "2026-01-01 13:00",
+    "2026-01-01 14:00",
+    "2026-01-01 15:00",
+    "2026-01-01 16:00",
+    "2026-01-01 17:00",
+    "2026-01-01 18:00",
+    "2026-01-01 19:00",
+    "2026-01-01 20:00",
+    "2026-01-01 21:00",
+    "2026-01-01 22:00",
+    "2026-01-01 23:00",
+    "2026-01-02 00:00",
+    "2026-01-02 01:00",
+    "2026-01-02 02:00",
+    "2026-01-02 03:00",
+    "2026-01-02 04:00",
+    "2026-01-02 05:00",
+    "2026-01-02 06:00",
+    "2026-01-02 07:00",
+    "2026-01-02 08:00",
+    "2026-01-02 09:00",
+    "2026-01-02 10:00",
+    "2026-01-02 11:00",
+    "2026-01-02 12:00",
+    "2026-01-02 13:00",
+    "2026-01-02 14:00",
+    "2026-01-02 15:00",
+    "2026-01-02 16:00",
+    "2026-01-02 17:00",
+    "2026-01-02 18:00",
+    "2026-01-02 19:00",
+    "2026-01-02 20:00",
+    "2026-01-02 21:00",
+    "2026-01-02 22:00",
+    "2026-01-02 23:00",
+    "2026-01-03 00:00",
+    "2026-01-03 01:00",
+    "2026-01-03 02:00",
+    "2026-01-03 03:00",
+    "2026-01-03 04:00",
+    "2026-01-03 05:00",
+    "2026-01-03 06:00",
+    "2026-01-03 07:00",
+    "2026-01-03 08:00",
+    "2026-01-03 09:00",
+    "2026-01-03 10:00",
+    "2026-01-03 11:00",
+    "2026-01-03 12:00",
+    "2026-01-03 13:00",
+    "2026-01-03 14:00",
+    "2026-01-03 15:00",
+    "2026-01-03 16:00",
+    "2026-01-03 17:00",
+    "2026-01-03 18:00",
+    "2026-01-03 19:00",
+    "2026-01-03 20:00",
+    "2026-01-03 21:00",
+    "2026-01-03 22:00",
+    "2026-01-03 23:00",
+    "2026-01-04 00:00",
+    "2026-01-04 01:00",
+    "2026-01-04 02:00",
+    "2026-01-04 03:00",
+    "2026-01-04 04:00",
+    "2026-01-04 05:00",
+    "2026-01-04 06:00",
+    "2026-01-04 07:00",
+    "2026-01-04 08:00",
+    "2026-01-04 09:00",
+    "2026-01-04 10:00",
+    "2026-01-04 11:00",
+    "2026-01-04 12:00",
+    "2026-01-04 13:00",
+    "2026-01-04 14:00",
+    "2026-01-04 15:00",
+    "2026-01-04 16:00",
+    "2026-01-04 17:00",
+    "2026-01-04 18:00",
+    "2026-01-04 19:00",
+    "2026-01-04 20:00",
+    "2026-01-04 21:00",
+    "2026-01-04 22:00",
+    "2026-01-04 23:00",
+    "2026-01-05 00:00"
+   ],
+   "after_end": [],
+   "live": [],
+   "executions": {
+    "SUCCESS": 168
+   }
+  }
+ ]
+}
