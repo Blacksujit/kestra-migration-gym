@@ -65,3 +65,12 @@ N has no prediction because we do not know what the models learned about 2.x.
 1. Pilot on 2 flows that are NOT in the sample (near-copies: failure_alert_email, sanity_schedule_condition_weekend), all conditions, one sample. It checks the pipeline only.
 2. All calls, then one CI run, then the table.
 3. If S fails as predicted: open an issue at kestra-io/agent-skills with the reproduction. Titles of the 30 newest issues and PRs checked 2026-12-29, none covers it. Check again before posting.
+
+## Amendment 1 (2026-12-29, while the calls were running, before any answer was graded or its trigger read)
+The spec left these points of the grading open. They are fixed here, before the first run on a server.
+- **Taking the YAML out.** If the answer has exactly one fenced block, the block is the answer, also with text around it. Such text is counted, because the prompt asked for YAML only. Without a fence the whole answer is taken. Two or more blocks: no usable answer.
+- **dbt_test_after_run.** Its shell task is no sink, so k2.adapt cannot place the recorder call. If the agent's `tasks` are equal to the original ones after YAML parsing, the `tasks` block of `v1.yaml` takes their place. Otherwise: no usable answer.
+- **Window of a schedule.** Each answer is replayed over the window of the original flow, also when the agent wrote another cron. Before, the window was looked up by the cron of the flow itself.
+- **Not measurable.** The replay handles one Schedule trigger. A schedule answer with none or several is counted as "not measurable", with the reason, and does not run.
+- **Counting.** "No usable answer" and "not measurable" are neither the same as the original nor different from it. They are shown apart. A flow with fewer than 2 differing samples does not fail. An answer that 2.1.1 refuses to save does differ, but not silently, so the table shows refused and silent differences in separate columns.
+- **Repeats.** If the two repeats of an answer disagree, the answer counts as different and is listed.
