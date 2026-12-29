@@ -1,0 +1,20 @@
+id: flow_preconditions_where
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=hello&x={{ execution.id }}"
+    contentType: text/plain
+    body: "Triggered by matching namespace and label filter!"
+
+triggers:
+  - id: listen
+    type: io.kestra.plugin.core.trigger.Flow
+    dependsOn:
+      - when: "{{ flow.namespace | startsWith('io.kestra.tests') }}"
+        labels:
+          some: label
+        # Explicit terminal states, since the 2.x default (SUCCESS, WARNING) is narrower than the 1.x default.
+        states: [SUCCESS, WARNING, FAILED, KILLED, CANCELLED]

@@ -1,0 +1,84 @@
+name: agents-control
+# Spec 12: like agents.yml, for the answers written with the corrected skill.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "corpus/agents-control/**"
+      - ".github/workflows/agents-control.yml"
+permissions:
+  contents: read
+concurrency:
+  group: agents-control-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    # Builds the cases again from the answers and fails if they differ from the committed ones.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -e .
+      - run: python -m kmgym.agents --control build
+      - name: Committed cases must match the answers
+        run: |
+          git status --porcelain corpus/agents-control
+          test -z "$(git status --porcelain corpus/agents-control)"
+      - id: plan
+        run: python -m kmgym.agents --control plan >> "$GITHUB_OUTPUT"
+  run:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
+    env:
+      NAME: ${{ matrix.kind }}-${{ matrix.major }}-${{ matrix.index }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Kestra
+        run: |
+          docker run -d --name kestra --network host -e KESTRA_CONFIGURATION='
+          kestra:
+            server:
+              basic-auth:
+                username: admin@kestra.io
+                password: Admin1234!
+          ' ${{ matrix.image }} server local
+      - run: pip install -e .
+      - run: python -m kmgym.agents --control run --kind ${{ matrix.kind }} --major ${{ matrix.major }} --shard ${{ matrix.shard }} --out "$NAME.json"
+      - if: always()
+        run: |
+          docker logs kestra > "kestra-$NAME.log" 2>&1
+          tail -50 "kestra-$NAME.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "result-${{ matrix.kind }}-${{ matrix.major }}-${{ matrix.index }}", path: "${{ matrix.kind }}-${{ matrix.major }}-${{ matrix.index }}.json" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "kestra-log-${{ matrix.kind }}-${{ matrix.major }}-${{ matrix.index }}", path: "kestra-${{ matrix.kind }}-${{ matrix.major }}-${{ matrix.index }}.log" }
+  report:
+    needs: [build, run]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "result-*", merge-multiple: true }
+      - run: pip install -e .
+      - name: Merge the shards, fail if one is missing or a control flow missed a tick, then grade
+        run: |
+          python -m kmgym.agents --control merge k2-v*.json k3-v*.json
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agents-control-merged
+          path: |
+            results.json
+            graded.json
+            report.md
