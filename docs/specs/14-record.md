@@ -1,6 +1,6 @@
 # Spec 14: record outside tasks without editing the flow
 
-Status: built in `src/kmgym/record.py` (2026-12-29), tested without Docker. Not run on real servers yet.
+Status: built in `src/kmgym/record.py` (2026-12-29), tested without Docker and on real servers.
 
 ## Question
 
@@ -60,6 +60,22 @@ Splice the text by node position, as `tag_requests` does, and put the new task i
 All 413 flows of the corpus, before and after kestra-migrate. Of the 347 where something has to be recorded or is refused, 147 are recorded and 200 are refused, in the same way on both sides. The main reason is a read of the outputs of a recorded task (156 of the originals). In every recorded flow only the recorded tasks changed, checked by a second script that does not use the code of `record.py`.
 
 A task that the original never calls is named in a note, because then the run says nothing about it.
+
+## Result on real servers
+
+[CI run 52541148743](https://github.com/Blacksujit/kestra-migration-gym/actions/runs/52541148743), commit `79c67b4`, Kestra 1.3.52 and 2.1.1. The flows are in `tests/flows/record/`. We wrote them, and wrote the expected result of each one in `check.yml` before the first run. All of them held:
+
+| original | migrated | verdict | what it showed |
+|---|---|---|---|
+| `alert_v1` | `alert_v2_ok` | same | two calls in a loop and one Slack message; the skipped task is named as not tested |
+| `alert_v1` | `alert_v2_unbracketed` | different | `PAYMENTS` became `payments` |
+| `alert_v1` | `alert_v2_other_secret` | different | `DB_PASSWORD` became `DB_PASS` |
+| `mail_v1` | `mail_v2_ok` | same | the defaults moved into the task |
+| `mail_v1` | `mail_v2_dropped` | different | host, password, port and username are gone |
+| `mail_v1` | `mail_v2_left` | different | 2.1.1 refuses the flow: `Unrecognized field "pluginDefaults"` |
+| `morning_v1` | `morning_v2_ok` | same | a schedule, 3 dates in both |
+
+This shows that the command works on these flows. It is no measurement of how often migrations go wrong.
 
 ## Not in this version
 
