@@ -244,11 +244,11 @@ def _executions(namespace, flow_id):
 class Backfill:
     """One saved flow and its backfill. `poll` returns True once it is over, `finish` then completes `record`."""
 
-    def __init__(self, source, flow_id, major):
+    def __init__(self, source, flow_id, major, window=None):
         self.source, self.flow_id, self.major = probe.with_id(source, flow_id), flow_id, major
         self.namespace = probe.namespace_of(self.source)
         self.trigger = _trigger_of(self.source)
-        self.window = WINDOWS[window_of(self.trigger["cron"])]
+        self.window = WINDOWS[window or window_of(self.trigger["cron"])]
         self.record = {}
         self.saved = self.requested = self.seen = self.over = False
         self.count, self.ended = 0, None
@@ -403,11 +403,11 @@ class Backfill:
 
 
 def run_flows(units, major, save=lambda results: None):
-    """units: (case/variant, source, flow id). All flows are saved and registered before the first backfill starts."""
+    """units: (case/variant, source, flow id[, window name]). All flows are saved and registered before the first backfill starts."""
     if len(units) > AT_ONCE:
         raise ValueError(f"{len(units)} flows on one server, at most {AT_ONCE}: use more shards")
-    results = {name: [] for name, _, _ in units}
-    active = [(name, Backfill(source, flow_id, major)) for name, source, flow_id in units]
+    results = {name: [] for name, *_ in units}
+    active = [(name, Backfill(source, flow_id, major, *window)) for name, source, flow_id, *window in units]
     for _, backfill in active:
         backfill.start()
     deadline = time.time() + BEGIN_S

@@ -1,0 +1,50 @@
+import importlib.util
+import json
+import pathlib
+import types
+
+import pytest
+
+SCRIPT = pathlib.Path(__file__).parents[1] / "scripts" / "agents_run.py"
+spec = importlib.util.spec_from_file_location("agents_run", SCRIPT)
+agents_run = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(agents_run)
+
+
+@pytest.fixture
+def ask(tmp_path, monkeypatch):
+    """`one` with a scripted agent. Returns (call, replies, prompts)."""
+    (tmp_path / "in/k2").mkdir(parents=True)
+    (tmp_path / "in/k2/a.yaml").write_text("id: a\n", "utf-8")
+    replies, prompts = [], []
+    monkeypatch.setattr(agents_run, "ask", lambda claude, cwd, model, text: (prompts.append(text), replies.pop(0))[1])
+    monkeypatch.setattr(agents_run.time, "sleep", lambda s: None)
+    monkeypatch.setattr(agents_run, "STOP", agents_run.threading.Event())
+    args = types.SimpleNamespace(raw=tmp_path / "raw", inputs=tmp_path / "in", cwd=tmp_path)
+
+    def call(n=0, condition="S"):
+        return agents_run.one((args, {"N": None, "S": "THE TEXT"}, "claude", "k2/a", condition, "m", n))
+    return call, replies, prompts, tmp_path / "raw/m"
+
+
+def test_an_answer_is_stored_once_and_kept(ask):
+    call, replies, prompts, raw = ask
+    replies += [(False, None, "socket closed"), (True, {"result": "id: a"}, "")]
+    assert [call(), call()] == ["done", "kept"]
+    record = json.loads((raw / "S/k2__a-0.json").read_text("utf-8"))
+    assert record["failed_calls"] == ["socket closed"] and record["answer"] == {"result": "id: a"}
+    assert "THE TEXT" in prompts[0] and prompts[0].startswith(agents_run.TASK)
+
+
+def test_the_condition_without_a_text_names_no_documentation(ask):
+    call, replies, prompts, _ = ask
+    replies.append((True, {"result": "x"}, ""))
+    call(condition="N")
+    assert "documentation" not in prompts[0]
+
+
+def test_a_usage_limit_stops_every_later_call_and_stores_nothing(ask):
+    call, replies, prompts, raw = ask
+    replies.append((False, None, "5-hour limit reached"))
+    assert [call(0), call(1)] == ["not run", "not run"]
+    assert len(prompts) == 1 and not raw.exists()
