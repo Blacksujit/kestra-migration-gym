@@ -127,10 +127,6 @@ These flows are not a random sample, so none of this is a failure rate for real 
 
 The most useful thing you can send is a real case. If a migration changed your flow and nobody told you, [open an issue](https://github.com/Blacksujit/kestra-migration-gym/issues/new/choose) with the two flows. Code is welcome too: [CONTRIBUTING.md](CONTRIBUTING.md) shows how to run the tests and add a case.
 
-## Star history
-
-<a href="https://star-history.com/#Blacksujit/kestra-migration-gym&Date"><img src="https://api.star-history.com/svg?repos=Blacksujit/kestra-migration-gym&type=Date" width="600" alt="Star history of this repository"></a>
-
 ## License
 
 [Apache-2.0](LICENSE). To cite this project, use [CITATION.cff](CITATION.cff).
