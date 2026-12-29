@@ -1,0 +1,48 @@
+name: A migrated flow changed
+description: Your flow does something else after the move from Kestra 1.x to 2.x.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Remove passwords, tokens, internal addresses and names of customers from everything you paste.
+        A smaller flow that shows the same change is even better than the real one.
+  - type: textarea
+    id: original
+    attributes:
+      label: Original flow
+      description: The flow as it worked on 1.x.
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: migrated
+    attributes:
+      label: Migrated flow
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed?
+      description: What did the original do, and what does the migrated flow do?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Kestra versions
+      placeholder: 1.3.52 and 2.1.1
+    validations:
+      required: true
+  - type: input
+    id: how
+    attributes:
+      label: How was it migrated?
+      placeholder: by hand, kestra-migrate 2.6.14, a coding agent, ...
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of kmgym check
+      description: Only if you ran it. A password written directly in the flow shows up here too.
+      render: text

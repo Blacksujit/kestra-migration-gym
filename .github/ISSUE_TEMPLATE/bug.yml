@@ -1,0 +1,30 @@
+name: A problem with kmgym
+description: kmgym crashes, gives a wrong verdict, or refuses a flow it should take.
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue is public.** Remove passwords, tokens and names of customers from everything you paste."
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and full output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: flows
+    attributes:
+      label: The flows, if you can share them
+      render: yaml
+  - type: input
+    id: system
+    attributes:
+      label: Operating system, Python and Docker versions
+    validations:
+      required: true
