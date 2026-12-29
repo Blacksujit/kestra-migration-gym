@@ -5,11 +5,25 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kmgym"
 version = "0.1.0"
-description = "Kestra migration gym: compare flow behaviour across Kestra versions."
+description = "Check that a migrated Kestra flow still does the same thing as the original."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 dependencies = ["PyYAML"]
+keywords = ["kestra", "migration", "workflow", "differential-testing", "regression-testing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/Blacksujit/kestra-migration-gym"
+Documentation = "https://github.com/Blacksujit/kestra-migration-gym/blob/main/docs/guide.md"
+Issues = "https://github.com/Blacksujit/kestra-migration-gym/issues"
 
 [project.scripts]
 kmgym = "kmgym.check:main"
