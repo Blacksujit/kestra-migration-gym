@@ -3,6 +3,7 @@ name: precedence
 on:
   workflow_dispatch:
   push:
+    branches: ["**"]  # not on tags, which ignore `paths`
     paths: ["src/kmgym/precedence.py", ".github/workflows/precedence.yml"]
 permissions:
   contents: read

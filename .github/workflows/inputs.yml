@@ -3,6 +3,7 @@ name: inputs
 on:
   workflow_dispatch:
   push:
+    branches: ["**"]  # not on tags, which ignore `paths`
     paths: ["src/kmgym/inputs.py", ".github/workflows/inputs.yml"]
 permissions:
   contents: read

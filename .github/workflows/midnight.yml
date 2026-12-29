@@ -3,6 +3,7 @@ name: midnight
 on:
   workflow_dispatch:
   push:
+    branches: ["**"]  # not on tags, which ignore `paths`
     paths: ["src/kmgym/midnight.py", ".github/workflows/midnight.yml"]
 permissions:
   contents: read

@@ -3,6 +3,7 @@ name: k3
 on:
   workflow_dispatch:
   push:
+    branches: ["**"]  # not on tags, which ignore `paths`
     paths:
       - "corpus/k3/**"
       - "src/kmgym/k1.py"

@@ -3,6 +3,7 @@ name: agents-line-9
 on:
   workflow_dispatch:
   push:
+    branches: ["**"]  # not on tags, which ignore `paths`
     paths:
       - "corpus/agents-line-9/**"
       - ".github/workflows/agents-line-9.yml"

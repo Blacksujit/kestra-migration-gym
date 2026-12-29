@@ -3,6 +3,7 @@ name: when-log
 on:
   workflow_dispatch:
   push:
+    branches: ["**"]  # not on tags, which ignore `paths`
     paths: ["scripts/when_log.py", ".github/workflows/when-log.yml"]
 permissions:
   contents: read

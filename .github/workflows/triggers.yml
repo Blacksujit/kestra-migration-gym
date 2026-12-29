@@ -3,6 +3,7 @@ name: triggers
 on:
   workflow_dispatch:
   push:
+    branches: ["**"]  # not on tags, which ignore `paths`
     paths: ["src/kmgym/triggers.py", ".github/workflows/triggers.yml"]
 permissions:
   contents: read

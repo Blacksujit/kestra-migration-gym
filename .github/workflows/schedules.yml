@@ -3,6 +3,7 @@ name: schedules
 on:
   workflow_dispatch:
   push:
+    branches: ["**"]  # not on tags, which ignore `paths`
     paths: ["src/kmgym/schedules.py", ".github/workflows/schedules.yml"]
 permissions:
   contents: read
