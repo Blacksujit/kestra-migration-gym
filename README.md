@@ -1,14 +1,11 @@
-# kestra-migration-gym
+<img src="assets/banner.svg" width="100%" alt="Two trains with a green signal each. The one for Kestra 1.3 pulls the wagons A, m1, x. The one for Kestra 2.x pulls m1, A, x, and a magnifying glass is on the first wagon that is not the same.">
 
-**Your migrated Kestra flow is accepted and ends `SUCCESS`. Does it still do the same thing?**
+# Does your migrated Kestra flow still do the same thing?
+
+Kestra 2.x saves it, and the run ends `SUCCESS`. That does not tell you if the flow still sends the same calls.
 
 [![check](https://github.com/Blacksujit/kestra-migration-gym/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Blacksujit/kestra-migration-gym/actions/workflows/check.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="800" alt="The same flow on two versions of Kestra. The original on 1.3.52 is saved, ends SUCCESS and calls A-m1-x, A-m1-y, A-m2-x. The migrated flow on 2.1.1 is saved, ends SUCCESS and calls m1-A-x, m1-A-y, m2-A-x. Verdict: different.">
-</picture>
 
 `kmgym check` runs your original flow on Kestra 1.3 and the migrated one on 2.x, records what each of them sends out, and shows you the difference.
 
@@ -44,6 +41,13 @@ Flows with inputs, Flow triggers and schedules work too: see the [guide](docs/gu
 
 ## What can go wrong
 
+This is a real run, and the one in the picture above. The values of two nested loops changed places:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="800" alt="The same flow on two versions of Kestra. The original on 1.3.52 is saved, ends SUCCESS and calls A-m1-x, A-m1-y, A-m2-x. The migrated flow on 2.1.1 is saved, ends SUCCESS and calls m1-A-x, m1-A-y, m2-A-x. Verdict: different.">
+</picture>
+
 2.x saved every one of these migrated flows. Each was run on real servers.
 
 | what happens on 2.x | how the run looks | where it comes from |
@@ -70,6 +74,20 @@ Flows with inputs, Flow triggers and schedules work too: see the [guide](docs/gu
 3. The calls, their order and the end state are compared. A flow that only the new version refuses, or that never starts there, is `different`.
 
 [Notebook 00](notebooks/00_how_it_works.ipynb) follows one flow through every step.
+
+## The work, notebook by notebook
+
+Each notebook holds its code and its output, and reads the stored records of real runs. You can read them on GitHub, or run them with Python only.
+
+| notebook | question | answer |
+|---|---|---|
+| [00 How it works](notebooks/00_how_it_works.ipynb) | How does a flow get a verdict? | One flow, from the original file to the verdict |
+| [01 The problem](notebooks/01_the_problem.ipynb) | Can a migrated flow end `SUCCESS` and still be wrong? | Yes: a loop runs its steps at the same time, not in order |
+| [02 The grader](notebooks/02_the_grader.ipynb) | Which checks find a broken migration? | "2.x saves it" finds 0 of 4, the end state 1, the calls and their order all 4 |
+| [03 The official tool](notebooks/03_the_official_tool.ipynb) | Does the output of `kestra-migrate` behave the same? | 53 of 80 test flows do |
+| [04 Before you upgrade](notebooks/04_before_you_upgrade.ipynb) | What should I look for in my own flows? | Nine things, with code that scans a folder |
+
+The work on coding agents has no notebook yet. Its tables are in [the results](docs/results.md#coding-agents).
 
 ## What we found
 

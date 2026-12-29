@@ -1,4 +1,4 @@
-"""Draw the images in assets/. The hero and the social preview come from a committed run, so they cannot differ from it.
+"""Draw the images in assets/. The banner, the hero and the social preview come from a committed run, so they cannot differ from it.
 
     PYTHONPATH=src python scripts/images.py
 
@@ -87,6 +87,72 @@ def how(colors):
                                      (26, "muted", "no verdict", MONO)], colors)]
 
 
+# Each loop value is a wagon: colour, and a load with its own shape, so the order can be read without colour.
+WAGONS = {"A": ("#58a6ff", "M40 0a19 19 0 0 1 38 0zM76 0a19 19 0 0 1 38 0zM112 0a19 19 0 0 1 38 0z"),
+          "m1": ("#c297ff", "M42 0v-30h34v30zM80 0v-30h34v30zM118 0v-30h34v30z"),
+          "x": ("#f2cc60", "M36 0l22-32l22 32zM73 0l22-32l22 32zM110 0l22-32l22 32z")}
+# Moves only once, and the last frame is the whole picture. Nothing moves for people who ask for less motion.
+MOTION = """<style>@media (prefers-reduced-motion: no-preference) {
+.train { animation: arrive 2.4s cubic-bezier(.15,.7,.3,1) backwards }
+.lens { animation: appear .5s 2.3s ease-out backwards }
+@keyframes arrive { from { transform: translateX(1100px) } }
+@keyframes appear { from { opacity: 0; transform: translateY(40px) } } }</style>"""
+
+
+def wheels(*centres):
+    return "".join(f'<circle cx="{x}" cy="-15" r="15" fill="#0b1220" stroke="#8b98ad" stroke-width="5"/>' for x in centres)
+
+
+def train(y, version, record):
+    """The first call of a run as a train: `A-m1-x` is an engine and the wagons A, m1 and x."""
+    if record["outcome"] != "SUCCESS":
+        raise ValueError(f"the image shows a green signal, the record says {record['outcome']}")
+    rows = [f'<path d="M0 {y}h1200" stroke="#64748b" stroke-width="5"/>',
+            f'<path d="M8 {y + 9}h1200" stroke="#3b4a63" stroke-width="10" stroke-dasharray="16 22"/>',
+            f'<g transform="translate(96 {y})"><path d="M0 0v-70" stroke="#64748b" stroke-width="8"/>'
+            '<rect x="-24" y="-142" width="48" height="84" rx="16" fill="#0b1220" stroke="#64748b" stroke-width="4"/>'
+            '<circle cy="-119" r="30" fill="#3fb950" opacity=".25"/><circle cy="-119" r="14" fill="#56d364"/>'
+            '<circle cy="-81" r="14" fill="#3a2228"/></g>',
+            f'<g transform="translate(0 {y})"><g class="train">',
+            '<path d="M410 -30h500" stroke="#8b98ad" stroke-width="7"/>',
+            '<g fill="#dbe4f0"><circle cx="236" cy="-120" r="9" opacity=".8"/><circle cx="256" cy="-136" r="12" opacity=".5"/>'
+            '<circle cx="282" cy="-146" r="15" opacity=".25"/></g>',
+            '<path d="M222 -80v-26h28v26z" fill="#94a3b8"/><path d="M200 -22v-40q0 -20 20 -20h104v-34h92v94z" fill="#e2e8f0"/>'
+            '<path d="M314 -124h112v12h-112z" fill="#94a3b8"/><path d="M344 -104h48v26h-48z" fill="#ffd866"/>'
+            '<path d="M200 -22l-22 14h22z" fill="#94a3b8"/>',
+            text(308, -36, 26, "#0b1220", version, extra=' text-anchor="middle" font-weight="700"'), wheels(234, 292, 384)]
+    for i, value in enumerate(record["effects"][0].split("-")):
+        color, load = WAGONS[value]
+        rows += [f'<g transform="translate({440 + 212 * i} 0)"><path d="{load}" transform="translate(0 -74)" fill="{color}" opacity=".65"/>',
+                 f'<rect y="-76" width="190" height="56" rx="8" fill="{color}"/>',
+                 text(95, -36, 36, "#0b1220", escape(value), MONO, ' text-anchor="middle" font-weight="700"'), wheels(40, 150), "</g>"]
+    return [*rows, "</g></g>"]
+
+
+def banner(old, new):
+    """1200 x 560. The magnifier is on the first wagon that is not the same."""
+    first = next(i for i, (a, b) in enumerate(zip(*(r[0]["effects"][0].split("-") for r in (old, new)))) if a != b)
+    stars = "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in (
+        (640, 30, 2), (772, 84, 3), (806, 36, 2), (860, 118, 2), (930, 58, 3), (1152, 52, 2), (1168, 138, 3), (780, 150, 2), (40, 170, 2)))
+    return [MOTION, '<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b1026"/><stop offset="1" stop-color="#23406b"/>'
+            '</linearGradient><clipPath id="frame"><rect width="1200" height="560" rx="20"/></clipPath></defs>',
+            '<g clip-path="url(#frame)"><rect width="1200" height="560" fill="url(#sky)"/>',
+            f'<g fill="#dbe4f0" opacity=".7">{stars}</g>',
+            '<path d="M1062 50a44 44 0 1 0 32 58a42 42 0 0 1 -32 -58z" fill="#f5e6b8"/>',
+            '<path d="M0 300l150 -90l130 70l190 -120l210 130l180 -100l340 130v240h-1200z" fill="#16294a"/>',
+            '<path d="M0 330h1200v230h-1200z" fill="#101d36"/>',
+            text(60, 88, 60, "#f0f6fc", "kestra-migration-gym", extra=' font-weight="800"'),
+            text(60, 138, 34, "#a9b8cf", "Both runs are green. Is it still the same flow?"),
+            *train(318, "1.3", old[0]), *train(492, "2.x", new[0]),
+            f'<g transform="translate({535 + 212 * first} 444)"><g class="lens">',
+            '<path d="M74 74l42 42" stroke="#0b1220" stroke-width="30" stroke-linecap="round"/>'
+            '<path d="M74 74l42 42" stroke="#ff7b72" stroke-width="20" stroke-linecap="round"/>'
+            '<circle r="104" fill="#fff" fill-opacity=".1" stroke="#0b1220" stroke-width="20"/>'
+            '<circle r="104" fill="none" stroke="#ff7b72" stroke-width="11"/>'
+            '<path d="M-72 -44a84 84 0 0 1 40 -34" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>',
+            "</g></g></g>"]
+
+
 def svg(width, height, rows):
     return "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">',
                       *rows, "</svg>", ""])
@@ -94,13 +160,9 @@ def svg(width, height, rows):
 
 def images():
     old, new = load()
-    middle = ' text-anchor="middle"'
-    social = [f'<rect width="1280" height="640" fill="{DARK["page"]}"/>',
-              text(640, 66, 24, DARK["muted"], "kestra-migration-gym", MONO, middle),
-              text(640, 124, 50, DARK["text"], "Your migrated Kestra flow is green.", extra=middle + ' font-weight="700"'),
-              text(640, 172, 34, DARK["muted"], "Does it still do the same thing?", extra=middle),
-              '<g transform="translate(200 204) scale(1.1)">', *panels(old, new, DARK), "</g>"]
-    return {"hero-light.svg": svg(800, 362, panels(old, new, LIGHT)),
+    social = ['<rect width="1280" height="640" fill="#0b1026"/>', '<g transform="translate(40 40)">', *banner(old, new), "</g>"]
+    return {"banner.svg": svg(1200, 560, banner(old, new)),
+            "hero-light.svg": svg(800, 362, panels(old, new, LIGHT)),
             "hero-dark.svg": svg(800, 362, panels(old, new, DARK)),
             "how-light.svg": svg(800, 212, how(LIGHT)),
             "how-dark.svg": svg(800, 212, how(DARK)),

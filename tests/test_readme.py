@@ -54,6 +54,6 @@ def test_the_images_are_drawn_from_the_committed_run():
 def test_the_text_for_the_hero_image_says_what_the_image_shows():
     old, new = (json.loads((RESULTS / "2026-12-21_run50784414100" / f"{v}.json").read_text(encoding="utf-8"))
                 for v in ("v1", "v2"))
-    alt = re.search(r'alt="([^"]+)"', read("README.md"))[1]
+    alt = re.search(r'hero-light.svg"[^>]* alt="([^"]+)"', read("README.md"))[1]
     for runs in (old["nested_parents/v1"], new["nested_parents/v2_bad_skill_mapping"]):
         assert f"ends {runs[0]['outcome']} and calls {', '.join(runs[0]['effects'][:3])}" in alt
