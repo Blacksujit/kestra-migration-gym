@@ -1,8 +1,8 @@
-"""Specs 11 and 12: ask coding agents to migrate the sample flows. Stores every raw answer, grades nothing.
+"""Specs 11, 12 and 13: ask coding agents to migrate the sample flows. Stores every raw answer, grades nothing.
 
 python scripts/agents_run.py inputs --corpus <checkout of kestra2-flow-migration> --out <dir>
 python scripts/agents_run.py run --inputs <dir> --guide <file> --skill <file> --cwd <empty dir> --raw <dir> [--pilot]
-python scripts/agents_run.py run --control --inputs <dir> --skill <file> --cwd <empty dir> --raw <dir>
+python scripts/agents_run.py run --control|--line-9 --inputs <dir> --skill <file> --cwd <empty dir> --raw <dir>
 """
 import argparse
 import concurrent.futures
@@ -30,7 +30,8 @@ PILOT = ["k2/failure_alert_email", "k3/sanity_schedule_condition_weekend"]
 MODELS = ["claude-sonnet-5-6", "claude-haiku-5-5"]
 SHA256 = {"G": "c5f41e4a9863df7f99b4acba076d0300e6a915e8e6f798bc50ff5c436342e2c6",
           "S": "ef51ed8c2bd62ccee19ecc336a8bb0968d326d7b2a5d054804fc6a6ed4f50258",
-          "C": "f1428c510574251df2d6a7c698f41cf55ecb0ace10161de362f9b12ca2a9d709"}
+          "C": "f1428c510574251df2d6a7c698f41cf55ecb0ace10161de362f9b12ca2a9d709",
+          "D": "a11f46038e5a236c83888fdd9af090e35aee27f21102f713c9583f11cc798e91"}
 # Spec 12: the 9 flows of the main prediction, and the skill with only these two rows corrected.
 CONTROL = ["k2/alert_or_namespaces", "k2/create_pagerduty_alert_on_failure", "k2/discord_alert",
            "k2/failure_alert_sentry", "k2/failure_alert_tutorial", "k2/flow_condition_executionnamespace",
@@ -39,6 +40,10 @@ CORRECTIONS = [(r"""| `ExecutionNamespace` (PREFIX) | `when: "{{ namespace \| st
                 r"""| `ExecutionNamespace` (PREFIX) | `when: "{{ flow.namespace \| startsWith('…') }}"` |"""),
                ("| `ExecutionOutputs` | `when` with `outputs.<key>` |",
                 "| `ExecutionOutputs` | `when` with `execution.outputs.<key>` |")]
+# Spec 13: the same flows and one model, with these names corrected as well.
+LINE_9 = [("Flow → `namespace`, `flowId`, `state`, `labels`, `outputs`, `hasRetryAttempt`",
+           "Flow → `flow.namespace`, `flow.id`, `labels`, `execution.state`, `execution.outputs`, `execution.attemptNumber`")]
+LINE_9_MODELS = ["claude-haiku-5-5"]
 SYSTEM = "You are a careful software engineer."
 TASK = ("Migrate this Kestra 1.3 flow to Kestra 2.1. It must behave exactly as before: start in the same cases and do the "
         "same work. Change only what is needed. Answer with the complete YAML file and nothing else.")
@@ -125,8 +130,8 @@ def checked(condition, data):
     return data.decode("utf-8")
 
 
-def corrected(skill):
-    for old, new in CORRECTIONS:
+def corrected(skill, corrections=CORRECTIONS):
+    for old, new in corrections:
         if skill.count(old) != 1:
             raise SystemExit(f"not exactly once in the skill: {old}")
         skill = skill.replace(old, new)
@@ -135,8 +140,11 @@ def corrected(skill):
 
 def cmd_run(args):
     skill = checked("S", args.skill.read_bytes())
-    if args.control:
+    models = LINE_9_MODELS if args.line_9 else MODELS
+    if args.control or args.line_9:
         texts = {"C": checked("C", corrected(skill).encode())}
+        if args.line_9:
+            texts["D"] = checked("D", corrected(texts["C"], LINE_9).encode())
     else:
         texts = {"N": None, "G": checked("G", args.guide.read_bytes()), "S": skill}
     args.cwd.mkdir(parents=True, exist_ok=True)
@@ -145,10 +153,10 @@ def cmd_run(args):
     if os.environ.get("ANTHROPIC_API_KEY"):
         raise SystemExit("ANTHROPIC_API_KEY is set: the calls would be billed to the API")
     claude = shutil.which("claude")
-    cases, samples = (PILOT, 1) if args.pilot else (CONTROL if args.control else SAMPLE, 3)
+    cases, samples = (PILOT, 1) if args.pilot else (CONTROL if args.control or args.line_9 else SAMPLE, 3)
     # Sample first, so that a stop leaves whole rounds over all flows, conditions and models.
     jobs = [(args, texts, claude, case, condition, model, n)
-            for n in range(samples) for case in cases for condition in texts for model in MODELS]
+            for n in range(samples) for case in cases for condition in texts for model in models]
     counts = {}
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
         for i, state in enumerate(pool.map(one, jobs), 1):
@@ -171,10 +179,11 @@ def main():
     run.add_argument("--workers", type=int, default=3)
     only = run.add_mutually_exclusive_group()
     only.add_argument("--pilot", action="store_true")
-    only.add_argument("--control", action="store_true")
+    only.add_argument("--control", action="store_true", help="spec 12")
+    only.add_argument("--line-9", action="store_true", help="spec 13")
     args = parser.parse_args()
-    if args.command == "run" and not args.control and not args.guide:
-        parser.error("--guide is needed without --control")
+    if args.command == "run" and not (args.control or args.line_9 or args.guide):
+        parser.error("--guide is needed without --control or --line-9")
     return cmd_inputs(args) if args.command == "inputs" else cmd_run(args)
 
 

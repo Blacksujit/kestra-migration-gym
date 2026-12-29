@@ -30,6 +30,10 @@ Counted in answers, not flows, because in spec 12 the rule "2 of 3" hid most of 
 | 3 fails | C varies too much between runs, the comparison shows nothing about line 9 |
 | 3 holds, D has 2 or more wrong answers, or a bare name | line 9 is not the cause, or not the only one |
 
+How the answers are counted (`line_9_rows` in `src/kmgym/agents.py`, written before any call):
+- A bare name is `namespace` or `state` inside `{{ }}` or `{% %}` of any `when` under `triggers`, with no dot in front and not in quotes. On the answers of spec 12 this rule finds the 6 with `namespace` and the 5 with `state`, and none of the 47 right ones.
+- "Wrong" in the table is every verdict other than "same", also an answer that starts but does something else. Answers that could not be graded are not wrong and are named in the report.
+
 The result is reported in every case.
 
 ## What it cannot show

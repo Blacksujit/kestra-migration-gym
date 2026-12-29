@@ -1,8 +1,9 @@
-"""Specs 11 and 12: grade the migrations that coding agents wrote.
+"""Specs 11, 12 and 13: grade the migrations that coding agents wrote.
 
 `collect` reduces the raw answers to one line each, `build` turns them into case folders under corpus/agents/,
 `run` probes one shard on one server, `merge` joins the shards and `report` writes the table.
-Every command works on corpus/agents/ (spec 11) or, with --control, on corpus/agents-control/ (spec 12).
+Every command works on corpus/agents/ (spec 11), with --control on corpus/agents-control/ (spec 12) and with --line-9
+on corpus/agents-line-9/ (spec 13).
 """
 import argparse
 import collections
@@ -21,11 +22,14 @@ from kmgym import compare, k2, k3, probe
 
 ROOT = pathlib.Path("corpus/agents")
 CONTROL_ROOT = pathlib.Path("corpus/agents-control")
+LINE_9_ROOT = pathlib.Path("corpus/agents-line-9")
 ANSWERS = "answers.jsonl"
 INDEX = "index.json"
 MODELS = ("claude-sonnet-5-6", "claude-haiku-5-5")
 CONDITIONS = ("N", "G", "S")
 CONTROL = ("C",)  # the skill with two rows corrected
+LINE_9 = ("C", "D")  # D: line 9 corrected as well
+LINE_9_MODELS = ("claude-haiku-5-5",)
 SAMPLES = 3
 KINDS = ("k2", "k3")
 REAL = "dbt_test_after_run"
@@ -39,6 +43,10 @@ UNGRADED = ("no usable answer", "not measurable")
 # Label added after the results were known (spec 11, Amendment 2). It only splits "wrong dates".
 FAILED = "failed executions"
 FENCE = re.compile(r"^[ \t]*```[^\n`]*\n(.*?)^[ \t]*```[ \t]*$", re.S | re.M)
+EXPRESSION = re.compile(r"\{\{(.*?)\}\}|\{%(.*?)%\}", re.S)
+STRING = re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"", re.S)
+# The names of line 9 that condition D replaces, with nothing in front. `outputs` exists, but holds task outputs.
+BARE = re.compile(r"(?<![\w.])(namespace|flowId|state|outputs|hasRetryAttempt)\b(?!\s*\()")
 # A repeat of a K2 variant takes up to about 95 s, and a shard should stay near 10 minutes.
 K2_PER_SHARD = 3
 
@@ -69,8 +77,12 @@ def collect(raw, out):
     print(f"{len(rows)} answers")
 
 
+def _key(row):
+    return row["case"], row["model"], row["condition"], row["sample"]
+
+
 def _order(row):
-    return row["case"], (CONDITIONS + CONTROL).index(row["condition"]), MODELS.index(row["model"]), row["sample"]
+    return row["case"], (CONDITIONS + LINE_9).index(row["condition"]), MODELS.index(row["model"]), row["sample"]
 
 
 def load(path):
@@ -78,10 +90,10 @@ def load(path):
         return [json.loads(line) for line in f]
 
 
-def complete(rows, conditions=CONDITIONS):
+def complete(rows, conditions=CONDITIONS, models=MODELS):
     """Problems of the answer list: every case, model, condition and sample exactly once."""
-    seen = collections.Counter((r["case"], r["model"], r["condition"], r["sample"]) for r in rows)
-    wanted = {(c, m, t, n) for c in {r["case"] for r in rows} for m in MODELS for t in conditions for n in range(SAMPLES)}
+    seen = collections.Counter(map(_key, rows))
+    wanted = {(c, m, t, n) for c in {r["case"] for r in rows} for m in models for t in conditions for n in range(SAMPLES)}
     return [f"missing answer: {key}" for key in sorted(wanted - set(seen))] + \
            [f"answer twice or unknown: {key}" for key in sorted(k for k, n in seen.items() if n > 1 or k not in wanted)]
 
@@ -105,6 +117,24 @@ def parse(source):
     if not isinstance(flow, dict):
         raise NoAnswer(f"no flow: {type(flow).__name__}")
     return flow
+
+
+def _whens(node):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key == "when":
+                yield str(value)
+            else:
+                yield from _whens(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _whens(value)
+
+
+def bare_names(flow):
+    """The names in BARE that a `when` of the triggers uses, at any depth. Text in quotes does not count."""
+    return sorted({name for when in _whens(flow.get("triggers")) for e in EXPRESSION.finditer(when)
+                   for name in BARE.findall(STRING.sub("''", e[1] or e[2] or ""))})
 
 
 def canonical(flow):
@@ -295,12 +325,12 @@ def differs(what):
     return what != "same" and what not in UNGRADED and what != "time limit"
 
 
-def report(graded, conditions=CONDITIONS):
+def report(graded, conditions=CONDITIONS, models=MODELS):
     cells = collections.defaultdict(list)
     for entry in graded:
         cells[entry["case"].split("/")[1], entry["model"], entry["condition"]].append(entry)
     cases = sorted({case for case, _, _ in cells})
-    columns = [(model, condition) for model in MODELS for condition in conditions]
+    columns = [(model, condition) for model in models for condition in conditions]
     head = [f"{model.split('-')[1]} {condition}" for model, condition in columns]
 
     def cell(entries):
@@ -329,10 +359,10 @@ def report(graded, conditions=CONDITIONS):
                     f"{sum(fails(case, model, condition) for case in cases)} of {len(cases)} |")
     if conditions == CONTROL:
         rows += ["", "## Prediction (9 flows: C fails on none)", "", "| model | C fails | holds |", "|---|---|---|"]
-    else:
+    elif conditions == CONDITIONS:
         rows += ["", "## Main prediction (9 flows: S fails on at least 7, G on at most 2)", "",
                  "| model | S fails | G fails | N fails | holds |", "|---|---|---|---|---|"]
-    for model in MODELS:
+    for model in models if conditions != LINE_9 else ():  # spec 13 predicts answers, see line_9_rows
         count = {c: sum(fails(case, model, c) for case in MAIN_FLOWS) for c in conditions}
         if conditions == CONTROL:
             rows.append(f"| {model} | {count['C']} | {'yes' if count['C'] == 0 else '**no**'} |")
@@ -344,6 +374,46 @@ def report(graded, conditions=CONDITIONS):
     rows += [f"- {e['case']} {e['model']} {e['condition']} {e['sample']}: {e['verdict']}" for e in unstable]
     rows += ["", f"Answers that are the same but print another text (reported apart): {sum(e['text_apart'] for e in graded)}"]
     return rows
+
+
+def line_9_rows(graded, answers):
+    """The three predictions of spec 13, counted in answers, and the reading that its table gives."""
+    names = {}
+    for row in answers:
+        try:
+            names[_key(row)] = bare_names(parse(extract(row["text"])[0]))
+        except NoAnswer:
+            names[_key(row)] = []  # counted as "not graded" below
+
+    def count(condition, wanted):
+        return sum(bool(wanted(e)) for e in graded if e["condition"] == condition)
+
+    def never(e):
+        return e["verdict"] == "never starts"
+
+    def bare(e):
+        return {"namespace", "state"} & set(names[_key(e)])
+
+    def ungraded(e):
+        return e["verdict"] in UNGRADED or e["verdict"] == "time limit"
+
+    first, second, third = count("D", bare) == 0, count("D", never) <= 1, count("C", never) >= 3
+    held = {True: "yes", False: "**no**"}
+    rows = ["", "## Prediction of spec 13, counted in answers", "",
+            "| text | answers | never starts | differs in any way | bare `namespace` or `state` | any bare name of line 9 |",
+            "|---" * 6 + "|"]
+    rows += [f"| {c} | {count(c, lambda e: True)} | {count(c, never)} | {count(c, lambda e: differs(e['verdict']))} | "
+             f"{count(c, bare)} | {count(c, lambda e: names[_key(e)])} |" for c in LINE_9]
+    rows += ["", "| | prediction | holds |", "|---|---|---|",
+             f"| 1 | D: no bare `namespace` or `state` in a `when` | {held[first]} |",
+             f"| 2 | D: at most 1 answer never starts | {held[second]} |",
+             f"| 3 | C: at least 3 answers never start | {held[third]} |", "",
+             "Answers that were not graded: C {}, D {}".format(*(count(c, ungraded) for c in LINE_9)), ""]
+    if not third:
+        return rows + ["Reading: C varies too much between runs, the comparison shows nothing about line 9."]
+    if first and second and count("D", lambda e: differs(e["verdict"])) < 2:
+        return rows + ["Reading: line 9 is the cause of the bare names."]
+    return rows + ["Reading: line 9 is not the cause, or not the only one."]
 
 
 def merge(files, root, repeats):
@@ -359,7 +429,9 @@ def merge(files, root, repeats):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="kmgym.agents")
-    parser.add_argument("--control", action="store_true", help="spec 12 instead of spec 11")
+    which = parser.add_mutually_exclusive_group()
+    which.add_argument("--control", action="store_true", help="spec 12 instead of spec 11")
+    which.add_argument("--line-9", action="store_true", help="spec 13 instead of spec 11")
     commands = parser.add_subparsers(dest="command", required=True)
     c = commands.add_parser("collect")
     c.add_argument("--raw", required=True)
@@ -376,11 +448,15 @@ def main(argv=None):
     for command in (r, m):
         command.add_argument("--repeats", type=int, default=2)
     args = parser.parse_args(argv)
-    root, conditions = (CONTROL_ROOT, CONTROL) if args.control else (ROOT, CONDITIONS)
+    root, conditions, models = ROOT, CONDITIONS, MODELS
+    if args.control:
+        root, conditions = CONTROL_ROOT, CONTROL
+    elif args.line_9:
+        root, conditions, models = LINE_9_ROOT, LINE_9, LINE_9_MODELS
     if args.command == "collect":
         root.mkdir(parents=True, exist_ok=True)
         collect(args.raw, root / ANSWERS)
-        problems = complete(load(root / ANSWERS), conditions)
+        problems = complete(load(root / ANSWERS), conditions, models)
     elif args.command == "build":
         build(root / ANSWERS, args.corpus, ROOT / f"{REAL}.original.yaml", root)
         problems = []
@@ -400,7 +476,10 @@ def main(argv=None):
         if not problems:
             graded = grade(json.loads(k2._read(root / INDEX)), results)
             k2._write("graded.json", json.dumps(graded, indent=1))
-            k2._write("report.md", "\n".join(report(graded, conditions)) + "\n")
+            rows = report(graded, conditions, models)
+            if args.line_9:
+                rows += line_9_rows(graded, load(root / ANSWERS))
+            k2._write("report.md", "\n".join(rows) + "\n")
     for problem in problems:
         print(problem, file=sys.stderr)
     return 1 if problems else 0

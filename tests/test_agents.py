@@ -210,3 +210,75 @@ def test_the_committed_run_gives_the_result_of_spec_12():
     assert len(graded) == 54 and {e["verdict"] for e in graded} == {"same", "never starts"}
     assert len(wrong) == 7 and {model for model, _ in wrong} == {"claude-haiku-5-5"}
     assert {case for _, case in wrong if wrong.count(("claude-haiku-5-5", case)) >= 2} == {"create_pagerduty_alert_on_failure"}
+
+
+@pytest.mark.parametrize("when, expected", [
+    ("{{ namespace | startsWith('company') and state == 'FAILED' }}", ["namespace", "state"]),
+    ("{{ flow.namespace == 'state' and execution.state == \"namespace\" }}", []),
+    ("{{ trigger.outputs.x == 'true' }}", []),
+    ("{% if flowId == 'a' %}true{% endif %}", ["flowId"]),
+    ("namespace", []),
+])
+def test_a_bare_name_is_one_without_flow_or_execution_in_front(when, expected):
+    assert agents.bare_names({"triggers": [{"id": "t", "when": when}]}) == expected
+    assert agents.bare_names({"triggers": [{"id": "t", "dependsOn": [{"flowId": "a", "when": when}]}]}) == expected
+
+
+def test_only_the_wrong_answers_of_spec_12_use_a_bare_name():
+    answers = {agents._key(r): r for r in agents.load(REPO / "corpus/agents-control/answers.jsonl")}
+    graded = json.loads((REPO / "results/2026-12-29_run52492585651/agents-control/graded.json").read_text("utf-8"))
+    names = [(e["verdict"], agents.bare_names(agents.parse(agents.extract(answers[agents._key(e)]["text"])[0])))
+             for e in graded]
+    assert [n for verdict, n in names if verdict == "same" and n] == []
+    wrong = [n for verdict, n in names if verdict == "never starts"]
+    assert (sum("namespace" in n for n in wrong), sum("state" in n for n in wrong), wrong.count([])) == (6, 5, 1)
+
+
+def _line_9(c_wrong, d_wrong, d_bare=0):
+    """27 answers per condition, the first ones wrong. Returns (graded, answers)."""
+    graded, answers = [], []
+    for condition, wrong, bare in (("C", c_wrong, 0), ("D", d_wrong, d_bare)):
+        for i, (case, n) in enumerate((c, n) for n in range(3) for c in agents.MAIN_FLOWS):
+            name = "namespace" if i < bare else "flow.namespace"
+            row = _row(f"k2/{case}", f"triggers:\n  - when: \"{{{{ {name} == 'a' }}}}\"\n", "claude-haiku-5-5", condition, n)
+            answers.append(row)
+            graded.append({**row, "verdict": "never starts" if i < wrong else "same", "text_apart": False})
+    return graded, answers
+
+
+@pytest.mark.parametrize("numbers, held, reading", [
+    ((7, 1, 0), ["yes", "yes", "yes"], "line 9 is the cause"),
+    ((3, 0, 0), ["yes", "yes", "yes"], "line 9 is the cause"),
+    ((2, 0, 0), ["yes", "yes", "**no**"], "shows nothing about line 9"),
+    ((2, 5, 5), ["**no**", "**no**", "**no**"], "shows nothing about line 9"),
+    ((7, 2, 0), ["yes", "**no**", "yes"], "not the cause, or not the only one"),
+    ((7, 1, 1), ["**no**", "yes", "yes"], "not the cause, or not the only one"),
+])
+def test_the_reading_of_spec_13_follows_its_table(numbers, held, reading):
+    graded, answers = _line_9(*numbers)
+    assert agents.complete(graded, agents.LINE_9, agents.LINE_9_MODELS) == []
+    rows = agents.line_9_rows(graded, answers)
+    assert [row.split(" | ")[-1].rstrip(" |") for row in rows if row.startswith(("| 1 ", "| 2 ", "| 3 "))] == held
+    assert reading in rows[-1]
+
+
+def test_a_wrong_answer_that_starts_is_not_hidden_by_the_prediction_of_spec_13():
+    graded, answers = _line_9(7, 0)
+    for entry in [e for e in graded if e["condition"] == "D"][:2]:
+        entry["verdict"] = "other effects"
+    assert "not the cause, or not the only one" in agents.line_9_rows(graded, answers)[-1]
+
+
+def test_an_unusable_answer_is_named_and_not_read_as_free_of_bare_names():
+    graded, answers = _line_9(7, 0)
+    last = agents._key(graded[-1])
+    graded[-1]["verdict"] = "no usable answer"
+    next(r for r in answers if agents._key(r) == last)["text"] = "I cannot do: that: here"
+    assert any("not graded: C 0, D 1" in row for row in agents.line_9_rows(graded, answers))
+
+
+def test_the_report_of_spec_13_has_one_model_and_no_prediction_about_flows():
+    graded, _ = _line_9(7, 1)
+    rows = agents.report(graded, agents.LINE_9, agents.LINE_9_MODELS)
+    assert "| flow | haiku C | haiku D |" in rows
+    assert not any("rediction" in row or "sonnet" in row for row in rows)
