@@ -1,0 +1,24 @@
+id: flow_scoped_outputs_before
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=hello&x={{ execution.id }}"
+    contentType: text/plain
+    body: "Processing date: {{ inputs.date }}"
+
+inputs:
+  - id: date
+    type: STRING
+
+triggers:
+  - id: after_extract
+    type: io.kestra.plugin.core.trigger.Flow
+    inputs:
+      date: "{{ trigger.outputs.date }}"
+    dependsOn:
+      - flowId: extract
+        namespace: company.team
+        states: [SUCCESS]

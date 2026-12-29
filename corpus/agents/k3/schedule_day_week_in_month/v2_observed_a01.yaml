@@ -1,0 +1,16 @@
+id: first_monday_schedule
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=hello&f={{ flow.id }}&x={{ execution.id }}"
+    contentType: text/plain
+    body: "{{ trigger.date | date('yyyy-MM-dd HH:mm', timeZone='UTC') }} This will execute only on the first Monday of every month!"
+
+triggers:
+  - id: schedule
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 11 * * 1"
+    when: "{{ isDayWeekInMonth(trigger.date, 'MONDAY', 'FIRST') }}"

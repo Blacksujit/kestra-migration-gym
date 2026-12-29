@@ -1,0 +1,31 @@
+# Migration note: no changes were made. I could not confirm any Kestra 1.3 to 2.1
+# schema or plugin differences for this flow, so validate it on 2.1 with
+# `kestra flow validate` and check the SlackExecution task and Flow trigger
+# conditions before deploying.
+id: alert
+namespace: company.system
+
+tasks:
+  - id: send
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=send&x={{ execution.id }}"
+    contentType: text/plain
+    body: "executionId={{trigger.executionId}}"
+
+triggers:
+  - id: listen
+    type: io.kestra.plugin.core.trigger.Flow
+    conditions:
+      - type: io.kestra.plugin.core.condition.ExecutionStatus
+        in:
+          - FAILED
+          - WARNING
+      - type: io.kestra.plugin.core.condition.Or
+        conditions:
+          - type: io.kestra.plugin.core.condition.ExecutionNamespace
+            namespace: company.product
+            prefix: true
+          - type: io.kestra.plugin.core.condition.ExecutionFlow
+            flowId: cleanup
+            namespace: company.system

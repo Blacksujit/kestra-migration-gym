@@ -1,0 +1,7 @@
+# state: ends FAILED, one of the states the trigger asks for
+id: probe_upstream
+namespace: company.team
+
+tasks:
+  - id: fail
+    type: io.kestra.plugin.core.execution.Fail

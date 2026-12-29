@@ -1,0 +1,10 @@
+# differs in label: owner jane.doe
+id: probe_upstream
+namespace: company.team
+
+labels:
+  owner: jane.doe
+
+tasks:
+  - id: fail
+    type: io.kestra.plugin.core.execution.Fail

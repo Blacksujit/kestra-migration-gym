@@ -1,0 +1,25 @@
+id: flow_mixed_triggers
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=hello&x={{ execution.id }}"
+    contentType: text/plain
+    body: "Triggered by success or failure of flow_a!"
+
+triggers:
+  - id: on_completion
+    type: io.kestra.plugin.core.trigger.Flow
+    states: [SUCCESS]
+    when: "{{ flow.namespace == 'company.team' and flow.id == 'flow_a' }}"
+  - id: on_failure
+    type: io.kestra.plugin.core.trigger.Flow
+    states: [FAILED]
+    dependsOn:
+      id: flowsFailure
+      flows:
+        - namespace: company.team
+          flowId: flow_a
+          states: [FAILED]

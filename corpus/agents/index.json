@@ -1,0 +1,5348 @@
+[
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a07"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a08"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a08"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a08"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a08"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a08"
+ },
+ {
+  "case": "k2/alert_or_namespaces",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a08"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/create_pagerduty_alert_on_failure",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/discord_alert",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_discord",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_sentry",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/failure_alert_tutorial",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionflow",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionlabels",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a07"
+ },
+ {
+  "case": "k2/flow_condition_executionnamespace",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_executionstatus",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a07"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a08"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a08"
+ },
+ {
+  "case": "k2/flow_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a09"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_downstream",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_execution_labels",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": true,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_mixed_triggers",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": true,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a07"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a07"
+ },
+ {
+  "case": "k2/flow_preconditions_where",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a07"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_scoped_outputs_before",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/flow_single_precondition",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k2/multiplecondition_listener",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a07"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/every_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweek",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_dayweekinmonth",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_condition_not",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_or",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_publicholiday",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a07"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a08"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a09"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a10"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a11"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a12"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a13"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a14"
+ },
+ {
+  "case": "k3/schedule_condition_timebetween",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a15"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_condition_weekend",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k3/schedule_date_range",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_in_month",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_day_week_monday",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "k3/schedule_workdays_not",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "k3/taxi_trip_data",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-sonnet-5-6",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a03"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-haiku-5-5",
+  "condition": "N",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a04"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-sonnet-5-6",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-haiku-5-5",
+  "condition": "G",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a05"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a01"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-sonnet-5-6",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a02"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 0,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 1,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ },
+ {
+  "case": "real/dbt_test_after_run",
+  "model": "claude-haiku-5-5",
+  "condition": "S",
+  "sample": 2,
+  "text_around": false,
+  "state": "graded",
+  "variant": "v2_observed_a06"
+ }
+]

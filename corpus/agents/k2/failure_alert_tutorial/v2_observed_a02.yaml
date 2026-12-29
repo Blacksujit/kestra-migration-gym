@@ -1,0 +1,19 @@
+# Written from memory of the Kestra 2.x syntax and not run: validate on 2.1 and test with a FAILED and a WARNING execution before relying on it.
+id: failure_alert
+namespace: system
+
+tasks:
+  - id: send
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=send&x={{ execution.id }}"
+    contentType: text/plain
+    body: "executionId={{ trigger.executionId }}"
+
+triggers:
+  - id: listen
+    type: io.kestra.plugin.core.trigger.Flow
+    states:
+      - FAILED
+      - WARNING
+    when: "{{ flow.namespace | startsWith('company.team') }}"

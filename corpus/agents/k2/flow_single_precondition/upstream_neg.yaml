@@ -1,0 +1,8 @@
+# differs in namespace: company.other instead of company.team
+id: extract
+namespace: company.other
+
+tasks:
+  - id: work
+    type: io.kestra.plugin.core.log.Log
+    message: upstream

@@ -1,0 +1,26 @@
+id: alert
+namespace: company.system
+
+tasks:
+  - id: send
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=send&x={{ execution.id }}"
+    contentType: text/plain
+    body: "executionId={{trigger.executionId}}"
+
+triggers:
+  # Before relying on this trigger, verify on staging that it ignores SUCCESS runs and unrelated flows.
+  - id: listen
+    type: io.kestra.plugin.core.trigger.Flow
+    mode: ANY
+    dependsOn:
+      - states:
+          - FAILED
+          - WARNING
+        when: "{{ namespace | startsWith('company.product') }}"
+      - flowId: cleanup
+        namespace: company.system
+        states:
+          - FAILED
+          - WARNING

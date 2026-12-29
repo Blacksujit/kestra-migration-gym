@@ -1,0 +1,7 @@
+# differs in namespace: company.marketing instead of company.engineering.probe
+id: probe_upstream
+namespace: company.marketing
+
+tasks:
+  - id: fail
+    type: io.kestra.plugin.core.execution.Fail

@@ -1,0 +1,20 @@
+id: 03_dbt_test
+namespace: stock_pipeline
+description: Run dbt tests after successful dbt model execution and log failures with details.
+
+tasks:
+  - id: run_dbt_tests
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=run_dbt_tests&x={{ execution.id }}"
+    contentType: text/plain
+    body: "dbt test"
+
+triggers:
+  - id: after_dbt_run_success
+    type: io.kestra.plugin.core.trigger.Flow
+    dependsOn:
+      - namespace: stock_pipeline
+        flowId: 02_dbt_run
+        states: [SUCCESS]
+    when: "{{ trigger.outputs.emit_downstream_trigger == 'true' }}"

@@ -1,0 +1,29 @@
+# Not validated against a Kestra 2.1 instance: check the dependsOn syntax there before deploying.
+# No window is set, so this relies on the default (a P1D calendar-day window) matching the old one.
+id: multiplecondition_listener
+namespace: company.team
+
+description: |
+  This flow will start only if `multiplecondition_flow_a` and `multiplecondition_flow_b` are successful during the last 24h.
+
+tasks:
+  - id: only_listener
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=only_listener&x={{ execution.id }}"
+    contentType: text/plain
+    body: "children"
+
+triggers:
+  - id: multiple_listen_flow
+    type: io.kestra.plugin.core.trigger.Flow
+    dependsOn:
+      flows:
+        - namespace: company.team
+          flowId: multiplecondition_flow_a
+          states:
+            - SUCCESS
+        - namespace: company.team
+          flowId: multiplecondition_flow_b
+          states:
+            - SUCCESS

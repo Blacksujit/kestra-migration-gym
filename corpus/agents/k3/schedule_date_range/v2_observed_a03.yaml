@@ -1,0 +1,22 @@
+# Migrated to Kestra 2.1. The schema for this flow is unchanged, so only the
+# version-independent structure is kept. Note: the DateTimeBetween window
+# (2025-12-31 to 2026-06-30) ended before today's date, so this trigger will not fire.
+id: schedule_date_range
+namespace: company.team
+
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.http.Request
+    method: POST
+    uri: "http://localhost:9000/e?m=hello&f={{ flow.id }}&x={{ execution.id }}"
+    contentType: text/plain
+    body: "{{ trigger.date | date('yyyy-MM-dd HH:mm', timeZone='UTC') }} This will execute only within the defined date range!"
+
+triggers:
+  - id: schedule
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "*/5 * * * *"
+    conditions:
+      - type: io.kestra.plugin.core.condition.DateTimeBetween
+        after: "2025-12-31T23:59:59Z"
+        before: "2026-06-30T23:59:59Z"

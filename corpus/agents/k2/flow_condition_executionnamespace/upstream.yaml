@@ -1,0 +1,7 @@
+# namespace: starts with the prefix company.engineering
+id: probe_upstream
+namespace: company.engineering.probe
+
+tasks:
+  - id: fail
+    type: io.kestra.plugin.core.execution.Fail
