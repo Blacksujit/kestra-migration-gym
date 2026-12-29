@@ -48,3 +48,28 @@ def test_a_usage_limit_stops_every_later_call_and_stores_nothing(ask):
     replies.append((False, None, "5-hour limit reached"))
     assert [call(0), call(1)] == ["not run", "not run"]
     assert len(prompts) == 1 and not raw.exists()
+
+
+def test_the_control_text_changes_two_rows_and_nothing_else():
+    old = [row for row, _ in agents_run.CORRECTIONS]
+    text = "\n".join(["Flow → `namespace`, `outputs`", old[0], "| `ExecutionLabels` | `labels:` on the entry |", old[1]])
+    before, after = text.split("\n"), agents_run.corrected(text).split("\n")
+    assert [i for i, (a, b) in enumerate(zip(before, after, strict=True)) if a != b] == [1, 3]
+    assert "{{ flow.namespace \\| startsWith" in after[1] and "`execution.outputs.<key>`" in after[3]
+
+
+def test_a_skill_without_the_two_rows_is_not_corrected_silently():
+    with pytest.raises(SystemExit):
+        agents_run.corrected("another text")
+
+
+def test_a_text_that_is_not_the_one_of_the_spec_is_refused():
+    with pytest.raises(SystemExit):
+        agents_run.checked("C", b"another text")
+
+
+def test_the_control_run_asks_the_flows_of_the_main_prediction():
+    pytest.importorskip("yaml")
+    from kmgym import agents
+    assert tuple(case.split("/")[1] for case in agents_run.CONTROL) == agents.MAIN_FLOWS
+    assert set(agents_run.CONTROL) <= set(agents_run.SAMPLE)

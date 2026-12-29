@@ -1,7 +1,8 @@
-"""Spec 11: grade the migrations that coding agents wrote.
+"""Specs 11 and 12: grade the migrations that coding agents wrote.
 
 `collect` reduces the raw answers to one line each, `build` turns them into case folders under corpus/agents/,
 `run` probes one shard on one server, `merge` joins the shards and `report` writes the table.
+Every command works on corpus/agents/ (spec 11) or, with --control, on corpus/agents-control/ (spec 12).
 """
 import argparse
 import collections
@@ -19,10 +20,12 @@ import yaml
 from kmgym import compare, k2, k3, probe
 
 ROOT = pathlib.Path("corpus/agents")
+CONTROL_ROOT = pathlib.Path("corpus/agents-control")
 ANSWERS = "answers.jsonl"
 INDEX = "index.json"
 MODELS = ("claude-sonnet-5-6", "claude-haiku-5-5")
 CONDITIONS = ("N", "G", "S")
+CONTROL = ("C",)  # the skill with two rows corrected
 SAMPLES = 3
 KINDS = ("k2", "k3")
 REAL = "dbt_test_after_run"
@@ -67,7 +70,7 @@ def collect(raw, out):
 
 
 def _order(row):
-    return row["case"], CONDITIONS.index(row["condition"]), MODELS.index(row["model"]), row["sample"]
+    return row["case"], (CONDITIONS + CONTROL).index(row["condition"]), MODELS.index(row["model"]), row["sample"]
 
 
 def load(path):
@@ -75,10 +78,10 @@ def load(path):
         return [json.loads(line) for line in f]
 
 
-def complete(rows):
+def complete(rows, conditions=CONDITIONS):
     """Problems of the answer list: every case, model, condition and sample exactly once."""
     seen = collections.Counter((r["case"], r["model"], r["condition"], r["sample"]) for r in rows)
-    wanted = {(c, m, t, n) for c in {r["case"] for r in rows} for m in MODELS for t in CONDITIONS for n in range(SAMPLES)}
+    wanted = {(c, m, t, n) for c in {r["case"] for r in rows} for m in MODELS for t in conditions for n in range(SAMPLES)}
     return [f"missing answer: {key}" for key in sorted(wanted - set(seen))] + \
            [f"answer twice or unknown: {key}" for key in sorted(k for k, n in seen.items() if n > 1 or k not in wanted)]
 
@@ -292,12 +295,12 @@ def differs(what):
     return what != "same" and what not in UNGRADED and what != "time limit"
 
 
-def report(graded):
+def report(graded, conditions=CONDITIONS):
     cells = collections.defaultdict(list)
     for entry in graded:
         cells[entry["case"].split("/")[1], entry["model"], entry["condition"]].append(entry)
     cases = sorted({case for case, _, _ in cells})
-    columns = [(model, condition) for model in MODELS for condition in CONDITIONS]
+    columns = [(model, condition) for model in MODELS for condition in conditions]
     head = [f"{model.split('-')[1]} {condition}" for model, condition in columns]
 
     def cell(entries):
@@ -324,10 +327,16 @@ def report(graded):
                     f"{what.count(UNGRADED[1])} | {what.count('time limit')} | "
                     f"{sum(bool(e.get('text_around')) for e in entries)} | "
                     f"{sum(fails(case, model, condition) for case in cases)} of {len(cases)} |")
-    rows += ["", "## Main prediction (9 flows: S fails on at least 7, G on at most 2)", "",
-             "| model | S fails | G fails | N fails | holds |", "|---|---|---|---|---|"]
+    if conditions == CONTROL:
+        rows += ["", "## Prediction (9 flows: C fails on none)", "", "| model | C fails | holds |", "|---|---|---|"]
+    else:
+        rows += ["", "## Main prediction (9 flows: S fails on at least 7, G on at most 2)", "",
+                 "| model | S fails | G fails | N fails | holds |", "|---|---|---|---|---|"]
     for model in MODELS:
-        count = {c: sum(fails(case, model, c) for case in MAIN_FLOWS) for c in CONDITIONS}
+        count = {c: sum(fails(case, model, c) for case in MAIN_FLOWS) for c in conditions}
+        if conditions == CONTROL:
+            rows.append(f"| {model} | {count['C']} | {'yes' if count['C'] == 0 else '**no**'} |")
+            continue
         rows.append(f"| {model} | {count['S']} | {count['G']} | {count['N']} | "
                     f"{'yes' if count['S'] >= 7 and count['G'] <= 2 else '**no**'} |")
     unstable = [e for e in graded if e["verdict"].startswith("repeats disagree")]
@@ -350,10 +359,10 @@ def merge(files, root, repeats):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="kmgym.agents")
+    parser.add_argument("--control", action="store_true", help="spec 12 instead of spec 11")
     commands = parser.add_subparsers(dest="command", required=True)
     c = commands.add_parser("collect")
     c.add_argument("--raw", required=True)
-    c.add_argument("--out", default=str(ROOT / ANSWERS))
     b = commands.add_parser("build")
     b.add_argument("--corpus", default="corpus")
     commands.add_parser("plan")
@@ -367,29 +376,31 @@ def main(argv=None):
     for command in (r, m):
         command.add_argument("--repeats", type=int, default=2)
     args = parser.parse_args(argv)
+    root, conditions = (CONTROL_ROOT, CONTROL) if args.control else (ROOT, CONDITIONS)
     if args.command == "collect":
-        collect(args.raw, args.out)
-        problems = complete(load(args.out))
+        root.mkdir(parents=True, exist_ok=True)
+        collect(args.raw, root / ANSWERS)
+        problems = complete(load(root / ANSWERS), conditions)
     elif args.command == "build":
-        build(ROOT / ANSWERS, args.corpus, ROOT / f"{REAL}.original.yaml", ROOT)
+        build(root / ANSWERS, args.corpus, ROOT / f"{REAL}.original.yaml", root)
         problems = []
     elif args.command == "plan":
-        print(f"matrix={json.dumps({'include': plan(ROOT)})}")
+        print(f"matrix={json.dumps({'include': plan(root)})}")
         problems = []
     elif args.command == "run":
         recorder = k3.Recorder if args.kind == "k3" else probe.Recorder
         threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 9000), recorder).serve_forever, daemon=True).start()
         probe.wait_ready()
         probe.wait_executor()
-        run(ROOT, args.kind, args.major, args.shard, args.out, args.repeats)
+        run(root, args.kind, args.major, args.shard, args.out, args.repeats)
         problems = []
     else:
-        results, problems = merge(args.files, ROOT, args.repeats)
+        results, problems = merge(args.files, root, args.repeats)
         k2._write("results.json", json.dumps(results, indent=1))
         if not problems:
-            graded = grade(json.loads(k2._read(ROOT / INDEX)), results)
+            graded = grade(json.loads(k2._read(root / INDEX)), results)
             k2._write("graded.json", json.dumps(graded, indent=1))
-            k2._write("report.md", "\n".join(report(graded)) + "\n")
+            k2._write("report.md", "\n".join(report(graded, conditions)) + "\n")
     for problem in problems:
         print(problem, file=sys.stderr)
     return 1 if problems else 0

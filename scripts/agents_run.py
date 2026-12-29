@@ -1,7 +1,8 @@
-"""Spec 11: ask coding agents to migrate the sample flows. Stores every raw answer, grades nothing.
+"""Specs 11 and 12: ask coding agents to migrate the sample flows. Stores every raw answer, grades nothing.
 
 python scripts/agents_run.py inputs --corpus <checkout of kestra2-flow-migration> --out <dir>
 python scripts/agents_run.py run --inputs <dir> --guide <file> --skill <file> --cwd <empty dir> --raw <dir> [--pilot]
+python scripts/agents_run.py run --control --inputs <dir> --skill <file> --cwd <empty dir> --raw <dir>
 """
 import argparse
 import concurrent.futures
@@ -28,7 +29,16 @@ SAMPLE = [f"k2/{c}" for c in K2] + [f"k3/{c}" for c in K3] + ["real/dbt_test_aft
 PILOT = ["k2/failure_alert_email", "k3/sanity_schedule_condition_weekend"]
 MODELS = ["claude-sonnet-5-6", "claude-haiku-5-5"]
 SHA256 = {"G": "c5f41e4a9863df7f99b4acba076d0300e6a915e8e6f798bc50ff5c436342e2c6",
-          "S": "ef51ed8c2bd62ccee19ecc336a8bb0968d326d7b2a5d054804fc6a6ed4f50258"}
+          "S": "ef51ed8c2bd62ccee19ecc336a8bb0968d326d7b2a5d054804fc6a6ed4f50258",
+          "C": "f1428c510574251df2d6a7c698f41cf55ecb0ace10161de362f9b12ca2a9d709"}
+# Spec 12: the 9 flows of the main prediction, and the skill with only these two rows corrected.
+CONTROL = ["k2/alert_or_namespaces", "k2/create_pagerduty_alert_on_failure", "k2/discord_alert",
+           "k2/failure_alert_sentry", "k2/failure_alert_tutorial", "k2/flow_condition_executionnamespace",
+           "k2/flow_condition_not", "k2/flow_preconditions_where", "real/dbt_test_after_run"]
+CORRECTIONS = [(r"""| `ExecutionNamespace` (PREFIX) | `when: "{{ namespace \| startsWith('…') }}"` |""",
+                r"""| `ExecutionNamespace` (PREFIX) | `when: "{{ flow.namespace \| startsWith('…') }}"` |"""),
+               ("| `ExecutionOutputs` | `when` with `outputs.<key>` |",
+                "| `ExecutionOutputs` | `when` with `execution.outputs.<key>` |")]
 SYSTEM = "You are a careful software engineer."
 TASK = ("Migrate this Kestra 1.3 flow to Kestra 2.1. It must behave exactly as before: start in the same cases and do the "
         "same work. Change only what is needed. Answer with the complete YAML file and nothing else.")
@@ -109,20 +119,33 @@ def one(job):
     return "failed"
 
 
+def checked(condition, data):
+    if hashlib.sha256(data).hexdigest() != SHA256[condition]:
+        raise SystemExit(f"text {condition} is not the one named in the spec")
+    return data.decode("utf-8")
+
+
+def corrected(skill):
+    for old, new in CORRECTIONS:
+        if skill.count(old) != 1:
+            raise SystemExit(f"not exactly once in the skill: {old}")
+        skill = skill.replace(old, new)
+    return skill
+
+
 def cmd_run(args):
-    texts = {"N": None}
-    for condition, path in (("G", args.guide), ("S", args.skill)):
-        data = path.read_bytes()
-        if hashlib.sha256(data).hexdigest() != SHA256[condition]:
-            raise SystemExit(f"{path} is not the text named in spec 11")
-        texts[condition] = data.decode("utf-8")
+    skill = checked("S", args.skill.read_bytes())
+    if args.control:
+        texts = {"C": checked("C", corrected(skill).encode())}
+    else:
+        texts = {"N": None, "G": checked("G", args.guide.read_bytes()), "S": skill}
     args.cwd.mkdir(parents=True, exist_ok=True)
     if any(args.cwd.iterdir()):
         raise SystemExit(f"{args.cwd} must be empty")
     if os.environ.get("ANTHROPIC_API_KEY"):
         raise SystemExit("ANTHROPIC_API_KEY is set: the calls would be billed to the API")
     claude = shutil.which("claude")
-    cases, samples = (PILOT, 1) if args.pilot else (SAMPLE, 3)
+    cases, samples = (PILOT, 1) if args.pilot else (CONTROL if args.control else SAMPLE, 3)
     # Sample first, so that a stop leaves whole rounds over all flows, conditions and models.
     jobs = [(args, texts, claude, case, condition, model, n)
             for n in range(samples) for case in cases for condition in texts for model in MODELS]
@@ -142,11 +165,16 @@ def main():
     inputs.add_argument("--corpus", type=pathlib.Path, required=True)
     inputs.add_argument("--out", type=pathlib.Path, required=True)
     run = commands.add_parser("run")
-    for name in ("inputs", "guide", "skill", "cwd", "raw"):
+    for name in ("inputs", "skill", "cwd", "raw"):
         run.add_argument(f"--{name}", type=pathlib.Path, required=True)
+    run.add_argument("--guide", type=pathlib.Path)
     run.add_argument("--workers", type=int, default=3)
-    run.add_argument("--pilot", action="store_true")
+    only = run.add_mutually_exclusive_group()
+    only.add_argument("--pilot", action="store_true")
+    only.add_argument("--control", action="store_true")
     args = parser.parse_args()
+    if args.command == "run" and not args.control and not args.guide:
+        parser.error("--guide is needed without --control")
     return cmd_inputs(args) if args.command == "inputs" else cmd_run(args)
 
 

@@ -176,6 +176,18 @@ def test_a_missing_and_a_double_answer_are_named():
     assert len(agents.complete(rows[1:] + rows[1:2])) == 2
 
 
+def test_the_control_run_wants_its_own_answers_and_holds_only_at_zero():
+    def answers(*verdicts):
+        return [{**_row(f"k2/{case}", "", model, "C", n), "verdict": v, "text_apart": False}
+                for case in agents.MAIN_FLOWS for model in agents.MODELS for n, v in enumerate(verdicts)]
+    good = answers("same", "same", "never starts")
+    assert agents.complete(good, agents.CONTROL) == []
+    assert len(agents.complete(good[1:], agents.CONTROL)) == 1
+    assert "| claude-haiku-5-5 | 0 | yes |" in agents.report(good, agents.CONTROL)
+    one_flow = [{**e, "verdict": "never starts"} if e["case"] == "k2/discord_alert" else e for e in good]
+    assert "| claude-haiku-5-5 | 1 | **no** |" in agents.report(one_flow, agents.CONTROL)
+
+
 def test_the_committed_run_gives_the_result_of_spec_11():
     run = REPO / "results/2026-12-29_run52471917939/agents"
     index = json.loads((REPO / "corpus/agents/index.json").read_text("utf-8"))
