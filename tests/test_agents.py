@@ -139,6 +139,18 @@ def test_each_kind_of_difference(change, expected):
         assert agents.verdict("c", [want, want], [want, {**want, **change}])[0].startswith("repeats disagree")
 
 
+@pytest.mark.parametrize("effects, dates, expected", [
+    (["2026-01-01 00:00 no request, FAILED"], [], "failed executions"),
+    ([], [], "wrong dates"),
+    (["2026-01-01 00:00 m", "2026-01-01 00:05 no request, FAILED"], ["2026-01-01 00:00"], "failed executions"),
+    (["2026-01-01 00:00 it says FAILED"], ["2026-01-01 00:00"], "wrong text"),
+])
+def test_failed_executions_of_a_schedule_are_not_called_wrong_dates(effects, dates, expected):
+    want = {"save_status": 200, "outcome": "SUCCESS", "effects": ["2026-01-01 00:00 m"], "dates": ["2026-01-01 00:00"]}
+    got = {**want, "effects": effects, "dates": dates, "outcome": "FAILED+SUCCESS"}
+    assert agents.verdict("c", [want, want], [got, got]) == (expected, False)
+
+
 def test_a_broken_reference_is_never_graded():
     results = _records(K2_RUN)
     results["discord_alert/v1"] = [{**r, "outcome": "NOT_TRIGGERED", "effects": []} for r in results["discord_alert/v1"]]
@@ -172,3 +184,5 @@ def test_the_committed_run_gives_the_result_of_spec_11():
     assert "\n".join(agents.report(graded)) + "\n" == (run / "report.md").read_text("utf-8")
     main = [e["verdict"] for e in graded if e["case"].split("/")[1] in agents.MAIN_FLOWS and e["condition"] == "S"]
     assert main == ["never starts"] * 54
+    failed = [e["case"] for e in graded if e["verdict"] == agents.FAILED]
+    assert (failed.count("k3/schedule_date_range"), failed.count("k3/schedule_condition_timebetween")) == (6, 5)

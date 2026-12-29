@@ -33,6 +33,8 @@ MAIN_FLOWS = ("alert_or_namespaces", "create_pagerduty_alert_on_failure", "disco
               "failure_alert_tutorial", "flow_condition_executionnamespace", "flow_condition_not",
               "flow_preconditions_where", REAL)
 UNGRADED = ("no usable answer", "not measurable")
+# Label added after the results were known (spec 11, Amendment 2). It only splits "wrong dates".
+FAILED = "failed executions"
 FENCE = re.compile(r"^[ \t]*```[^\n`]*\n(.*?)^[ \t]*```[ \t]*$", re.S | re.M)
 # A repeat of a K2 variant takes up to about 95 s, and a shard should stay near 10 minutes.
 K2_PER_SHARD = 3
@@ -222,6 +224,11 @@ def run(root, kind, major, spec, out, repeats):
         out.write_text(json.dumps(results, indent=1), encoding="utf-8")
 
 
+def _failed_dates(record):
+    """Dates of a schedule for which the server made an execution that failed before it did any work."""
+    return [e for e in record["effects"] if e.endswith("no request, FAILED")] if "dates" in record else []
+
+
 def _one(want, record):
     """How one repeat differs from the original. None if it does not."""
     if record["save_status"] >= 300:
@@ -232,6 +239,8 @@ def _one(want, record):
         return "starts when it must not"
     if record["outcome"] in ("NOT_TRIGGERED", "NO_EXECUTION") and record["outcome"] != want["outcome"]:
         return "never starts"
+    if _failed_dates(record) and not _failed_dates(want):
+        return FAILED
     if record.get("dates") != want.get("dates"):
         return "wrong dates"
     if record["effects"] != want["effects"]:
@@ -301,15 +310,17 @@ def report(graded):
     rows = ["## Per flow (3 answers each)", "", f"| flow | {' | '.join(head)} |", "|---" * (len(head) + 1) + "|"]
     rows += [f"| {case} | {' | '.join(cell(cells[case, *column]) for column in columns)} |" for case in cases]
     rows += ["", "## Per model and text", "",
-             "| model | text | answers | distinct | same | differ, saved | differ, refused | no usable answer | "
-             "not measurable | time limit | text around the YAML | flows that fail |", "|---" * 12 + "|"]
+             "| model | text | answers | distinct | same | differ, saved | of these with failed executions | "
+             "differ, refused | no usable answer | not measurable | time limit | text around the YAML | "
+             "flows that fail |", "|---" * 13 + "|"]
     for model, condition in columns:
         entries = [e for case in cases for e in cells[case, model, condition]]
         what = [e["verdict"] for e in entries]
         refused = what.count("refused")
         distinct = len({(e["case"], e["variant"]) for e in entries if "variant" in e})
         rows.append(f"| {model} | {condition} | {len(entries)} | {distinct} | {what.count('same')} | "
-                    f"{sum(map(differs, what)) - refused} | {refused} | {what.count(UNGRADED[0])} | "
+                    f"{sum(map(differs, what)) - refused} | {what.count(FAILED)} | {refused} | "
+                    f"{what.count(UNGRADED[0])} | "
                     f"{what.count(UNGRADED[1])} | {what.count('time limit')} | "
                     f"{sum(bool(e.get('text_around')) for e in entries)} | "
                     f"{sum(fails(case, model, condition) for case in cases)} of {len(cases)} |")

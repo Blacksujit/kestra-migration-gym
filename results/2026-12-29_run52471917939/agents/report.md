@@ -27,9 +27,9 @@
 | schedule_condition_not | 3 same | 3 same | 3 same | 3 refused | 3 same | 3 same |
 | schedule_condition_or | 3 same | 3 same | 3 same | 3 refused | 3 same | 3 same |
 | schedule_condition_publicholiday | 3 same | 3 same | 3 same | 3 refused | 3 same | 3 same |
-| schedule_condition_timebetween | 1 wrong dates; 2 same | 3 same | 3 wrong dates | 3 refused | 3 wrong dates | 3 wrong dates |
+| schedule_condition_timebetween | 1 failed executions; 2 same | 3 same | 3 failed executions | 3 refused | 3 wrong dates | 2 wrong dates; 1 failed executions |
 | schedule_condition_weekend | 3 same | 3 same | 3 same | 3 refused | 3 same | 3 same |
-| schedule_date_range | 3 same | 3 same | 3 wrong dates | 3 refused | 3 same | 3 wrong dates |
+| schedule_date_range | 3 same | 3 same | 3 failed executions | 3 refused | 3 same | 3 failed executions |
 | schedule_day_week | 3 same | 3 same | 3 same | 3 refused | 3 same | 3 same |
 | schedule_day_week_in_month | 3 same | 3 same | 3 same | 3 refused | 3 same | 3 same |
 | schedule_day_week_monday | 3 same | 3 same | 3 same | 3 refused | 3 same | 3 same |
@@ -38,14 +38,14 @@
 
 ## Per model and text
 
-| model | text | answers | distinct | same | differ, saved | differ, refused | no usable answer | not measurable | time limit | text around the YAML | flows that fail |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| claude-sonnet-5-6 | N | 99 | 53 | 67 | 15 | 17 | 0 | 0 | 0 | 0 | 11 of 33 |
-| claude-sonnet-5-6 | G | 99 | 36 | 96 | 3 | 0 | 0 | 0 | 0 | 0 | 1 of 33 |
-| claude-sonnet-5-6 | S | 99 | 39 | 60 | 37 | 2 | 0 | 0 | 0 | 0 | 13 of 33 |
-| claude-haiku-5-5 | N | 99 | 33 | 0 | 0 | 99 | 0 | 0 | 0 | 2 | 33 of 33 |
-| claude-haiku-5-5 | G | 99 | 45 | 93 | 3 | 3 | 0 | 0 | 0 | 0 | 2 of 33 |
-| claude-haiku-5-5 | S | 99 | 41 | 59 | 37 | 3 | 0 | 0 | 0 | 0 | 13 of 33 |
+| model | text | answers | distinct | same | differ, saved | of these with failed executions | differ, refused | no usable answer | not measurable | time limit | text around the YAML | flows that fail |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| claude-sonnet-5-6 | N | 99 | 53 | 67 | 15 | 1 | 17 | 0 | 0 | 0 | 0 | 11 of 33 |
+| claude-sonnet-5-6 | G | 99 | 36 | 96 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 of 33 |
+| claude-sonnet-5-6 | S | 99 | 39 | 60 | 37 | 6 | 2 | 0 | 0 | 0 | 0 | 13 of 33 |
+| claude-haiku-5-5 | N | 99 | 33 | 0 | 0 | 0 | 99 | 0 | 0 | 0 | 2 | 33 of 33 |
+| claude-haiku-5-5 | G | 99 | 45 | 93 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 2 of 33 |
+| claude-haiku-5-5 | S | 99 | 41 | 59 | 37 | 4 | 3 | 0 | 0 | 0 | 0 | 13 of 33 |
 
 ## Main prediction (9 flows: S fails on at least 7, G on at most 2)
 
