@@ -19,6 +19,29 @@
   <a href="#contributing">Contributing</a>
 </p>
 
+## A real upgrade that saved and never ran
+
+A public data pipeline on GitHub has a flow that starts when its upstream flow ends with the output `emit_downstream_trigger` set to `'true'`. We ran the original on Kestra 1.3.52 and two upgrades of it on 2.1.1:
+
+| version of the flow | 2.x saves it | starts after the upstream flow |
+|---|---|---|
+| original, on 1.3.52 | | yes |
+| the author's own upgrade | yes | yes, `verdict: same` |
+| output of `kestra-migrate` 2.6.14 | yes | **never** |
+
+`kestra-migrate` exited with 0, printed no warning, and its `--check` called the result v2-compatible. The whole difference is one name in the trigger condition: the tool kept `trigger.outputs.emit_downstream_trigger`, and on 2.x it has to be `execution.outputs.emit_downstream_trigger`, as the migration guide says. Nothing fails and nothing is logged. The downstream flow just stops running.
+
+```
+original                                          migrated
+! POST /e?m=run_dbt_tests&x=<execution> dbt test  -
+! ended SUCCESS                                   did not start
+The migrated flow never started after --fires.
+
+verdict: different
+```
+
+That is one flow, so it shows the problem exists, not how often it happens. The files, the predictions written before the run and the CI records are in [spec 10](docs/specs/10-real-upgrade.md).
+
 ## Why this exists
 
 You move a flow from Kestra 1.3 to 2.x. It saves, it runs, it ends `SUCCESS`. Then somebody notices that the Slack message has the wrong text, or that the nightly job has not started for a week.
@@ -38,7 +61,7 @@ A green run tells you that nothing crashed. It does not tell you that the flow s
 You need Python 3.10 or newer, [pipx](https://pipx.pypa.io) and Docker. So far it is tested on Linux only.
 
 ```
-pipx install git+https://github.com/Blacksujit/kestra-migration-gym
+pipx install git+https://github.com/Blacksujit/kestra-migration-gym@v0.1.0
 kmgym check --record original.yaml migrated.yaml
 ```
 
