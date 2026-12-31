@@ -2,6 +2,18 @@
 
 `kmgym check` is one Python file, [`src/kmgym/check.py`](../src/kmgym/check.py), with two helpers: [`record.py`](../src/kmgym/record.py) for `--record` and [`compare.py`](../src/kmgym/compare.py) for the verdict. Everything else in `src/kmgym/` is the research harness behind [the results](results.md).
 
+## The whole pipeline
+
+From the original flow to the verdict. This is the diagram from [the blog post about building it](https://blackshadow.hashnode.dev/testing-a-workflow-migration-on-real-servers), which also covers six ways the test harness nearly gave a wrong answer.
+
+<img src="../assets/how_it_works.svg" width="100%" alt="The original flow, written for Kestra 1.3, goes through the migration tool kestra-migrate 2.6.14 and becomes the migrated flow for Kestra 2.x. In both flows, outside calls such as Slack are adapted to go to the recorder. Kestra 1.3.52 runs the original and Kestra 2.1.1 runs the migrated flow. The recorder stores every call each flow makes. The run records say whether the flow was saved, how it ended, and which calls it made in which order. The grader compares the records and gives the verdict: same, different or no result.">
+
+`kmgym check` starts in the middle: you bring both flows, however the migration was made. With `--record`, the adapt step is done for you.
+
+## Inside `kmgym check`
+
+Each box names the file that holds that part.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/architecture-dark.svg">
   <img src="../assets/architecture-light.svg" width="100%" alt="Your flows go to load (record.py), then to run (check.py), then to verdict (compare.py). Run talks to Kestra in Docker over the REST API: save, start, wait. Kestra 1.3.52 and then 2.1.1 each run in a container that is removed at the end. The flows in the container call the recorder, and the recorder passes every HTTP call to the verdict.">
