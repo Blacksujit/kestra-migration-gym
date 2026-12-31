@@ -14,6 +14,7 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/guide.md">Guide</a> ·
+  <a href="docs/architecture.md">Architecture</a> ·
   <a href="#notebooks">Notebooks</a> ·
   <a href="docs/results.md">Results</a> ·
   <a href="#contributing">Contributing</a>
@@ -115,6 +116,8 @@ This is a real run, and the one in the picture above. The values of two nested l
 1. Each version gets a fresh server in Docker, which is removed at the end.
 2. Each flow runs twice. If the original does not do the same thing both times, there is no verdict.
 3. The calls, their order and the end state are compared. A flow that only the new version refuses, or that never starts there, is `different`.
+
+The parts of the command and the research harness are described in [the architecture](docs/architecture.md).
 
 ## Notebooks
 

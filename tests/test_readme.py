@@ -36,7 +36,7 @@ def test_the_shown_output_is_the_recorded_one(page, run):
     assert "```\n" + "\n".join(line.rstrip() for line in lines) + "\n\nverdict: different\n```" in read(page)
 
 
-@pytest.mark.parametrize("page", ["README.md", "CONTRIBUTING.md", "docs/guide.md", "docs/results.md"])
+@pytest.mark.parametrize("page", ["README.md", "CONTRIBUTING.md", "docs/guide.md", "docs/results.md", "docs/architecture.md"])
 def test_links_to_files_in_the_repo_work(page):
     text = read(page)
     links = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'(?:src|srcset)="([^"]+)"', text)

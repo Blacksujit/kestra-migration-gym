@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 333" width="960" height="333">
+<rect x="1" y="1" width="200" height="130" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="2"/>
+<text x="101" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" fill="#f0f6fc" text-anchor="middle" font-weight="600">your flows</text>
+<text x="101" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">original.yaml</text>
+<text x="101" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">migrated.yaml</text>
+<text x="101" y="119" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">--fires, --from</text>
+<rect x="241" y="1" width="210" height="130" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="2"/>
+<text x="346" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" fill="#f0f6fc" text-anchor="middle" font-weight="600">load</text>
+<text x="346" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">checks every task</text>
+<text x="346" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">--record: stand-ins</text>
+<text x="346" y="119" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#58a6ff" text-anchor="middle">record.py</text>
+<rect x="491" y="1" width="210" height="130" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="2"/>
+<text x="596" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" fill="#f0f6fc" text-anchor="middle" font-weight="600">run</text>
+<text x="596" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">once per version,</text>
+<text x="596" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">2 runs or more</text>
+<text x="596" y="119" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#58a6ff" text-anchor="middle">check.py</text>
+<rect x="751" y="1" width="208" height="130" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="2"/>
+<text x="855" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" fill="#f0f6fc" text-anchor="middle" font-weight="600">verdict</text>
+<text x="855" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">calls, order and</text>
+<text x="855" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">end state compared</text>
+<text x="855" y="119" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#58a6ff" text-anchor="middle">compare.py</text>
+<rect x="471" y="201" width="250" height="130" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="2"/>
+<text x="596" y="237" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" fill="#f0f6fc" text-anchor="middle" font-weight="600">Kestra in Docker</text>
+<text x="596" y="267" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">1.3.52, then 2.1.1,</text>
+<text x="596" y="293" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">removed at the end</text>
+<text x="596" y="319" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#58a6ff" text-anchor="middle">check.py Server</text>
+<rect x="761" y="201" width="198" height="130" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="2"/>
+<text x="860" y="237" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" fill="#f0f6fc" text-anchor="middle" font-weight="600">recorder</text>
+<text x="860" y="267" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">every HTTP call</text>
+<text x="860" y="293" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#9198a1" text-anchor="middle">of the flow</text>
+<text x="860" y="319" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#58a6ff" text-anchor="middle">check.py Recorder</text>
+<path d="M201 66 L239 66M227 58L239 66L227 74" fill="none" stroke="#9198a1" stroke-width="3" stroke-linejoin="round"/>
+<path d="M451 66 L489 66M477 58L489 66L477 74" fill="none" stroke="#9198a1" stroke-width="3" stroke-linejoin="round"/>
+<path d="M701 66 L749 66M737 58L749 66L737 74" fill="none" stroke="#9198a1" stroke-width="3" stroke-linejoin="round"/>
+<path d="M596 131 L596 199M588 187L596 199L604 187" fill="none" stroke="#9198a1" stroke-width="3" stroke-linejoin="round"/>
+<text x="606" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" fill="#9198a1">REST API: save, start, wait</text>
+<path d="M721 266 L759 266M747 258L759 266L747 274" fill="none" stroke="#9198a1" stroke-width="3" stroke-linejoin="round"/>
+<path d="M860 201 L860 133M868 145L860 133L852 145" fill="none" stroke="#9198a1" stroke-width="3" stroke-linejoin="round"/>
+<text x="870" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" fill="#9198a1">calls</text>
+</svg>

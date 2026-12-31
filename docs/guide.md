@@ -12,6 +12,8 @@ kmgym check --record original.yaml migrated.yaml
 - [Keep the records](#keep-the-records)
 - [Without Docker](#without-docker)
 
+How the command works inside is in [the architecture](architecture.md).
+
 ## Tasks that touch a real service
 
 Without `--record`, a flow with such a task is refused. You have two ways to go on.

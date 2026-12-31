@@ -87,6 +87,41 @@ def how(colors):
                                      (26, "muted", "no verdict", MONO)], colors)]
 
 
+
+def architecture(colors):
+    """The parts of `kmgym check` and what passes between them. Each box names the file that holds that part."""
+    def part(x, y, width, title, lines, module):
+        rows = [f'<rect x="{x}" y="{y}" width="{width}" height="130" rx="12" fill="{colors["card"]}" stroke="{colors["line"]}" stroke-width="2"/>',
+                text(x + width // 2, y + 36, 24, colors["text"], title, MONO, ' text-anchor="middle" font-weight="600"')]
+        for i, line in enumerate(lines):
+            rows.append(text(x + width // 2, y + 66 + 26 * i, 19, colors["muted"], escape(line), SANS, ' text-anchor="middle"'))
+        if module:
+            rows.append(text(x + width // 2, y + 118, 16, colors["first"], module, MONO, ' text-anchor="middle"'))
+        return rows
+
+    def arrow(points, label=None, at=None):
+        path = " ".join(f"{'M' if i == 0 else 'L'}{x} {y}" for i, (x, y) in enumerate(points))
+        (x0, y0), (x1, y1) = points[-2:]
+        dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
+        head = (f"M{x1 - 12 * dx - 8 * dy} {y1 - 12 * dy - 8 * dx}L{x1} {y1}"
+                f"L{x1 - 12 * dx + 8 * dy} {y1 - 12 * dy + 8 * dx}")
+        rows = [f'<path d="{path}{head}" fill="none" stroke="{colors["muted"]}" stroke-width="3" stroke-linejoin="round"/>']
+        if label:
+            rows.append(text(*at, 16, colors["muted"], label, SANS))
+        return rows
+
+    return [*part(1, 1, 200, "your flows", ["original.yaml", "migrated.yaml", "--fires, --from"], None),
+            *part(241, 1, 210, "load", ["checks every task", "--record: stand-ins"], "record.py"),
+            *part(491, 1, 210, "run", ["once per version,", "2 runs or more"], "check.py"),
+            *part(751, 1, 208, "verdict", ["calls, order and", "end state compared"], "compare.py"),
+            *part(471, 201, 250, "Kestra in Docker", ["1.3.52, then 2.1.1,", "removed at the end"], "check.py Server"),
+            *part(761, 201, 198, "recorder", ["every HTTP call", "of the flow"], "check.py Recorder"),
+            *arrow([(201, 66), (239, 66)]), *arrow([(451, 66), (489, 66)]), *arrow([(701, 66), (749, 66)]),
+            *arrow([(596, 131), (596, 199)], "REST API: save, start, wait", (606, 172)),
+            *arrow([(721, 266), (759, 266)]),
+            *arrow([(860, 201), (860, 133)], "calls", (870, 172))]
+
+
 # Each loop value is a wagon: colour, and a load with its own shape, so the order can be read without colour.
 WAGONS = {"A": ("#58a6ff", "M40 0a19 19 0 0 1 38 0zM76 0a19 19 0 0 1 38 0zM112 0a19 19 0 0 1 38 0z"),
           "m1": ("#c297ff", "M42 0v-30h34v30zM80 0v-30h34v30zM118 0v-30h34v30z"),
@@ -166,6 +201,8 @@ def images():
             "hero-dark.svg": svg(800, 362, panels(old, new, DARK)),
             "how-light.svg": svg(800, 212, how(LIGHT)),
             "how-dark.svg": svg(800, 212, how(DARK)),
+            "architecture-light.svg": svg(960, 333, architecture(LIGHT)),
+            "architecture-dark.svg": svg(960, 333, architecture(DARK)),
             "social-preview.svg": svg(1280, 640, social)}
 
 

@@ -39,10 +39,12 @@ A case is a folder in `cases/` with one mistake in it:
 
 ## Change the code
 
+[The architecture](docs/architecture.md) shows which file holds which part of `kmgym check`.
+
 - For a new feature or a new kind of check, open an issue first. We write down the question and what we expect in [`docs/specs`](docs/specs) before we build it.
 - Add a test that fails without your change.
 - A verdict must never be a guess. If something cannot be compared, the answer is `no verdict` with the reason.
 - A number in the README or docs needs a committed run in `results/` behind it.
-- `assets/banner.svg`, `assets/hero-*.svg`, `assets/how-*.svg` and `assets/social-preview.svg` are drawn by `scripts/images.py`. Change the script, not the files.
+- `assets/banner.svg`, `assets/hero-*.svg`, `assets/how-*.svg`, `assets/architecture-*.svg` and `assets/social-preview.svg` are drawn by `scripts/images.py`. Change the script, not the files.
 
 By contributing you agree that your work is licensed under [Apache-2.0](LICENSE).
