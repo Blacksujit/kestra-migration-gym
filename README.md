@@ -2,7 +2,7 @@
 
 <h1 align="center">kestra-migration-gym</h1>
 
-<p align="center"><b>Find out if your migrated Kestra flow still does the same thing.</b></p>
+<p align="center"><b>A test harness for Kestra migrations. Find out if your migrated flow still does the same thing.</b></p>
 
 <p align="center">
   <a href="https://github.com/Blacksujit/kestra-migration-gym/actions/workflows/check.yml"><img src="https://github.com/Blacksujit/kestra-migration-gym/actions/workflows/check.yml/badge.svg?branch=main" alt="check"></a>
@@ -55,7 +55,7 @@ A green run tells you that nothing crashed. It does not tell you that the flow s
 - **Real servers.** Your flow runs on Kestra itself, not on a simulation of it.
 - **Safe for flows that touch real services.** With `--record`, tasks such as a Slack message or a database query are written down, not run.
 - **Triggers too.** Inputs, flows that start after another flow, and schedules replayed over past dates.
-- **Made for scripts.** Exit code 0 for `same`, 1 for `different`, 2 for `no verdict`.
+- **Made for CI.** Exit code 0 for `same`, 1 for `different`, 2 for `no verdict`, so a failed check can block a merge.
 - **It does not guess.** If two runs cannot be compared, it tells you why.
 
 ## Quick start
@@ -83,6 +83,10 @@ verdict: different
 ```
 
 The [guide](docs/guide.md) covers inputs, triggers, schedules and all options. No Docker at hand? [Notebook 01](notebooks/01_the_problem.ipynb) replays a stored run.
+
+## For testing teams
+
+Give `kmgym check` the old and the new version of each flow, and it works like any other test in your pipeline: it runs both on real Kestra servers, compares what they do, and passes or fails. A short script checks a whole folder of flows in GitHub Actions and keeps the records of every run as an artifact. The script and the workflow are in [Use it in CI](docs/guide.md#use-it-in-ci).
 
 ## What can go wrong
 

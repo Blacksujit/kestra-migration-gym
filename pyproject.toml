@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kmgym"
 version = "0.1.0"
-description = "Check that a migrated Kestra flow still does the same thing as the original."
+description = "A test harness for Kestra migrations: run the original and the migrated flow on real servers and compare what they do."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"

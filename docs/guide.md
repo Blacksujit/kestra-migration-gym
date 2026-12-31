@@ -10,6 +10,7 @@ kmgym check --record original.yaml migrated.yaml
 - [Flows on a schedule](#flows-on-a-schedule)
 - [Verdicts and exit codes](#verdicts-and-exit-codes)
 - [Keep the records](#keep-the-records)
+- [Use it in CI](#use-it-in-ci)
 - [Without Docker](#without-docker)
 
 How the command works inside is in [the architecture](architecture.md).
@@ -111,6 +112,60 @@ The usual reasons for `no verdict`:
 `--out DIR` keeps the calls, the end states and the server logs of both versions in a new folder. With `--record` it also keeps the two flows as they were sent.
 
 `kmgym check --help` lists every option.
+
+## Use it in CI
+
+`kmgym check` is a test harness: it gives a verdict and an exit code, so a testing team can run it on every change to their flows and block a merge that changes what a flow does. Keep the old and the new version of each flow side by side, with the same file name:
+
+```
+flows/1.x/orders.yaml   flows/2.x/orders.yaml
+flows/1.x/alerts.yaml   flows/2.x/alerts.yaml
+```
+
+This script, `check-migrations.sh`, checks every pair and fails if any of them is `different` or gets `no verdict`:
+
+```bash
+#!/usr/bin/env bash
+# Compare every flow in flows/1.x with the file of the same name in flows/2.x.
+set -u
+failed=0
+for old in flows/1.x/*.yaml; do
+  name=$(basename "$old" .yaml)
+  rc=0
+  kmgym check --record --out "kmgym-records/$name" "$old" "flows/2.x/$name.yaml" || rc=$?
+  case $rc in
+    0) echo "$name: same" ;;
+    1) echo "$name: different"; failed=1 ;;
+    *) echo "$name: no verdict"; failed=1 ;;
+  esac
+done
+exit $failed
+```
+
+In GitHub Actions, the Ubuntu runners already have Docker and pipx:
+
+```yaml
+name: migration-check
+on: [pull_request]
+jobs:
+  kmgym:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install git+https://github.com/Blacksujit/kestra-migration-gym@v0.1.0
+      - run: bash check-migrations.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kmgym-records
+          path: kmgym-records
+```
+
+- `--record` keeps the check safe on a shared runner: tasks that would call Slack, a database or another real service are compared by what they are given, and never run.
+- `--out` keeps the calls and the server logs of every pair, so a reviewer can see what changed without running anything.
+- Each pair starts two fresh servers. With the images downloaded, two simple pairs took under 2 minutes on one machine. Plan the timeout for the number of flows you check.
+- To treat `no verdict` as a warning, not a failure, drop `failed=1` from the last case.
 
 ## Without Docker
 
